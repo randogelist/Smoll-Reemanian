@@ -81,7 +81,8 @@ theorem actualLogDerivative_analyticAt_of_dist_one_lt {z : ℂ}
   have htheta : AnalyticAt ℂ AWPIRH.theta z := AWPIRH.theta_analyticAt z
   have hquot := htheta.deriv.div htheta
     (theta_ne_zero_of_dist_one_le hz.le)
-  simpa only [actualLogDerivative] using hquot
+  change AnalyticAt ℂ (deriv AWPIRH.theta / AWPIRH.theta) z
+  exact hquot
 
 /-- Analyticity on the full W9-shifted open disk. -/
 theorem actualLogDerivative_analyticOnNhd_ball_one :
@@ -99,7 +100,7 @@ theorem actualLogDerivative_differentiableOn_closedBall_one_two :
   intro z hz
   have hdist : dist z (1 : ℂ) < (165 / 4 : ℝ) :=
     lt_of_le_of_lt (Metric.mem_closedBall.mp hz) (by norm_num)
-  exact (actualLogDerivative_analyticAt_of_dist_one_lt hdist).differentiableAt
-    .differentiableWithinAt
+  exact
+    (actualLogDerivative_analyticAt_of_dist_one_lt hdist).differentiableAt.differentiableWithinAt
 
 end SmollReemanian
