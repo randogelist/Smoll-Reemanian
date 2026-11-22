@@ -161,3 +161,6 @@ import SmollReemanian
 #print axioms SmollReemanian.RationalMassPacket.coneResidualBound_le_massRadius
 #print axioms SmollReemanian.RationalMassPacket.true_geometric_tail_le_checked
 #print axioms SmollReemanian.RationalMassPacket.actualVariation_le_target_of_check
+
+#print axioms SmollReemanian.nativeRH_of_cofinalSoundRationalMassPackets
+#print axioms SmollReemanian.arithmeticZeroPacket_check
