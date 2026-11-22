@@ -454,7 +454,9 @@ def candidate():
         "RH_PROVED": True, "candidate_sha256": candidate_sha,
         "declaration": "SmollReemanian.Accepted.nativeRH",
         "expected_type": "_root_.RiemannHypothesis", "axioms": records,
-        "exact_type_log_sha256": digest(RESULTS / "candidate-exact-type.log")})
+        "exact_type_log_sha256": digest(RESULTS / "candidate-exact-type.log"),
+        "axiom_log_sha256": digest(RESULTS / "candidate-axioms.log"),
+        "axiom_record_sha256": digest(RESULTS / "candidate-axioms.json")})
     print("WITNESS_ADMISSION=ACCEPTED|NATIVE_RH_PROVED=true", flush=True)
     print("!=!=!=!=!=!=!=!", flush=True)
 
@@ -463,7 +465,16 @@ def summary():
     result_path = RESULTS / "result.json"
     result = read_json(result_path) if result_path.is_file() else {}
     lines = ["## Smoll-Reemanian witness caller", "", f"Source: `{os.environ['GITHUB_SHA']}`", ""]
-    if result.get("RH_PROVED") is True and all(result.get(k) == v for k, v in identity().items()):
+    accepted = (os.environ.get("SMOLL_CANDIDATE_OUTCOME") == "success"
+                and result.get("RH_PROVED") is True
+                and result.get("WITNESS_ADMISSION") == "ACCEPTED"
+                and all(result.get(k) == v for k, v in identity().items()))
+    if accepted:
+        accepted = (result.get("candidate_sha256") == digest(ROOT / "candidates/Accepted.lean")
+                    and result.get("exact_type_log_sha256") == digest(RESULTS / "candidate-exact-type.log")
+                    and result.get("axiom_log_sha256") == digest(RESULTS / "candidate-axioms.log")
+                    and result.get("axiom_record_sha256") == digest(RESULTS / "candidate-axioms.json"))
+    if accepted:
         lines += ["Accepted witness: exact native RH type and fresh standard-only axiom audit passed.",
                   "", "!=!=!=!=!=!=!=!"]
     elif result.get("SUPPORT") == "PASS":

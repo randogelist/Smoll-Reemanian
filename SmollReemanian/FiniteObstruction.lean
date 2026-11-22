@@ -36,13 +36,13 @@ def hypergeomNine : ℕ → ℝ
 theorem hypergeomNine_row_nine (j : ℕ) (hj : j ≤ 9) :
     bernsteinWeight hypergeomNine 9 j = if j = 4 then 1 else 0 := by
   interval_cases j <;>
-    norm_num [bernsteinWeight, hypergeomNine, Finset.sum_range_succ]
+    norm_num [bernsteinWeight, hypergeomNine, Nat.choose, Finset.sum_range_succ]
 
 /-- Every row through degree nine is nonnegative; this is a finite exact proof. -/
 theorem hypergeomNine_rows_nonneg (N j : ℕ) (hN : N ≤ 9) (hj : j ≤ N) :
     0 ≤ bernsteinWeight hypergeomNine N j := by
   interval_cases N <;> interval_cases j <;>
-    norm_num [bernsteinWeight, hypergeomNine, Finset.sum_range_succ]
+    norm_num [bernsteinWeight, hypergeomNine, Nat.choose, Finset.sum_range_succ]
 
 theorem hypergeomNine_rows_variation_one (N : ℕ) (hN : N ≤ 9) :
     rowVariation hypergeomNine N = 1 := by

@@ -126,12 +126,15 @@ jobs:
           key: ${{ steps.proof-cache.outputs.cache-primary-key }}
 
       - name: Call the supplied native witness if present
+        id: candidate
         run: |
           set -euo pipefail
           python3 ci/verify.py candidate 2>&1 | tee ci-results/candidate.log
 
       - name: Report the exact admitted scope
         if: always()
+        env:
+          SMOLL_CANDIDATE_OUTCOME: ${{ steps.candidate.outcome }}
         run: python3 ci/verify.py summary
 
       - name: Retain verification evidence and failure logs

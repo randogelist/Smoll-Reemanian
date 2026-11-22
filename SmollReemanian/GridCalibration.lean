@@ -89,12 +89,12 @@ def gridMoment (u : ℕ → ℝ) (N k : ℕ) : ℝ :=
 /-- The degree-nine grid reproduces the prescribed first moment exactly. -/
 theorem gridNine_first_moment (u : ℕ → ℝ) :
     gridMoment u 9 1 = u 1 := by
-  norm_num [gridMoment, bernsteinWeight, Finset.sum_range_succ] <;> ring
+  norm_num [gridMoment, bernsteinWeight, Nat.choose, Finset.sum_range_succ] <;> ring
 
 /-- Exact ordinary second-moment calibration of the degree-nine grid. -/
 theorem gridNine_second_moment (u : ℕ → ℝ) :
     gridMoment u 9 2 = (8 / 9 : ℝ) * u 2 + (1 / 9 : ℝ) * u 1 := by
-  norm_num [gridMoment, bernsteinWeight, Finset.sum_range_succ] <;> ring
+  norm_num [gridMoment, bernsteinWeight, Nat.choose, Finset.sum_range_succ] <;> ring
 
 theorem gridNine_second_gap (u : ℕ → ℝ) :
     gridMoment u 9 2 - u 2 = (u 1 - u 2) / 9 := by
@@ -138,21 +138,21 @@ def degreeTenKernel (j : ℕ) : ℝ :=
   (-1 : ℝ) ^ j * (Nat.choose 10 j : ℝ)
 
 @[simp] theorem degreeTenKernel_zero : degreeTenKernel 0 = 1 := by
-  norm_num [degreeTenKernel]
+  norm_num [degreeTenKernel, Nat.choose]
 
 /-- Exact change in the degree-ten row when only the tenth moment changes. -/
 theorem perturbTenth_degree_ten (u : ℕ → ℝ) (ε : ℝ) (j : ℕ) (hj : j ≤ 10) :
     bernsteinWeight (perturbTenth u ε) 10 j =
       bernsteinWeight u 10 j + ε * degreeTenKernel j := by
   interval_cases j <;>
-    norm_num [bernsteinWeight, perturbTenth, degreeTenKernel,
+    norm_num [bernsteinWeight, perturbTenth, degreeTenKernel, Nat.choose,
       Finset.sum_range_succ] <;> ring
 
 /-- Unnormalised kernel identity at the transition nine to ten. -/
 theorem degreeTenKernel_coarsening (j : ℕ) (hj : j ≤ 9) :
     ((10 : ℝ) - j) * degreeTenKernel j +
       ((j : ℝ) + 1) * degreeTenKernel (j + 1) = 0 := by
-  interval_cases j <;> norm_num [degreeTenKernel]
+  interval_cases j <;> norm_num [degreeTenKernel, Nat.choose]
 
 /-- The degree-nine coarsening functional at one position. -/
 def coarsenNine (f : ℕ → ℝ) (j : ℕ) : ℝ :=
