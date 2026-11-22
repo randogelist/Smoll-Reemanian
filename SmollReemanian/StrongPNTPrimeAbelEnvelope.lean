@@ -178,7 +178,7 @@ theorem strongPNTExplicitBound_of_bigO
     mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 1) h1x)
       (strongPNTDecay_pos c x).le
   have h := hX₀ x hX₀x
-  simpa only [Real.norm_eq_abs, abs_of_nonneg hfactor] using h
+  simpa only [Real.norm_eq_abs, abs_of_nonneg hfactor, mul_assoc] using h
 
 /-- The formal StrongPNT statement in the public PNT project uses precisely
 Chebyshev.psi and the real half-power model. It remains a visible premise
