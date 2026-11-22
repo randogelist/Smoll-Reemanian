@@ -1,46 +1,99 @@
-SMOLL-REEMANIAN — TWELVE CONTEXTUAL ENDPOINT GROUPS
-External main verification: PASS_STANDARD_ONLY.
-Verified commit: e601c56cd7c7938cd3b5646babdf1f0387abffa6
-Verified run: 44969453151
-Evidence artifact: 14733211892
-Source inventory: 113 Lean modules = 108 vendored foundation + 5 project/root.
-Foundation audit: PASS, 108 reused, RH_PROVED=false.
-Support audit: PASS, 113 reused, RH_PROVED=false.
-Candidate gate: WITNESS_ADMISSION=OPEN, RH_PROVED=false.
+SMOLL-REEMANIAN — BATCHED STRONG THEOREM AND NATIVE CUTOUT REGISTER
 
-01 PositiveRealization: general probability measure concentrated on [0,1],
-   explicitly calibrated to every ordinary moment.
-02 Bernstein weights equal integrals of Bernstein basis polynomials.
-03 Positive realization implies all Bernstein weights nonnegative.
-04 Positive realization implies each cancellation defect zero.
-05 Actual realization implies FluxGood 0 0 at every index.
-06 Actual realization implies FluxStepFromEight 0 0.
-07 Actual realization implies literal Mathlib RiemannHypothesis through the
-   preserved cutoff-eight actual flux route.
-08 Exact falling-factorial grid calibration.
-09 Exact degree-nine second ordinary moment and discrepancy (u1-u2)/9.
-10 Degree-ten alternating kernel and nonunique real lifts of the degree-nine row.
-11 Explicit abstract degree-nine nonnegative prefix and variation one.
-12 Its negative variance excludes positive realization; finite-prefix positivity
-   alone does not imply all-order positive realization.
+EXACT-HEAD EVIDENCE
+  commit: 533fd6aa43370a55c1f0f66383267e1216a7d863
+  external Lean run: 45015102148
+  Lean evidence artifact: 14751725542
+  Lean artifact SHA-256: ab4ca159fea727ab5e65735ea8f797ac08965eac62f7307145d86250a6cf61d9
+  native source-cutout run: 45015102133
+  native artifact: 14751402396
+  native artifact SHA-256: 0a809cf8166ef221a8476e60305220934e62b193d166d66ac0b842dbbb678bca
+  outer source package SHA-256: a9dfe4677fec457705a4656d3fee82c9dca7714070a10fefd1d51b428cb2f29c
 
-EXACT-TYPE STATUS
-  Every endpoint group above is instantiated in ci/EndpointTypes.lean.
-  Realization, flux-step, checker-acceptance, and witness premises remain visible.
-  Fresh transitive axiom records permit only propext, Classical.choice,
-  and Quot.sound.
+SOURCE CUTOUT
+  167 Lean files were classified, hashed, packaged, unpacked, and compared
+  byte-for-byte. Stage counts are 108 foundation, 55 project/root, and
+  4 audit/admission sources. Both the internal SMOLLSRC1 bundles and the
+  outer SMOLL3PKG1 package reject appended-byte tampering.
 
-EXISTING CALLER INTERFACES
-  W9Certificate.w9_accepted
-  W9Certificate.cancellation_eq_zero
-  W9Certificate.Forward.nativeRH_of_anchor_and_step
-  W9Certificate.Forward.ForwardWitness.nativeRH_of_check
+CORE STRONG-THEOREM ENTRYPOINTS
+  01 SmollReemanian.StrongTheorems.nativeRH_of_semanticStrongPNT
+  02 SmollReemanian.StrongTheorems.nativeRH_of_telescopingStrongPNT
+  03 SmollReemanian.StrongTheorems.directSpectralRow
+  04 SmollReemanian.StrongTheorems.primeArchimedeanDerivative
+  05 SmollReemanian.StrongTheorems.shiftedTaylorRemainder
+  06 SmollReemanian.StrongTheorems.rationalMassPacketVariation
+  07 SmollReemanian.StrongTheorems.cofinalActualVariation_of_discretePackets
+  08 SmollReemanian.StrongTheorems.nativeRH_of_threeStageCertificate
+  09 SmollReemanian.StrongTheorems.nativeRH_of_actualPositiveRealization
+  10 SmollReemanian.StrongTheorems.nativeRH_of_actualFluxInterface
 
-NEW CALLER INTERFACES
-  SmollReemanian.nativeRH_of_checkedWitness
-  SmollReemanian.CheckedWitness.nativeRH
-  SmollReemanian.nativeRH_of_actualFlux
-  SmollReemanian.nativeRH_of_positiveRealization
+FINITE W9 AND CALIBRATION BATCH — 10
+  Finite.factorialCalibration
+  Finite.gridNineSecondMoment
+  Finite.degreeTenPerturbationPreservesPrefix
+  Finite.degreeTenKernelCoarsening
+  Finite.hypergeomNineRowsNonnegative
+  Finite.hypergeomNineVariationOne
+  Finite.hypergeomNineNoPositiveRealization
+  Finite.finitePrefixDoesNotImplyPositiveRealization
+  Finite.w9FiniteSeedAccepted
+  Finite.noAcceptedLegacyForwardWitness
+
+BERNSTEIN ENERGY AND STRONG-PNT BATCH — 9
+  Energy.uniformEnergyImpliesRH
+  Energy.uniformEnergyIffRH
+  Energy.w9EnergyWindowsThroughNine
+  Energy.postW9EnergyWindowsIffRH
+  Energy.energyStepFromNineIffRH
+  Energy.strongPNTFitGivesEnergyWindow
+  Energy.strongPNTContractionGivesEnergyStep
+  Energy.allStrongPNTFitsGiveRH
+  Energy.checkedTailPacketGivesRH
+
+SPECTRAL PREFIX AND DUAL-ENVELOPE BATCH — 14
+  Spectral.exactFinitePlusTail
+  Spectral.exactTailRealError
+  Spectral.geometricTailNormBound
+  Spectral.spectralMomentEnclosure
+  Spectral.spectralTailTelescopingGivesRH
+  Spectral.conePrefixMomentError
+  Spectral.conePrefixTelescopingGivesRH
+  Spectral.dualLowerBoundsActual
+  Spectral.actualBoundsDualUpper
+  Spectral.dualLowerMonotone
+  Spectral.dualUpperMonotone
+  Spectral.dualEnvelopesDoNotCross
+  Spectral.dualEnvelope
+  Spectral.dualEnvelopeFitsGiveRH
+
+RATIONAL PACKET AND COFINAL-TRANSPORT BATCH — 10
+  Packets.rowPacketCheckArithmetic
+  Packets.rowPacketNominalVariation
+  Packets.rowPacketVariation
+  Packets.cofinalRowPacketsGiveRH
+  Packets.massPacketCheckNumeric
+  Packets.massPacketTrueTail
+  Packets.massPacketVariation
+  Packets.discretePrecisionIndex
+  Packets.discretePacketsGiveCofinalVariation
+  Packets.discretePacketsGiveRH
+
+EXACT-TYPE AND AXIOM STATUS
+  All 53 interfaces compiled under the pinned Lean 4.33.0 environment.
+  SmollReemanian.StrongTheoremsTypes forces their complete types.
+  The fail-closed parser accepted only propext, Classical.choice, and
+  Quot.sound for every transitive axiom record.
+  Support audit: 8 modules freshly compiled, 155 identity-matching modules
+  reused, total support source inventory 163.
+
+SEMANTIC THREE-STAGE TARGET
+  NativeThreeStageCertificate := DiscreteSoundRationalMassPackets
+
+  This proposition is not created by binary integrity. It still requires a
+  sound accepted RationalMassPacket at every positive precision, with actual
+  spectral mass soundness, nominal coefficient-box soundness, sufficient
+  degree, and a near-one target.
 
 AUTHENTICATED RUNNER IDENTITY
   Lean 4.33.0 commit d8b18978322de05a8f3dba51ef03cf5461676c17
@@ -48,8 +101,6 @@ AUTHENTICATED RUNNER IDENTITY
   Lean binary SHA-256 e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
 
 OPEN INPUT
-  No actual PositiveRealization inhabitant, uniformly admitted actual flux,
-  or globally accepted ForwardWitness is constructed in this repository.
-
-The candidate gate requires SmollReemanian.Accepted.nativeRH to have exactly
-_root_.RiemannHypothesis and only standard transitive axioms.
+  No inhabitant of NativeThreeStageCertificate, ActualPositiveRealization,
+  uniformly admitted actual flux, or argument-free native RH candidate is
+  constructed. WITNESS_ADMISSION remains OPEN and RH_PROVED remains false.

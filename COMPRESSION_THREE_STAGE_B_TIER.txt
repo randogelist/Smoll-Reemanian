@@ -1,0 +1,108 @@
+SMOLL-REEMANIAN — THREE-STAGE NATIVE-C BINARY PACKAGING
+STATUS=A_TIER_NATIVE_TRANSPORT;B_TIER_PAYLOAD_SEMANTICS
+DATE=2026-11-22
+BASE_MAIN_COMMIT=a7f9c2a89cb1c7a84b75699aee335d3fd3230a71
+BRANCH=codex/main-three-stage-native-c-compression
+VERIFIED_COMMIT=533fd6aa43370a55c1f0f66383267e1216a7d863
+PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
+LOCAL_TARGET=LOSSLESS_THREE_STAGE_CERTIFICATE_AND_LEAN_SOURCE_TRANSPORT
+LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
+
+CROSS_BRANCH_ANCHOR
+  randogelist/Methlib:STRONGPNT_SELF_CONTAINED_BINARY_CLOSURE
+  PNT_PROTOCOLL_TESTER/raw_c/PNTGWRAW1
+  randogelist/test independent binary-gateway consumer
+
+SOFTWARE STAGES
+  STAGE_A_PRODUCER
+    Authorized external mathematical tooling emits three immutable payloads.
+    This stage owns all semantic evidence and receipts.
+
+  STAGE_B_BINARY_PACKAGE
+    Native C11 writes exactly three ordered records, one digest per record,
+    and one digest over the complete package prefix. Packaging is lossless and
+    deliberately does not reinterpret mathematical fields.
+
+  STAGE_C_CONSUMER
+    Native C11 verifies framing, fixed names, order, sizes, record hashes,
+    package hash, truncation and trailing-byte rejection before any semantic
+    consumer is allowed to inspect the payloads.
+
+MATHEMATICAL PAYLOADS
+  RECORD_1=stage1.spectral-prefix
+    Intended contents: finite canonical-node boxes, direct spectral-row
+    enclosures, certified lower canonical mass, and producer receipts.
+
+  RECORD_2=stage2.row-mass
+    Intended contents: exact RationalRowPacket and RationalMassPacket fields,
+    arithmetic checker output, and hashes binding them to record 1.
+
+  RECORD_3=stage3.cofinal-link
+    Intended contents: precision k, degree N with k <= N, target <= 1 + 1/k,
+    predecessor/root hashes, and the cofinal schedule receipt.
+
+OUTER_WIRE_FORMAT=SMOLL3PKG1
+  magic[16]
+  version:LE32=1
+  record_count:LE32=3
+  for stage_id in 1,2,3:
+    stage_id:U8
+    reserved:U8[3]=0
+    name_length:LE16
+    payload_length:LE64
+    payload_sha256:U8[32]
+    fixed_name:U8[name_length]
+    payload:U8[payload_length]
+  package_prefix_sha256:U8[32]
+
+INNER_SOURCE_FORMAT=SMOLLSRC1
+  canonical lexical path order
+  per-file path, length, SHA-256 and exact source bytes
+  per-stage prefix SHA-256
+  fail-closed explicit source-stage classification
+
+EXACT_HEAD_NATIVE_EVIDENCE
+  RUN=45015102133
+  ARTIFACT_ID=14751402396
+  ARTIFACT_SHA256=0a809cf8166ef221a8476e60305220934e62b193d166d66ac0b842dbbb678bca
+  COMPILER=Ubuntu_cc_13_3_0_C11_Wall_Wextra_Werror_pedantic
+  HASH_PROVIDER=OpenSSL_3_0_13_EVP_SHA256
+  SOURCE_FILES=167
+  STAGE_COUNTS=108,55,4
+  OUTER_PAYLOAD_BYTES=1393214
+  OUTER_PACKAGE_SHA256=a9dfe4677fec457705a4656d3fee82c9dca7714070a10fefd1d51b428cb2f29c
+  PACK=PASS
+  VERIFY=PASS
+  UNPACK=PASS
+  BYTE_IDENTITY=PASS_167_OF_167
+  INTERNAL_TAMPER_REJECTION=PASS
+  OUTER_TAMPER_REJECTION=PASS
+
+LEAN_SURFACE_BOUND_TO_STAGE_2
+  The row-mass stage now includes four coherent facade modules:
+    StrongTheoremsFinite.lean
+    StrongTheoremsEnergy.lean
+    StrongTheoremsSpectral.lean
+    StrongTheoremsPackets.lean
+  Together with the ten core aliases, these expose 53 exact audited
+  entrypoints without removing any mathematical premise.
+
+TRUST_BOUNDARY
+  The native programs do not invoke Lean, Lake, Python, Docker, tar, a shell,
+  or a network client. Native acceptance proves transport integrity, canonical
+  framing and source-byte identity only.
+
+  It does not prove genuine canonical nodes, interval soundness, mass
+  soundness, RationalRowPacket.NominalSound, existence of packets at every
+  precision, or the Riemann Hypothesis.
+
+CURRENT_ENDPOINT
+  The outer three-stage transport and inner full-Lean source cutout are
+  externally verified for 167 sources. The 53-entry theorem caller surface is
+  separately source-matched, exact-type checked, and standard-axiom audited.
+  Payload semantics remain explicit and open.
+
+NEXT_SCOPED_ENDPOINT
+  Freeze canonical byte schemas for all three semantic payloads and bind each
+  field to an externally audited producer receipt matching the existing Lean
+  premises.

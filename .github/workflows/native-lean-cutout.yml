@@ -1,0 +1,137 @@
+name: Native Lean source cutout
+
+on:
+  push:
+    paths:
+      - "**/*.lean"
+      - "compression/cutout/**"
+      - "compression/native/**"
+      - "STRONG_THEOREM_NATIVE_CUTOUT_B_TIER.txt"
+      - ".github/workflows/native-lean-cutout.yml"
+  pull_request:
+    paths:
+      - "**/*.lean"
+      - "compression/cutout/**"
+      - "compression/native/**"
+      - "STRONG_THEOREM_NATIVE_CUTOUT_B_TIER.txt"
+      - ".github/workflows/native-lean-cutout.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoll-native-lean-cutout-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  native-lean-cutout:
+    name: Build, package, and reconstruct all Lean sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Build both native C11 layers
+        run: |
+          set -euo pipefail
+          mkdir -p compression-ci
+          cc --version | tee compression-ci/cc-version.txt
+          openssl version | tee compression-ci/openssl-version.txt
+          make -C compression/cutout/native clean all \
+            2>&1 | tee compression-ci/cutout-build.log
+          make -C compression/native clean all \
+            2>&1 | tee compression-ci/package-build.log
+
+      - name: Construct and verify the three Lean-source stages
+        run: |
+          set -euo pipefail
+          compression/cutout/native/bin/smoll_lean_cutout \
+            build . compression-ci/lean-stages \
+            | tee compression-ci/cutout-create.log
+          compression/cutout/native/bin/smoll_lean_cutout \
+            verify compression-ci/lean-stages \
+            | tee compression-ci/cutout-verify.log
+
+      - name: Package and reconstruct through both native formats
+        run: |
+          set -euo pipefail
+          compression/native/bin/smoll3_package \
+            pack compression-ci/lean-stages compression-ci/lean-cutout.smoll3 \
+            | tee compression-ci/package-create.log
+          compression/native/bin/smoll3_package \
+            verify compression-ci/lean-cutout.smoll3 \
+            | tee compression-ci/package-verify.log
+          compression/native/bin/smoll3_package \
+            unpack compression-ci/lean-cutout.smoll3 compression-ci/recovered-stages \
+            | tee compression-ci/package-unpack.log
+          compression/cutout/native/bin/smoll_lean_cutout \
+            verify compression-ci/recovered-stages \
+            | tee compression-ci/recovered-verify.log
+          compression/cutout/native/bin/smoll_lean_cutout \
+            unpack compression-ci/recovered-stages compression-ci/reconstructed \
+            | tee compression-ci/source-unpack.log
+
+      - name: Compare every reconstructed Lean source byte-for-byte
+        run: |
+          set -euo pipefail
+          {
+            printf '%s\n' OriginTrace.lean SmollReemanian.lean
+            find AWPIRH AngularMaster RH_HilbertLimit RiemannHypothesis \
+              W9Certificate SmollReemanian ci candidates \
+              -type f -name '*.lean' -print
+          } | LC_ALL=C sort -u > compression-ci/original-paths.txt
+          find compression-ci/reconstructed -type f -name '*.lean' -print \
+            | sed 's#^compression-ci/reconstructed/##' \
+            | LC_ALL=C sort -u > compression-ci/reconstructed-paths.txt
+          diff -u compression-ci/original-paths.txt \
+            compression-ci/reconstructed-paths.txt \
+            | tee compression-ci/path-diff.txt
+          while IFS= read -r path; do
+            cmp "$path" "compression-ci/reconstructed/$path"
+          done < compression-ci/original-paths.txt
+          wc -l compression-ci/original-paths.txt \
+            | tee compression-ci/source-count.txt
+
+      - name: Reject altered internal and outer packages
+        run: |
+          set -euo pipefail
+          cp -a compression-ci/recovered-stages compression-ci/tampered-stages
+          printf 'X' >> compression-ci/tampered-stages/stage1.spectral-prefix
+          if compression/cutout/native/bin/smoll_lean_cutout \
+              verify compression-ci/tampered-stages \
+              > compression-ci/internal-tamper.log 2>&1; then
+            echo "altered source stage was incorrectly accepted" >&2
+            exit 1
+          fi
+          grep -F "SMOLL_LEAN_CUTOUT_REJECTED" \
+            compression-ci/internal-tamper.log
+
+          cp compression-ci/lean-cutout.smoll3 compression-ci/tampered.smoll3
+          printf 'X' >> compression-ci/tampered.smoll3
+          if compression/native/bin/smoll3_package \
+              verify compression-ci/tampered.smoll3 \
+              > compression-ci/outer-tamper.log 2>&1; then
+            echo "altered outer package was incorrectly accepted" >&2
+            exit 1
+          fi
+          grep -F "SMOLL3_REJECTED" compression-ci/outer-tamper.log
+          sha256sum compression-ci/lean-cutout.smoll3 \
+            | tee compression-ci/lean-cutout.sha256
+          echo "SMOLL_NATIVE_LEAN_CUTOUT=PASS" \
+            | tee compression-ci/result.txt
+
+      - name: Retain native source-cutout evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smoll-native-lean-cutout-${{ github.sha }}-${{ github.run_attempt }}
+          path: compression-ci/
+          if-no-files-found: error
+          retention-days: 90

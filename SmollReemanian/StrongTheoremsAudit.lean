@@ -1,0 +1,62 @@
+import SmollReemanian.StrongTheorems
+
+/-!
+External compiler-log audit for the stable batched strong-theorem cutout
+entrypoints.  The main verifier compiles every project module from source and
+retains this module's output log.  This source does not alter any theorem,
+assumption, candidate, or witness.
+-/
+
+#print axioms SmollReemanian.StrongTheorems.nativeRH_of_semanticStrongPNT
+#print axioms SmollReemanian.StrongTheorems.nativeRH_of_telescopingStrongPNT
+#print axioms SmollReemanian.StrongTheorems.directSpectralRow
+#print axioms SmollReemanian.StrongTheorems.primeArchimedeanDerivative
+#print axioms SmollReemanian.StrongTheorems.shiftedTaylorRemainder
+#print axioms SmollReemanian.StrongTheorems.rationalMassPacketVariation
+#print axioms SmollReemanian.StrongTheorems.cofinalActualVariation_of_discretePackets
+#print axioms SmollReemanian.StrongTheorems.nativeRH_of_threeStageCertificate
+#print axioms SmollReemanian.StrongTheorems.nativeRH_of_actualPositiveRealization
+#print axioms SmollReemanian.StrongTheorems.nativeRH_of_actualFluxInterface
+#print axioms SmollReemanian.StrongTheorems.Finite.factorialCalibration
+#print axioms SmollReemanian.StrongTheorems.Finite.gridNineSecondMoment
+#print axioms SmollReemanian.StrongTheorems.Finite.degreeTenPerturbationPreservesPrefix
+#print axioms SmollReemanian.StrongTheorems.Finite.degreeTenKernelCoarsening
+#print axioms SmollReemanian.StrongTheorems.Finite.hypergeomNineRowsNonnegative
+#print axioms SmollReemanian.StrongTheorems.Finite.hypergeomNineVariationOne
+#print axioms SmollReemanian.StrongTheorems.Finite.hypergeomNineNoPositiveRealization
+#print axioms SmollReemanian.StrongTheorems.Finite.finitePrefixDoesNotImplyPositiveRealization
+#print axioms SmollReemanian.StrongTheorems.Finite.w9FiniteSeedAccepted
+#print axioms SmollReemanian.StrongTheorems.Finite.noAcceptedLegacyForwardWitness
+#print axioms SmollReemanian.StrongTheorems.Energy.uniformEnergyImpliesRH
+#print axioms SmollReemanian.StrongTheorems.Energy.uniformEnergyIffRH
+#print axioms SmollReemanian.StrongTheorems.Energy.w9EnergyWindowsThroughNine
+#print axioms SmollReemanian.StrongTheorems.Energy.postW9EnergyWindowsIffRH
+#print axioms SmollReemanian.StrongTheorems.Energy.energyStepFromNineIffRH
+#print axioms SmollReemanian.StrongTheorems.Energy.strongPNTFitGivesEnergyWindow
+#print axioms SmollReemanian.StrongTheorems.Energy.strongPNTContractionGivesEnergyStep
+#print axioms SmollReemanian.StrongTheorems.Energy.allStrongPNTFitsGiveRH
+#print axioms SmollReemanian.StrongTheorems.Energy.checkedTailPacketGivesRH
+#print axioms SmollReemanian.StrongTheorems.Spectral.exactFinitePlusTail
+#print axioms SmollReemanian.StrongTheorems.Spectral.exactTailRealError
+#print axioms SmollReemanian.StrongTheorems.Spectral.geometricTailNormBound
+#print axioms SmollReemanian.StrongTheorems.Spectral.spectralMomentEnclosure
+#print axioms SmollReemanian.StrongTheorems.Spectral.spectralTailTelescopingGivesRH
+#print axioms SmollReemanian.StrongTheorems.Spectral.conePrefixMomentError
+#print axioms SmollReemanian.StrongTheorems.Spectral.conePrefixTelescopingGivesRH
+#print axioms SmollReemanian.StrongTheorems.Spectral.dualLowerBoundsActual
+#print axioms SmollReemanian.StrongTheorems.Spectral.actualBoundsDualUpper
+#print axioms SmollReemanian.StrongTheorems.Spectral.dualLowerMonotone
+#print axioms SmollReemanian.StrongTheorems.Spectral.dualUpperMonotone
+#print axioms SmollReemanian.StrongTheorems.Spectral.dualEnvelopesDoNotCross
+#print axioms SmollReemanian.StrongTheorems.Spectral.dualEnvelope
+#print axioms SmollReemanian.StrongTheorems.Spectral.dualEnvelopeFitsGiveRH
+#print axioms SmollReemanian.StrongTheorems.Packets.rowPacketCheckArithmetic
+#print axioms SmollReemanian.StrongTheorems.Packets.rowPacketNominalVariation
+#print axioms SmollReemanian.StrongTheorems.Packets.rowPacketVariation
+#print axioms SmollReemanian.StrongTheorems.Packets.cofinalRowPacketsGiveRH
+#print axioms SmollReemanian.StrongTheorems.Packets.massPacketCheckNumeric
+#print axioms SmollReemanian.StrongTheorems.Packets.massPacketTrueTail
+#print axioms SmollReemanian.StrongTheorems.Packets.massPacketVariation
+#print axioms SmollReemanian.StrongTheorems.Packets.discretePrecisionIndex
+#print axioms SmollReemanian.StrongTheorems.Packets.discretePacketsGiveCofinalVariation
+#print axioms SmollReemanian.StrongTheorems.Packets.discretePacketsGiveRH
