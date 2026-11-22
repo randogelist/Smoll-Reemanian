@@ -326,3 +326,15 @@ example (s : Finset ActualPairIndex) (N : ℕ)
         (coneMomentEnclosure s).approximation (coneResidualBound s) N ≤ 1) :
     ActualMomentEnergyWindow N :=
   actualMomentEnergyWindow_of_geometricFiniteRowUpper s N hfit
+
+-- Direct nominal Bernstein row evaluation from actual canonical
+-- complex zero occurrences, without approximate moment differences.
+example (z : ℂ) (N j : ℕ) :
+    bernsteinWeight (fun n => (z ^ (n + 1)).re) N j =
+      (spectralTerm N j z).re :=
+  bernsteinWeight_rePower_eq_spectralTerm_re z N j
+
+example (s : Finset ActualPairIndex) (N j : ℕ) :
+    bernsteinWeight (coneMomentEnclosure s).approximation N j =
+      ∑ i ∈ s, (spectralTerm N j (canonicalNode i)).re :=
+  coneFiniteSpectralRow_eq_directTerms s N j
