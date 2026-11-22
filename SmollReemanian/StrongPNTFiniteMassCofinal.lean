@@ -51,7 +51,7 @@ theorem actualVariation_le_finiteMassNominalRowUpper
     _ ≤ rowVariation (coneMomentEnclosure s).approximation N +
         finiteMassGeometricRadius s lower *
           (1 + 2 * finiteMassGeometricRadius s lower) ^ N :=
-      add_le_add_left
+      add_le_add_right
         (coneGeometricRowError_le_finiteMassMajorant s lower hlower N)
         (rowVariation (coneMomentEnclosure s).approximation N)
 
