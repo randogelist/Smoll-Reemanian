@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   archive:
-    name: Tag and retire 14 main ancestors plus 3 verified successor ancestors
+    name: Tag and retire audited or exactly content-subsumed branches
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -60,6 +60,24 @@ jobs:
             | tee maintenance-results/superseded/archive-status.txt
           grep -E '^SMOLL_SUPERSEDED_ARCHIVE=PASS' \
             maintenance-results/superseded/archive-status.txt
+
+      - name: Revalidate remaining codex branches for exact main content subsumption
+        run: |
+          set -euo pipefail
+          mkdir -p maintenance-results/content-subsumed
+          python3 maintenance/archive-2026-11-22/archive_content_subsumed_branches.py preflight \
+            | tee maintenance-results/content-subsumed/preflight-status.txt
+          grep -E '^SMOLL_CONTENT_SWEEP_PREFLIGHT=PASS' \
+            maintenance-results/content-subsumed/preflight-status.txt
+
+      - name: Archive exact content-subsumed branch tips
+        run: |
+          set -euo pipefail
+          python3 maintenance/archive-2026-11-22/archive_content_subsumed_branches.py archive \
+            | tee maintenance-results/content-subsumed/archive-status.txt
+          grep -E '^SMOLL_CONTENT_SWEEP_ARCHIVE=PASS' \
+            maintenance-results/content-subsumed/archive-status.txt
+
       - name: Publish branch cleanup evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -77,11 +95,17 @@ jobs:
             echo
             echo 'No mathematical files, Lean sources, or default-branch refs changed.'
             echo 'Each retired branch tip is preserved at an exact-SHA archive tag.'
-            echo 'Deletions require a current main-ancestor check and force-with-lease.'
+            echo 'Deletions require no open PR, no active CI, and force-with-lease.'
+            echo 'Nonancestor tips additionally require exact changed-tree entries on main.'
             echo
-            if test -f maintenance-results/archive-status.txt; then
-              echo '```text'
-              tail -n 20 maintenance-results/archive-status.txt
-              echo '```'
-            fi
+            for status in \
+              maintenance-results/archive-status.txt \
+              maintenance-results/superseded/archive-status.txt \
+              maintenance-results/content-subsumed/archive-status.txt; do
+              if test -f "$status"; then
+                echo '```text'
+                tail -n 20 "$status"
+                echo '```'
+              fi
+            done
           } >> "$GITHUB_STEP_SUMMARY"
