@@ -25,7 +25,6 @@ No local Lean/Lake execution or kernel audit; external matched CI only.
 -/
 
 set_option autoImplicit false
-noncomputable section
 open scoped BigOperators
 
 namespace SmollReemanian
@@ -50,6 +49,8 @@ def check (C : RationalMassPacket) : Bool :=
       C.massRadius * (1 + 2 * C.massRadius) ^ C.base.degree ≤
         C.base.tail) &&
     C.base.check
+
+noncomputable section
 
 /-- Explicitly extract the *numeric* tail-budget inequality from a
 successful proof-free raw checker. -/
