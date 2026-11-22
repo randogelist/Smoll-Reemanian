@@ -1,0 +1,6 @@
+FINAL_CONSOLIDATION_SWEEP
+DATE_UTC=2026-11-22T11:31:00Z
+MAIN_SHA=04c3be16112066114f426b0bfc624a492b8bbcb2
+MERGED_PR=10
+PURPOSE=Archive and lease-delete only exact-tagged branch tips now retained by main or a verified live successor.
+BOUNDARY=No mathematical source, theorem claim, witness admission, or main ref is modified by this maintenance receipt.
