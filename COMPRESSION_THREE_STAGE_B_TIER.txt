@@ -1,12 +1,11 @@
 SMOLL-REEMANIAN — THREE-STAGE NATIVE-C BINARY PACKAGING
-STATUS=B_TIER_SEMANTICS_WITH_EXTERNALLY_VERIFIED_NATIVE_TRANSPORT
+STATUS=A_TIER_NATIVE_TRANSPORT;B_TIER_PAYLOAD_SEMANTICS
 DATE=2026-11-22
 BASE_MAIN_COMMIT=a7f9c2a89cb1c7a84b75699aee335d3fd3230a71
-INITIAL_COMPRESSION_COMMIT=1f7c395548ad3738688201521f8fc61e1bf6aad4
-MAIN_SYNC_COMMIT=ea2c2088eb2f666c6ffff12281d91c5a67385dbf
 BRANCH=codex/main-three-stage-native-c-compression
+VERIFIED_COMMIT=0ebb8ff3740ceacfce45d0f078ce04e4aa4af169
 PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
-LOCAL_TARGET=LOSSLESS_THREE_STAGE_CERTIFICATE_TRANSPORT
+LOCAL_TARGET=LOSSLESS_THREE_STAGE_CERTIFICATE_AND_LEAN_SOURCE_TRANSPORT
 LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
 
 CROSS_BRANCH_ANCHOR
@@ -14,38 +13,35 @@ CROSS_BRANCH_ANCHOR
   PNT_PROTOCOLL_TESTER/raw_c/PNTGWRAW1
   randogelist/test independent binary-gateway consumer
 
-IDENTIFIED SOFTWARE COMPRESSION
+SOFTWARE STAGES
   STAGE_A_PRODUCER
     Authorized external mathematical tooling emits three immutable payloads.
     This stage owns all semantic evidence and receipts.
 
   STAGE_B_BINARY_PACKAGE
-    A native C11 packer writes exactly three ordered records, one digest per
-    record, and one digest over the complete package prefix. Packaging is
-    lossless and deliberately does not reinterpret mathematical fields.
+    Native C11 writes exactly three ordered records, one digest per record,
+    and one digest over the complete package prefix. Packaging is lossless and
+    deliberately does not reinterpret mathematical fields.
 
   STAGE_C_CONSUMER
-    A native C11 verifier checks framing, fixed names, order, sizes, record
-    hashes, package hash, truncation and trailing-byte rejection before any
-    later semantic consumer is allowed to inspect the payloads.
+    Native C11 verifies framing, fixed names, order, sizes, record hashes,
+    package hash, truncation and trailing-byte rejection before any semantic
+    consumer is allowed to inspect the payloads.
 
-IDENTIFIED MATHEMATICAL PAYLOADS
+MATHEMATICAL PAYLOADS
   RECORD_1=stage1.spectral-prefix
     Intended contents: finite canonical-node boxes, direct spectral-row
-    enclosures from coneFiniteSpectralRow_eq_directTerms, and certified lower
-    canonical mass. Actual node and interval soundness remains external.
+    enclosures, certified lower canonical mass, and producer receipts.
 
   RECORD_2=stage2.row-mass
-    Intended contents: exact finite RationalRowPacket and RationalMassPacket
-    fields, arithmetic checker output, and hashes binding them to record 1.
-    Boolean acceptance alone does not imply semantic soundness.
+    Intended contents: exact RationalRowPacket and RationalMassPacket fields,
+    arithmetic checker output, and hashes binding them to record 1.
 
   RECORD_3=stage3.cofinal-link
     Intended contents: precision k, degree N with k <= N, target <= 1 + 1/k,
-    predecessor/root hashes, and the schedule link used toward
-    DiscreteSoundRationalMassPackets. Cofinality remains an external theorem.
+    predecessor/root hashes, and the cofinal schedule receipt.
 
-WIRE_FORMAT=SMOLL3PKG1
+OUTER_WIRE_FORMAT=SMOLL3PKG1
   magic[16]
   version:LE32=1
   record_count:LE32=3
@@ -59,42 +55,44 @@ WIRE_FORMAT=SMOLL3PKG1
     payload:U8[payload_length]
   package_prefix_sha256:U8[32]
 
-NATIVE_C_TRUST_BOUNDARY
-  The C program does not invoke Lean, Lake, Python, Docker, tar, a shell, or a
-  network client. OpenSSL EVP supplies SHA-256. The optional Python entrypoint
-  is only an exec-style launcher and implements no second verifier.
+INNER_SOURCE_FORMAT=SMOLLSRC1
+  canonical lexical path order
+  per-file path, length, SHA-256 and exact source bytes
+  per-stage prefix SHA-256
+  fail-closed explicit source-stage classification
 
-  Native acceptance proves only transport integrity and canonical framing.
-  It does not prove:
-    - that any listed zero or canonical node is genuine;
-    - that an interval enclosure contains the true spectral value;
-    - that a mass lower bound is mathematically sound;
-    - that RationalRowPacket.NominalSound holds;
-    - that packets exist at every precision;
-    - the Riemann Hypothesis.
-
-EXTERNAL_NATIVE_EVIDENCE
-  VERIFIED_TRANSPORT_COMMIT=1f7c395548ad3738688201521f8fc61e1bf6aad4
-  VERIFIED_RUN=45011862461
-  VERIFIED_ARTIFACT_ID=14749584926
+EXACT_HEAD_NATIVE_EVIDENCE
+  RUN=45013366187
+  ARTIFACT_ID=14750797201
+  ARTIFACT_SHA256=bf1a91a039b5f7989673d2dfeffc280b70d156d1130a0ae29bbc80864800f984
   COMPILER=Ubuntu_cc_13_3_0_C11_Wall_Wextra_Werror_pedantic
   HASH_PROVIDER=OpenSSL_3_0_13_EVP_SHA256
+  SOURCE_FILES=163
+  STAGE_COUNTS=108,51,4
+  OUTER_PAYLOAD_BYTES=1365096
+  OUTER_PACKAGE_SHA256=a66222dcbb853f1eb9d5bb419627dc53e5e81fe343714e14f8d7a462ee2752cb
   PACK=PASS
   VERIFY=PASS
-  EXEC_ONLY_WRAPPER=PASS
-  UNPACK_BYTE_IDENTITY=PASS
-  TRAILING_BYTE_REJECTION=PASS
-  SAMPLE_PACKAGE_SHA256=39d97796c2e204af8140cc91dfc232433f801e282024fb6f91884b66e013a342
-  NOTE=Every_subsequent_branch_head_requires_its_own_matching_external_run
+  UNPACK=PASS
+  BYTE_IDENTITY=PASS_163_OF_163
+  INTERNAL_TAMPER_REJECTION=PASS
+  OUTER_TAMPER_REJECTION=PASS
+
+TRUST_BOUNDARY
+  The native programs do not invoke Lean, Lake, Python, Docker, tar, a shell,
+  or a network client. Native acceptance proves transport integrity, canonical
+  framing and source-byte identity only.
+
+  It does not prove genuine canonical nodes, interval soundness, mass
+  soundness, RationalRowPacket.NominalSound, existence of packets at every
+  precision, or the Riemann Hypothesis.
 
 CURRENT_ENDPOINT
-  The branch contains the current main finite shifted-Taylor layer together
-  with a native C11 transport, protocol document, thin launcher, and external
-  GitHub Actions test. The software transport has a successful external run;
-  the three mathematical payload schemas and their semantic producer receipts
-  remain B-tier and intentionally unresolved.
+  The outer three-stage transport and inner full-Lean source cutout are
+  externally verified. The theorem caller surface is separately compiled and
+  audited by the Lean workflow. Payload semantics remain explicit and open.
 
 NEXT_SCOPED_ENDPOINT
-  Freeze canonical byte schemas for the three payloads, then bind producer
-  receipts to the existing Lean semantic premises without moving those
-  premises into the native transport layer.
+  Freeze canonical byte schemas for all three semantic payloads and bind each
+  field to an externally audited producer receipt matching the existing Lean
+  premises.

@@ -1,8 +1,8 @@
 SMOLL-REEMANIAN — STRONG THEOREM NATIVE LEAN CUTOUT
-STATUS=CANDIDATE_AWAITING_MATCHED_EXTERNAL_LEAN_AND_NATIVE_C_EVIDENCE
+STATUS=A_TIER_STRONG_INTERFACE_AND_NATIVE_SOURCE_TRANSPORT;SEMANTIC_CERTIFICATE_OPEN
 DATE=2026-11-22
 BRANCH=codex/main-three-stage-native-c-compression
-PARENT=d9b9895be3452f415094ee9a6cf82c254f8a5800
+VERIFIED_COMMIT=0ebb8ff3740ceacfce45d0f078ce04e4aa4af169
 PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
 LOCAL_TARGET=INTEGRATE_STRONG_THEOREMS_AND_NATIVE_SOURCE_CUTOUT
 LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
@@ -20,16 +20,31 @@ STRONG_THEOREM_ENTRYPOINT
   9 nativeRH_of_actualPositiveRealization
  10 nativeRH_of_actualFluxInterface
 
+EXTERNAL_LEAN_EVIDENCE
+  RUN=45013366172
+  ARTIFACT_ID=14751151980
+  ARTIFACT_SHA256=6fc81f6e68124521456dd2f754077b64a537f10eb235d215676389085c9362af
+  SOURCE_INVENTORY=159
+  COMPILED_MODULES=1
+  REUSED_MODULES=158
+  EXISTING_EXACT_TYPES=PASS
+  EXISTING_FRESH_AXIOM_AUDIT=PASS
+  STRONG_THEOREM_EXACT_TYPES=PASS_10_OF_10
+  STRONG_THEOREM_AXIOMS=PASS_10_OF_10_STANDARD_ONLY
+  ALLOWED_AXIOMS={propext,Classical.choice,Quot.sound}
+  WITNESS_ADMISSION=OPEN
+  RH_PROVED=FALSE
+
 SEMANTIC_THREE_STAGE_TARGET
   NativeThreeStageCertificate := DiscreteSoundRationalMassPackets
 
-  This is not inhabited by transport acceptance.  It still requires, at every
+  This is not inhabited by transport acceptance. It still requires, at every
   positive integer precision, a finite rational mass packet, accepted Boolean
   arithmetic, actual finite spectral mass soundness, nominal coefficient-box
   soundness, sufficient degree, and a near-one target.
 
 NATIVE_SOURCE_PARTITION
-  STAGE_1_FOUNDATION
+  STAGE_1_FOUNDATION=108
     AWPIRH/**.lean
     AngularMaster/**.lean
     RH_HilbertLimit/**.lean
@@ -37,32 +52,46 @@ NATIVE_SOURCE_PARTITION
     W9Certificate/**.lean
     OriginTrace.lean
 
-  STAGE_2_STRONG_THEOREMS
+  STAGE_2_STRONG_THEOREMS=51
     SmollReemanian.lean
     SmollReemanian/**.lean
 
-  STAGE_3_AUDIT_AND_ADMISSION
+  STAGE_3_AUDIT_AND_ADMISSION=4
     ci/**.lean
     candidates/**.lean when present
 
-NATIVE_TOOL
-  compression/cutout/native/smoll_lean_cutout.c
-  commands={build,verify,unpack}
-  internal_format=SMOLLSRC1
-  outer_format=SMOLL3PKG1
-  hash=SHA256_via_OpenSSL_EVP
+EXTERNAL_NATIVE_EVIDENCE
+  RUN=45013366187
+  ARTIFACT_ID=14750797201
+  ARTIFACT_SHA256=bf1a91a039b5f7989673d2dfeffc280b70d156d1130a0ae29bbc80864800f984
+  LEAN_SOURCE_FILES=163
+  INTERNAL_FORMAT=SMOLLSRC1
+  OUTER_FORMAT=SMOLL3PKG1
+  OUTER_PAYLOAD_BYTES=1365096
+  OUTER_PACKAGE_SHA256=a66222dcbb853f1eb9d5bb419627dc53e5e81fe343714e14f8d7a462ee2752cb
+  BUILD=PASS_C11_WALL_WEXTRA_WERROR_PEDANTIC
+  INTERNAL_VERIFY=PASS
+  OUTER_VERIFY=PASS
+  RECONSTRUCTION=PASS_163_OF_163_BYTE_IDENTICAL
+  INTERNAL_TAMPER_REJECTION=PASS
+  OUTER_TAMPER_REJECTION=PASS
 
 TRUST_BOUNDARY
   Native source cutout proves deterministic byte preservation, stage
   classification, bounded framing, per-file hashes, bundle hashes, and exact
-  reconstruction.  It does not compile Lean and does not establish any
-  theorem.  The external witness workflow remains the only authorized Lean
-  compiler and kernel-audit location.
+  reconstruction. It does not compile Lean and does not establish any theorem.
 
-PROMOTION_REQUIREMENTS
-  A. exact-head native source-cutout workflow PASS;
-  B. exact-head external Lean source compilation PASS;
-  C. stable theorem exact types confirmed;
-  D. transitive axioms standard-only for all ten entrypoints;
-  E. no native RH admission unless an unconditional candidate is separately
-     admitted by the existing candidate gate.
+  External Lean evidence establishes the ten alias types and their standard-only
+  transitive axiom records. It does not supply any premise required by those
+  aliases and does not construct an argument-free RH witness.
+
+CURRENT_ENDPOINT
+  The main StrongPNT/spectral/packet/realization/flux theorem surface is
+  integrated and externally audited. Every Lean source is reproducibly cut out
+  through the three native stages. The next unresolved layer is the semantic
+  content of the three payloads, not the transport or theorem caller surface.
+
+NEXT_SCOPED_ENDPOINT
+  Freeze canonical binary schemas for spectral-prefix, row-mass, and cofinal-link
+  payloads; then bind producer receipts to actual node/interval soundness,
+  nominal packet soundness, mass soundness, and the cofinal packet schedule.
