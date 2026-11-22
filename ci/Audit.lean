@@ -145,3 +145,8 @@ import SmollReemanian
 #print axioms SmollReemanian.coneMomentEnclosure_error_eq_geometric
 #print axioms SmollReemanian.actualBernsteinEnergy_le_geometricFiniteRowEnergyUpper
 #print axioms SmollReemanian.actualMomentEnergyWindow_of_geometricFiniteRowUpper
+
+#print axioms SmollReemanian.finiteMassGeometricRadius_nonneg
+#print axioms SmollReemanian.coneResidualBound_le_finiteMassGeometricRadius
+#print axioms SmollReemanian.coneGeometricRowError_le_finiteMassMajorant
+#print axioms SmollReemanian.coneBernsteinTotalError_le_finiteMassMajorant
