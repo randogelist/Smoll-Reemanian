@@ -1,5 +1,5 @@
 import SmollReemanian.BernsteinEnergyWindow
-import Mathlib.Tactic.Omega
+import Lean.Elab.Tactic.Omega
 import Mathlib.Tactic.NormNum
 import RH_HilbertLimit.ActualXi
 
@@ -146,7 +146,6 @@ theorem BERNSTEIN_NTH_MOMENT_WINDOW_IFF
   exact BERNSTEIN_ENERGY_WINDOW_IFF
     (Finset.range (N + 1)) (nextBernsteinBaseline u N)
     (bernsteinLeadingCoeff N) (u N) cap (bernsteinLeadingCoeff_energy_pos N)
-
 
 /-- Exact rational leading-coefficient energy at degree ten. -/
 theorem bernsteinLeadingCoeff_energy_ten :
