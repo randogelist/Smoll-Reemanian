@@ -1,0 +1,110 @@
+name: Native three-stage compression
+
+on:
+  push:
+    paths:
+      - "compression/**"
+      - "COMPRESSION_THREE_STAGE_B_TIER.txt"
+      - ".github/workflows/native-compression.yml"
+  pull_request:
+    paths:
+      - "compression/**"
+      - "COMPRESSION_THREE_STAGE_B_TIER.txt"
+      - ".github/workflows/native-compression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoll-native-compression-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  native-compression:
+    name: Build and test SMOLL3PKG1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Build the native C11 transport
+        run: |
+          set -euo pipefail
+          mkdir -p compression-ci
+          cc --version | tee compression-ci/cc-version.txt
+          openssl version | tee compression-ci/openssl-version.txt
+          make -C compression/native clean all 2>&1 | tee compression-ci/build.log
+          compression/native/bin/smoll3_package describe | tee compression-ci/describe.log
+
+      - name: Exercise pack, verify, unpack, wrapper, and rejection
+        run: |
+          set -euo pipefail
+          mkdir -p compression-ci/input
+          cat > compression-ci/input/stage1.spectral-prefix <<'EOF'
+          format=smoll-spectral-prefix-v1
+          degree=10
+          direct_row_identity=coneFiniteSpectralRow_eq_directTerms
+          semantic_soundness=external
+          EOF
+          cat > compression-ci/input/stage2.row-mass <<'EOF'
+          format=smoll-row-mass-v1
+          rational_check=finite-only
+          nominal_soundness=external
+          mass_soundness=external
+          EOF
+          cat > compression-ci/input/stage3.cofinal-link <<'EOF'
+          format=smoll-cofinal-link-v1
+          precision=1
+          degree=10
+          cofinality=external
+          rh_claim=false
+          EOF
+
+          compression/native/bin/smoll3_package \
+            pack compression-ci/input compression-ci/sample.smoll3 \
+            | tee compression-ci/pack.log
+          compression/native/bin/smoll3_package \
+            verify compression-ci/sample.smoll3 \
+            | tee compression-ci/verify.log
+          python3 compression/raw/runner.py \
+            verify compression-ci/sample.smoll3 \
+            | tee compression-ci/wrapper.log
+          compression/native/bin/smoll3_package \
+            unpack compression-ci/sample.smoll3 compression-ci/unpacked \
+            | tee compression-ci/unpack.log
+
+          cmp compression-ci/input/stage1.spectral-prefix \
+            compression-ci/unpacked/stage1.spectral-prefix
+          cmp compression-ci/input/stage2.row-mass \
+            compression-ci/unpacked/stage2.row-mass
+          cmp compression-ci/input/stage3.cofinal-link \
+            compression-ci/unpacked/stage3.cofinal-link
+
+          cp compression-ci/sample.smoll3 compression-ci/tampered.smoll3
+          printf 'X' >> compression-ci/tampered.smoll3
+          if compression/native/bin/smoll3_package \
+              verify compression-ci/tampered.smoll3 \
+              > compression-ci/tamper.log 2>&1; then
+            echo "tampered package was incorrectly accepted" >&2
+            exit 1
+          fi
+          grep -F "SMOLL3_REJECTED" compression-ci/tamper.log
+          sha256sum compression-ci/sample.smoll3 \
+            | tee compression-ci/sample.sha256
+          echo "SMOLL3_EXTERNAL_TEST=PASS" | tee compression-ci/result.txt
+
+      - name: Retain native packaging evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smoll-native-compression-${{ github.sha }}-${{ github.run_attempt }}
+          path: compression-ci/
+          if-no-files-found: error
+          retention-days: 90

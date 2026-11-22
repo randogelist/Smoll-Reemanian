@@ -1,0 +1,82 @@
+SMOLL-REEMANIAN — THREE-STAGE NATIVE-C BINARY PACKAGING
+STATUS=B_TIER_ARCHITECTURE_WITH_EXTERNAL_CI_REQUIRED
+DATE=2026-11-22
+BASE_COMMIT=3626964194d35dff04a798e595d86385dbfcded8
+BRANCH=codex/main-three-stage-native-c-compression
+PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
+LOCAL_TARGET=LOSSLESS_THREE_STAGE_CERTIFICATE_TRANSPORT
+LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
+
+CROSS_BRANCH_ANCHOR
+  randogelist/Methlib:STRONGPNT_SELF_CONTAINED_BINARY_CLOSURE
+  PNT_PROTOCOLL_TESTER/raw_c/PNTGWRAW1
+  randogelist/test independent binary-gateway consumer
+
+IDENTIFIED SOFTWARE COMPRESSION
+  STAGE_A_PRODUCER
+    Authorized external mathematical tooling emits three immutable payloads.
+    This stage owns all semantic evidence and receipts.
+
+  STAGE_B_BINARY_PACKAGE
+    A native C11 packer writes exactly three ordered records, one digest per
+    record, and one digest over the complete package prefix. Packaging is
+    lossless and deliberately does not reinterpret mathematical fields.
+
+  STAGE_C_CONSUMER
+    A native C11 verifier checks framing, fixed names, order, sizes, record
+    hashes, package hash, truncation and trailing-byte rejection before any
+    later semantic consumer is allowed to inspect the payloads.
+
+IDENTIFIED MATHEMATICAL PAYLOADS
+  RECORD_1=stage1.spectral-prefix
+    Intended contents: finite canonical-node boxes, direct spectral-row
+    enclosures from coneFiniteSpectralRow_eq_directTerms, and certified lower
+    canonical mass. Actual node and interval soundness remains external.
+
+  RECORD_2=stage2.row-mass
+    Intended contents: exact finite RationalRowPacket and RationalMassPacket
+    fields, arithmetic checker output, and hashes binding them to record 1.
+    Boolean acceptance alone does not imply semantic soundness.
+
+  RECORD_3=stage3.cofinal-link
+    Intended contents: precision k, degree N with k <= N, target <= 1 + 1/k,
+    predecessor/root hashes, and the schedule link used toward
+    DiscreteSoundRationalMassPackets. Cofinality remains an external theorem.
+
+WIRE_FORMAT=SMOLL3PKG1
+  magic[16]
+  version:LE32=1
+  record_count:LE32=3
+  for stage_id in 1,2,3:
+    stage_id:U8
+    reserved:U8[3]=0
+    name_length:LE16
+    payload_length:LE64
+    payload_sha256:U8[32]
+    fixed_name:U8[name_length]
+    payload:U8[payload_length]
+  package_prefix_sha256:U8[32]
+
+NATIVE_C_TRUST_BOUNDARY
+  The C program does not invoke Lean, Lake, Python, Docker, tar, a shell, or a
+  network client. OpenSSL EVP supplies SHA-256. The optional Python entrypoint
+  is only an exec-style launcher and implements no second verifier.
+
+  Native acceptance proves only transport integrity and canonical framing.
+  It does not prove:
+    - that any listed zero or canonical node is genuine;
+    - that an interval enclosure contains the true spectral value;
+    - that a mass lower bound is mathematically sound;
+    - that RationalRowPacket.NominalSound holds;
+    - that packets exist at every precision;
+    - the Riemann Hypothesis.
+
+CURRENT_ENDPOINT
+  A branch-local C11 transport, protocol document, thin launcher, and external
+  GitHub Actions test are prepared. No A-tier status is assigned until the
+  matching external native-C workflow succeeds at the exact branch head.
+
+NEXT_SCOPED_ENDPOINT
+  Freeze canonical byte schemas for the three payloads, then bind producer
+  receipts to the existing Lean semantic premises without moving those
+  premises into the native transport layer.
