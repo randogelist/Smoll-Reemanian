@@ -4,7 +4,7 @@ This layer places every repository Lean source into one of the three existing `S
 
 The source partition is fixed and fail-closed:
 
-1. `stage1.spectral-prefix` contains the vendored analytic/RH/W9 foundation.
+1. `stage1.spectral-prefix` contains the vendored analytic/RH/W9 foundation, including `AngularMaster`.
 2. `stage2.row-mass` contains `SmollReemanian.lean` and every project theorem module, including `SmollReemanian.StrongTheorems`.
 3. `stage3.cofinal-link` contains Lean audit and candidate-admission sources.
 

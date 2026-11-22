@@ -25,7 +25,7 @@ The final digest covers all preceding bundle bytes.  No trailing bytes are accep
 
 ## Classification
 
-Stage 1 accepts only paths under `AWPIRH/`, `RH_HilbertLimit/`, `RiemannHypothesis/`, or `W9Certificate/`, plus `OriginTrace.lean`.
+Stage 1 accepts only paths under `AWPIRH/`, `AngularMaster/`, `RH_HilbertLimit/`, `RiemannHypothesis/`, or `W9Certificate/`, plus `OriginTrace.lean`.
 
 Stage 2 accepts only `SmollReemanian.lean` and paths under `SmollReemanian/`.
 

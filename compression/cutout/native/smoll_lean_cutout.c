@@ -96,6 +96,7 @@ static int valid_relative_path(const char *path) {
 static unsigned classify_source(const char *path) {
     if (strcmp(path, "OriginTrace.lean") == 0 ||
         starts_with(path, "AWPIRH/") ||
+        starts_with(path, "AngularMaster/") ||
         starts_with(path, "RH_HilbertLimit/") ||
         starts_with(path, "RiemannHypothesis/") ||
         starts_with(path, "W9Certificate/"))

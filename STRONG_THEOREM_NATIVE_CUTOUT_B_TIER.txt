@@ -31,6 +31,7 @@ SEMANTIC_THREE_STAGE_TARGET
 NATIVE_SOURCE_PARTITION
   STAGE_1_FOUNDATION
     AWPIRH/**.lean
+    AngularMaster/**.lean
     RH_HilbertLimit/**.lean
     RiemannHypothesis/**.lean
     W9Certificate/**.lean

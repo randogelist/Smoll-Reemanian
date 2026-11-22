@@ -83,8 +83,9 @@ jobs:
           set -euo pipefail
           {
             printf '%s\n' OriginTrace.lean SmollReemanian.lean
-            find AWPIRH RH_HilbertLimit RiemannHypothesis W9Certificate \
-              SmollReemanian ci candidates -type f -name '*.lean' -print
+            find AWPIRH AngularMaster RH_HilbertLimit RiemannHypothesis \
+              W9Certificate SmollReemanian ci candidates \
+              -type f -name '*.lean' -print
           } | LC_ALL=C sort -u > compression-ci/original-paths.txt
           find compression-ci/reconstructed -type f -name '*.lean' -print \
             | sed 's#^compression-ci/reconstructed/##' \
