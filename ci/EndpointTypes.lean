@@ -336,3 +336,33 @@ example (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
       finiteMassGeometricRadius s lower *
         (1 + 2 * finiteMassGeometricRadius s lower) ^ N :=
   coneBernsteinTotalError_le_finiteMassMajorant s lower hlower N
+
+-- The packet's concrete fields contain only finite rational data.
+example (C : RationalRowPacket)
+    (hcheck : C.check = true) :
+    C.rowUpper + C.tail ≤ C.target :=
+  C.check_arithmetic hcheck
+
+example (C : RationalRowPacket) (s : Finset ActualPairIndex)
+    (hbox : C.NominalSound s) :
+    rowVariation (coneMomentEnclosure s).approximation C.degree ≤
+      (C.rowUpper : ℝ) :=
+  C.nominalVariation_le_rowUpper s hbox
+
+-- Crucially, the Boolean alone does not claim soundness of the
+-- numerical approximations of actual canonical zero data.
+example (C : RationalRowPacket)
+    (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
+    (hlower : ∀ i ∈ s, lower i ≤ (canonicalNode i).re)
+    (hnominal : C.NominalSound s)
+    (htail :
+      finiteMassGeometricRadius s lower *
+        (1 + 2 * finiteMassGeometricRadius s lower) ^ C.degree ≤
+          (C.tail : ℝ))
+    (hcheck : C.check = true) :
+    actualVariation C.degree ≤ (C.target : ℝ) :=
+  C.actualVariation_le_target_of_check s lower hlower hnominal htail hcheck
+
+example (h : CofinalSoundRationalRowPackets) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinalSoundRationalRowPackets h
