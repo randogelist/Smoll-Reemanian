@@ -21,11 +21,12 @@ No local Lean/Lake execution or local kernel audits; CI only.
 -/
 
 set_option autoImplicit false
-noncomputable section
 
 namespace SmollReemanian
 
 open RH_HilbertLimit
+
+noncomputable section
 
 /-- Explicitly separated cofinal soundness obligation. The raw packet
 has no proof fields; actual spectral node information is verified
@@ -52,6 +53,8 @@ theorem nativeRH_of_cofinalSoundRationalMassPackets
   exact ⟨C.base.degree, hN,
     (C.actualVariation_le_target_of_check s hMass
       hNominal hcheck).trans htarget⟩
+
+end
 
 /-- Closed, trivial degree-zero arithmetic smoke packet. This does
 NOT purport to be a global or post-W9 witness. -/
