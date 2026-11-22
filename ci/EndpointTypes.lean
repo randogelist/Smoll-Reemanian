@@ -307,3 +307,15 @@ example :
           logDeriv Complex.Gammaℝ (3 / 2 : ℂ) -
           regularizedPrimeLogDerivative (3 / 2 : ℂ)) :=
   actualLogDerivative_one_eq_archimedean_sub_regularized
+
+-- W9 excludes all zeta-one zeros from the full radius-three disk.
+example {s : ℂ}
+    (hs : s ∈ Metric.closedBall (3 / 2 : ℂ) (3 : ℝ)) :
+    riemannZeta₁ s ≠ 0 :=
+  riemannZetaOne_ne_zero_closedBall_three hs
+
+-- Any explicit radius-three sphere bound gives the stronger Cauchy estimate.
+example (C : ℝ) (hC : RegularizedPrimeSphereBoundThree C) (n : ℕ) :
+    ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
+      n.factorial * C / (3 : ℝ) ^ n :=
+  regularizedPrimeLogDerivative_deriv_bound_radiusThree C hC n

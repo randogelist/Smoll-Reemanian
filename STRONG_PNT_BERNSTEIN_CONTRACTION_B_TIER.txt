@@ -270,3 +270,30 @@ At s=3/2 and theta coordinate z=1,
 This is the exact handoff from the prime-side regularization to the
 literal HVR moment-generating logarithmic derivative. It is not a
 quantitative all-order enclosure or Bernstein contraction.
+
+18. W9 RADIUS-THREE UPGRADE
+
+The earlier right-half-plane argument only used a radius 4/3 contour.
+A stronger W9 argument uses the actual zeta-zero classification:
+
+  closedBall(3/2,3) has Re(s) >= -3/2 and |Im(s)| <= 3.
+
+If riemannZeta1(s)=0 away from s=1, then zeta(s)=0.
+Such a zero cannot be trivial, because all trivial zeros are -2,-4,...
+and the disk has Re(s)>=-3/2. Therefore it would be a nontrivial zero.
+W9 forces every such zero to have |Im(s)|>13/2, contradiction.
+
+Hence zeta1 is zero-free on closedBall(3/2,3). A boundary bound C on
+sphere(3/2,3) gives
+  ||D^n Preg(3/2)|| <= n!*C/3^n.
+
+Transporting distance one to s=1/2 then has negative-binomial ratio 1/3,
+whose closed form is
+  sum_m choose(m+n,n) (1/3)^m = (3/2)^(n+1).
+Thus the center derivative majorant becomes
+  ||D^n Preg(1/2)|| <= [3/(2^(n+1))] * n! * C,
+which DECAYS after division by n!, unlike the radius-4/3 estimate.
+
+The new quantitative target is therefore an explicit/checkable
+RegularizedPrimeSphereBoundThree C.
+No RH admission is claimed.
