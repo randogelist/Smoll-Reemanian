@@ -292,3 +292,24 @@ FIRST_DERIVATION_OBSTRUCTION:
   CAUSE=ANALYTICITY_GIVES_CONVERGENCE_BUT_NO_EXPLICIT_UNIFORM_TAIL_CONSTANT
   UNRESOLVED_REQUIREMENT=EFFECTIVE_LARGE_DISK_BOUND_OR_EQUIVALENT_KERNEL_CONTRACTION
 No RH admission follows from exact HasSum alone.
+
+19. RADIUS-THREE CENTER COEFFICIENT DECAY
+
+Combining the W9 zero-free radius-three disk with exact Taylor transport gives
+for any explicit boundary constant C:
+  ||D^n Preg(1/2)||
+    <= [n!*C/3^n] * (3/2)^(n+1)
+    = 3*n!*C/2^(n+1).
+
+Therefore after factorial normalization the regularized-prime center
+coefficients decay geometrically like 2^(-n).  This removes the growth
+problem of the earlier radius-4/3 contour.
+
+The remaining effective obstruction is now sharply:
+  construct a finite/source-audited RegularizedPrimeSphereBoundThree C
+with an explicit C.
+
+Compactness can show existence of some C, but a terminating certificate
+needs an actual checkable value or a stronger finite contour enclosure.
+No RH admission follows without that explicit input and the final
+archimedean/theta/Bernstein bookkeeping.

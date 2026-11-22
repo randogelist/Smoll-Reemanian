@@ -324,3 +324,11 @@ example (n : ℕ) :
               regularizedPrimeLogDerivative (3 / 2 : ℂ)))
       (iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)) :=
   regularizedPrimeLogDerivative_centerTaylor_hasSum n
+
+-- Radius-three W9 contour produces exponentially decaying center control.
+example (C : ℝ) (hC0 : 0 ≤ C)
+    (hC : RegularizedPrimeSphereBoundThree C) (n : ℕ) :
+    ‖iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)‖ ≤
+      ((n.factorial : ℝ) * C / (3 : ℝ) ^ n) *
+        (3 / 2 : ℝ) ^ (n + 1) :=
+  regularizedPrime_center_deriv_bound_radiusThree C hC0 hC n
