@@ -1,0 +1,758 @@
+{
+  "W9Certificate/Forward/StrictChecker.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Forward/StrictChecker.lean",
+    "git_blob_sha1": "b7bb1ac166edb4475f45c2d5c8f23654a407c01a",
+    "sha256": "21d8376663c8c80f3926fcf0ce463b08cce3c9ac5695d102f83aab01bd274374"
+  },
+  "W9Certificate/Forward/CutoffEightFlux.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Forward/CutoffEightFlux.lean",
+    "git_blob_sha1": "2e35782b063e90230fa478db4b2879b77f9f60bf",
+    "sha256": "f5cdfd17f9aece546d2e14e746664f8d084fe716e24502e9f6dcded87928f27c"
+  },
+  "RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/TwoRoutes/BernsteinMomentLimit.lean",
+    "git_blob_sha1": "858aa432128fed71a7f28f7655b046c7751f05b3",
+    "sha256": "126d043be990bd340dbcbe65915cebac6dbde7c1e340981bb589f86448adcb02"
+  },
+  "W9Certificate/Forward/NativePremises.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Forward/NativePremises.lean",
+    "git_blob_sha1": "795e2fe781945dd6521c8f72ed3968d4a58da1cd",
+    "sha256": "8032ba070bbb2c3ca3616666c46e739b7de1109ae217705d3f4d1fedebef65eb"
+  },
+  "W9Certificate/Actual.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Actual.lean",
+    "git_blob_sha1": "064b209d0fbb7987875a17c55ea8b9110ac83931",
+    "sha256": "358f33a8d237b2d6368d1cf34cfa2e3a9498faf9c3f893351a4c97b2cab67ed3"
+  },
+  "RH_HilbertLimit/ActualCancellationWitness.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/ActualCancellationWitness.lean",
+    "git_blob_sha1": "b82cdc052549d0f4cd886d4013dbba7b95ab5a17",
+    "sha256": "0daeeb9fab456f2d399cc95cfda2b94c55f03d2c403b92d3a18579a0a7d622d6"
+  },
+  "RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean",
+    "git_blob_sha1": "fd12d19e42855bdbc52e32d1a8a578420525c65c",
+    "sha256": "c3fc5526c908b81d4ff1a0d9d8398f8a7944f370bf308c7898f6b3611125bac7"
+  },
+  "W9Certificate/Forward/GeneratorGoals.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Forward/GeneratorGoals.lean",
+    "git_blob_sha1": "3d9705429bee72d19d4ccfb00e2ab1e916f232b8",
+    "sha256": "b25af3aa958754ec5d2e377b185b7aadd830e8bf5e02d0846b5bdc76b37d06eb"
+  },
+  "W9Certificate/Arithmetic.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Arithmetic.lean",
+    "git_blob_sha1": "ab7db25e9b962e68240ff70798bcee594708ca09",
+    "sha256": "e1acedda5020cf26615f283b7c63d75db778a3b270563730bbc4414ab9b70704"
+  },
+  "W9Certificate/Imported/AnchorHeight.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Imported/AnchorHeight.lean",
+    "git_blob_sha1": "2ed7e1329845c945def77496b8eb71a1eff7ff6f",
+    "sha256": "eac9b430a6d5f4e6e13313bbe57a27364864ead8209e2029e8e2103e643a3e0b"
+  },
+  "AngularMaster/LowHeightGeometry.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AngularMaster/LowHeightGeometry.lean",
+    "git_blob_sha1": "a465be9df5c43719e26f3c702fcb5417ddac8ba0",
+    "sha256": "524de1676223e39ace67404892e5ff78a69a37a77efbbe66aa8263498954a392"
+  },
+  "RH_HilbertLimit/ZeroBudgetCandidate.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/ZeroBudgetCandidate.lean",
+    "git_blob_sha1": "e4e88f59aab72667fe000f089eec9e19d3c781b8",
+    "sha256": "6bd77ae2b11382699d612b90205a3c31c0db6055163dcdd85dfa3a72f6835f65"
+  },
+  "RH_HilbertLimit/AnalyticClosure.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/AnalyticClosure.lean",
+    "git_blob_sha1": "3401a655de545ccf4efdb3552ae6246f77ee2928",
+    "sha256": "ed440ff35623939ee3b5b7d58b0c85836d0c3e425e9db60ed95e7cb3eb465c16"
+  },
+  "RH_HilbertLimit/Cancellation.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/Cancellation.lean",
+    "git_blob_sha1": "b6fdbd3f2a17ef9f1bdf99dbb448c5eb41851c91",
+    "sha256": "985602ead4c4b3581b6aef194a36da6ca1f78defbeaaadf328e0cf97749b9528"
+  },
+  "RH_HilbertLimit/EventualGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/EventualGrowth.lean",
+    "git_blob_sha1": "9248a37a6394395eb2c264cc3c877f7c734ba82b",
+    "sha256": "f846d1a1b897542c460783a9ab5702ff1b713e5788fe149034d1ead5f0d178c0"
+  },
+  "RH_HilbertLimit/Bernstein.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/Bernstein.lean",
+    "git_blob_sha1": "eda4f13f71cea08d28492ac7b252c2aa25a7bc0b",
+    "sha256": "e0b488ee02ec770a436348f8ebd9ff607e0480adddb23a6edc89c4272131f0b1"
+  },
+  "W9Certificate/Forward/CheckedArithmetic.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Forward/CheckedArithmetic.lean",
+    "git_blob_sha1": "72a048c5c4a67072622f58a0452f9097adeca381",
+    "sha256": "094aab13e084afe43a2a755e076e0a7d02da3392b1bbec225e73bfd900474920"
+  },
+  "W9Certificate/Imported/ThetaKernelAnchorBound.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Imported/ThetaKernelAnchorBound.lean",
+    "git_blob_sha1": "f889c9b51d97b80e3c94195aac69719f85b9db30",
+    "sha256": "5bb0ac885fba20de6daecfea0f1ad5f7dab8062eeeebfb1584ba356f1ffe074d"
+  },
+  "W9Certificate/Imported/MellinAnchorBound.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Imported/MellinAnchorBound.lean",
+    "git_blob_sha1": "16e5d8b387a6686c506af074b9bcf676f9e33a1d",
+    "sha256": "3ab2f919142d701a4737d2bb82f8673e4e635f9baa509e6efd2f3be23536f8ed"
+  },
+  "W9Certificate/Imported/MellinPairedBound.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Imported/MellinPairedBound.lean",
+    "git_blob_sha1": "bf64f29d7211d3f1ded537247047772ecd608d31",
+    "sha256": "5c1ddc3c45ab8607c267ed3588f79227b3f26d54e18859af4d57a39e4086ad03"
+  },
+  "W9Certificate/Imported/StripProductBound.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Imported/StripProductBound.lean",
+    "git_blob_sha1": "75a704715aef849bf654bca559e230d6066916c4",
+    "sha256": "616dcc0be8cddcad2a2eac3b43887cb2c2571559c7067b57649a18e3405a4314"
+  },
+  "AngularMaster/QQRHGeometry.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AngularMaster/QQRHGeometry.lean",
+    "git_blob_sha1": "cbb64db062dba30970769fd81025843875c38cc6",
+    "sha256": "f661ee3f0359af3539d30a297a23f0edc160699495725f2888bd2facaf637906"
+  },
+  "AngularMaster/ComplexScaleProduct.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AngularMaster/ComplexScaleProduct.lean",
+    "git_blob_sha1": "dbdc689beb312f426d117fbea88afb7497195c14",
+    "sha256": "2a25b446accead2b314877c8eace2764f775e8b6b8675aa9909be89f421f535d"
+  },
+  "RH_HilbertLimit/CanonicalPowerSums.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/CanonicalPowerSums.lean",
+    "git_blob_sha1": "a60b7427366fd6924f6e4747e016cbaf573aab10",
+    "sha256": "55e10b78e84bb2ec7cfbd693e5275f46b4ada256bda0530ccb4c0e80337e65de"
+  },
+  "RH_HilbertLimit/SpectralExtraction.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/SpectralExtraction.lean",
+    "git_blob_sha1": "4c5dd2c161e0d5d55619a203679e240aae254098",
+    "sha256": "4c3381a0d090c9f27f06453797360ad765e018d2776001816bf3b91272fbdc16"
+  },
+  "RH_HilbertLimit/GrowthStep.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/GrowthStep.lean",
+    "git_blob_sha1": "fee6e940ee01cd870a0fb87fea11caa1ff4bd236",
+    "sha256": "07fa8dfc108c4dd5dabb844719d84a5b0f09c56f92960e90e085017a216839b5"
+  },
+  "W9Certificate/Forward/FixedGoals.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Forward/FixedGoals.lean",
+    "git_blob_sha1": "55c873a2d72e961865dc245a2549bba5f4a7e4d6",
+    "sha256": "3fb9de02cfc4041349c57f5718bc77afce1ce2ca07608a42db40090b4d8682f3"
+  },
+  "AngularMaster/ThetaKernelExplicitBound.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AngularMaster/ThetaKernelExplicitBound.lean",
+    "git_blob_sha1": "adafd4b3b17f01bc301ac5d5c46ffd996cd6f57c",
+    "sha256": "9a01fbfd31a48c096eb8c27fcfd07c7fec716d7069669dfc28dd7c77c9d37122"
+  },
+  "W9Certificate/Imported/MellinEndpointBound.lean": {
+    "source_repository": "randogelist/Riemann-Hypothesis-Final",
+    "source_commit": "88fef563715938c01ab83a12479039b743746efe",
+    "source_path": "research/certificate-w9/W9Certificate/Imported/MellinEndpointBound.lean",
+    "git_blob_sha1": "6ed75980c2d0cb19ad3645f3bb9987a63a33959c",
+    "sha256": "061df1283ff2011629a2fe501f3151f17e2d6d67b84d7da18fb1a225b8ab19c3"
+  },
+  "AngularMaster/ZeroFreeSeed.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AngularMaster/ZeroFreeSeed.lean",
+    "git_blob_sha1": "2ccc4eee08c95b3ea2601c8f1d57f0fe29b0cada",
+    "sha256": "4c617c74b545f1473f85c8ea59dd31818b5de9e8b5a35814d0a0e8a7ca1a3aa4"
+  },
+  "AngularMaster/ZeroGeometry.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AngularMaster/ZeroGeometry.lean",
+    "git_blob_sha1": "61d1ec8d68cdcee4bab5667d414aebc5a9f5530e",
+    "sha256": "b0812a3b5f8bdf2a162553b24fa9801aa71d3dc2227d02400f9abca0e1888bc9"
+  },
+  "AngularMaster/ActualHadamard.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AngularMaster/ActualHadamard.lean",
+    "git_blob_sha1": "6cf0237f2cecfcf20ffe422f38dcba629dc6fa41",
+    "sha256": "99f424e8e0e87247c76b9f638850de67dcaaf7a5559e7158eeb1883efcee3664"
+  },
+  "RH_HilbertLimit/CanonicalBridge.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/CanonicalBridge.lean",
+    "git_blob_sha1": "60cdb2f09905c64939d4992dab5e98b5c855f23e",
+    "sha256": "103d1917e0fa30b2ec50fb03217176235ebd045d65c3740eba5914f4860822fd"
+  },
+  "RH_HilbertLimit/SpectralPhase.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/SpectralPhase.lean",
+    "git_blob_sha1": "3f0f2dea4fc3d9ab7158e73c657cee217d519543",
+    "sha256": "e5d3e26af0da7eb222dac75252480975eb4fa46150ebb342a58c42ab20063db3"
+  },
+  "RH_HilbertLimit/SpectralGenerating.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/SpectralGenerating.lean",
+    "git_blob_sha1": "747eed730ade2ae22ad11998879f9ef4e8bf489f",
+    "sha256": "06fb12f6dba0872527cba2bcc5a10cf3029c8df73af46131db36efa372828977"
+  },
+  "RH_HilbertLimit/Main.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/Main.lean",
+    "git_blob_sha1": "04ab40e34f47ab481de001442a9979e976d02e44",
+    "sha256": "3b04858da84d6e0331228db9c020a562b6395f7dc0c5d0a54ae3c23387919081"
+  },
+  "RiemannHypothesis/Xi/ThetaKernelMellinGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/ThetaKernelMellinGrowth.lean",
+    "git_blob_sha1": "1c56599db1cda3ff82dd683e343d038bc985883f",
+    "sha256": "26bbe69ddcc599a2bfcbbe378e411b03043eddc3e85ee5663cea382743d1ec9b"
+  },
+  "RiemannHypothesis/ComplexAnalysis/MellinGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/MellinGrowth.lean",
+    "git_blob_sha1": "5fbeadb7e5e110e1b827da747f00ebb1554cfb51",
+    "sha256": "95150cb0fec21a8ffb62ef6eb59bee9d7fc9570cd4d150fdc67a49b848e7db0e"
+  },
+  "AWPIRH/ThetaEntire.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AWPIRH/ThetaEntire.lean",
+    "git_blob_sha1": "48bd5a082cfc495c761f2624b1fffbb75467bfbc",
+    "sha256": "cb1f0838f2d90a1ba30e696afd05337e721ee7cc7e021a30ec28cdf2f810533b"
+  },
+  "AngularMaster/ZeroExclusion.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AngularMaster/ZeroExclusion.lean",
+    "git_blob_sha1": "129d66c15097bdc9b0371d188d6e5a608e6f78a5",
+    "sha256": "2061f954006832ba899ab454ce08168e449b1d69c3104d5a2a3dddf201865b96"
+  },
+  "RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CanonicalProductPairedGrowth.lean",
+    "git_blob_sha1": "b59e478c25384113add011dfbfa7b17c04ad740d",
+    "sha256": "1c3708464031f711376c6a2727fe5e9fc85c221f05fb87b841e8f1ff92d05184"
+  },
+  "RH_HilbertLimit/ActualCalibrationProgress.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/ActualCalibrationProgress.lean",
+    "git_blob_sha1": "afba45f20351a69651de9787f3a42f718908e4d7",
+    "sha256": "8d268760cc235fdcf95ea4514aec2dbf126d90056df5e06730ee5b06bd4a275e"
+  },
+  "RH_HilbertLimit/ActualMomentReality.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/ActualMomentReality.lean",
+    "git_blob_sha1": "f421e64b73e18fa0edb58b81d62bd844fd63365f",
+    "sha256": "992ce87c48b93143e50a81c1a5318992bef251589d94494de1fafe2beb5ba34e"
+  },
+  "RH_HilbertLimit/SpectralTail.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/SpectralTail.lean",
+    "git_blob_sha1": "fcf1e18f6c48337bffbb3eda5ebdbe98987e14a8",
+    "sha256": "9c382b2097f6ef5e0a37502d02742061646772f74c34848853a6344b441ffb5e"
+  },
+  "RH_HilbertLimit/Spectral.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/Spectral.lean",
+    "git_blob_sha1": "35e684efb25836dc10e66e618ac103cb8986757e",
+    "sha256": "8d6ea31f8e591db5d5ed0fb3929282b8a08cb4a4b98432115ed5958a7e742166"
+  },
+  "RH_HilbertLimit/Vandermonde.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/Vandermonde.lean",
+    "git_blob_sha1": "56320aadb3a0b1252c1cf7062a519ceb61cc2f4b",
+    "sha256": "b3bdc529531308962e66e3e9d36f37321c77169b1c7c4d70295be713dbaaacfe"
+  },
+  "AWPIRH/XiCore.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "AWPIRH/XiCore.lean",
+    "git_blob_sha1": "f69dd819529f0a50c1fc47965ab1a027854ef307",
+    "sha256": "6bda1a14b59a508811b9f9a8bff400ed824d86f366b2ddeecd728571be7fd9db"
+  },
+  "RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/PairedCanonicalProductGrowth.lean",
+    "git_blob_sha1": "c292d7a0c6c972024f578f5366ddd66e1edbb5c7",
+    "sha256": "ec5a9bcb065e2c3e286321ef0924014f97544ddb50d126895f4d7ba3a170aa24"
+  },
+  "RiemannHypothesis/Xi/CompletedLFunctionInstance.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CompletedLFunctionInstance.lean",
+    "git_blob_sha1": "46d5380930ed31169343ff8a60ef34cc6bc405e9",
+    "sha256": "b31ea04b198a71519a650c1da1954d242c280bdaec1742e7c1110b41ede2f576"
+  },
+  "RH_HilbertLimit/ActualXi.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/ActualXi.lean",
+    "git_blob_sha1": "6d14a44cc4a4fb2219c31e784b8f21272de469a3",
+    "sha256": "d1fe6b5d5a8a3d6caf398790fe4a6b519ad0510a229c3cf88e3e20267d003322"
+  },
+  "OriginTrace.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "OriginTrace.lean",
+    "git_blob_sha1": "328327bd073e715816f4483327164a26ed0168ff",
+    "sha256": "01c0d483964ef1b3cff5883267eec10ad65830ac2251d8db206434e85c73bedf"
+  },
+  "RH_HilbertLimit/Geometry.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/Geometry.lean",
+    "git_blob_sha1": "3d6f1ba041fdad2314297fcf3b5fb17e3e6c20c7",
+    "sha256": "87cf597061c1c297a58faeabc246af3129965b47be3f47971201628f940e1543"
+  },
+  "RH_HilbertLimit/Growth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RH_HilbertLimit/Growth.lean",
+    "git_blob_sha1": "b146c91471e98f3c29d7e2fd5ab75df6d6587652",
+    "sha256": "5fce21c7df7955ab1146418865141e3f3f7d2df23a92994032bcfb7008fc87fb"
+  },
+  "RiemannHypothesis/HadamardProduct/CanonicalProductDyadicGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/CanonicalProductDyadicGrowth.lean",
+    "git_blob_sha1": "227084ef958577633c3cd4b1f93326ff52092284",
+    "sha256": "8adf77b92fa13a212eece3131d72cac0df2e07bf364ede8a01c2843191d12c29"
+  },
+  "RiemannHypothesis/HadamardProduct/PairedGenusOne.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/PairedGenusOne.lean",
+    "git_blob_sha1": "82c043ac712f39f278467b91edea9c230033d581",
+    "sha256": "8b5a6002231a9ed90995c4a8a252c6772114e4ff9ed78e5cded7bdc4965fe0c2"
+  },
+  "RiemannHypothesis/HadamardProduct/CompletedLFunction.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/CompletedLFunction.lean",
+    "git_blob_sha1": "e6488361228554c78047f60e062347d057d99abe",
+    "sha256": "25e2ea5bd1238b6c15bbafa05cfe06f4eca5dd4ea6ecdde4cc433bb8c5f699be"
+  },
+  "RiemannHypothesis/Xi/UnconditionalLagariasEquivalence.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/UnconditionalLagariasEquivalence.lean",
+    "git_blob_sha1": "5d0464ecea42f6b00bc69fc4005c6c0140bff9cd",
+    "sha256": "d1e3f6cb7a1a6f8200fe6cb53026b004855d4953272b2875de64c4d75a619275"
+  },
+  "RiemannHypothesis/HadamardProduct/CanonicalProductGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/CanonicalProductGrowth.lean",
+    "git_blob_sha1": "479272cda7d73a7592ea63821efaf686acc71888",
+    "sha256": "677a9e98c5e9a8a7073ff2b14d9c1a1af325dff5ae880ba3524aab49f1d5219a"
+  },
+  "RiemannHypothesis/HadamardProduct/DyadicZeroCount.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/DyadicZeroCount.lean",
+    "git_blob_sha1": "52275ce50f635ee3f11c0544b5ef8da7d0bcb0af",
+    "sha256": "c1a3b871311e0a4b8af3b7c8c10ba5071874db3105a6005ac176c85421148b00"
+  },
+  "RiemannHypothesis/HadamardProduct/InfiniteProducts.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/InfiniteProducts.lean",
+    "git_blob_sha1": "cd33898707efaa7d83014282e0d90357b32b7b6f",
+    "sha256": "0a52a01b6f1a79e490d794f470cd6096fec3ca683d5d7d7d725a91f84ad8ce48"
+  },
+  "RiemannHypothesis/HadamardProduct/CanonicalProductDivisor.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/CanonicalProductDivisor.lean",
+    "git_blob_sha1": "abe2f5721bc14a14a4969f835c79f6a1d1601cc5",
+    "sha256": "7c26232ff13951e9a30df96fa8066aca71064d99790a0ff2e5343537b860f950"
+  },
+  "RiemannHypothesis/HadamardProduct/IndexedRealZeroSign.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/IndexedRealZeroSign.lean",
+    "git_blob_sha1": "8f8f1f9ec24c7137fa221b06bdf1daa14a5284c4",
+    "sha256": "5cc725c58ee37d7e6fa286157d4e6f66d6c3ed1eab918d1700cda30ad39df26f"
+  },
+  "RiemannHypothesis/RealZeros/EntireFunctions.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/RealZeros/EntireFunctions.lean",
+    "git_blob_sha1": "45e73b5d38158f500e58550af7a1b6099b3a5179",
+    "sha256": "cf7b51cbe17e56e7bc4a2674c0d122a4d42fab3b8a2b2204da5a5d6ae6ec3902"
+  },
+  "RiemannHypothesis/Xi/CanonicalProductCharacteristicGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CanonicalProductCharacteristicGrowth.lean",
+    "git_blob_sha1": "2f996e6fee4077dc5dc4d2d4cb73a92dcd0167df",
+    "sha256": "173dc74a9f1dce4e868eb5cc2fbde83c6648ff4cf9c2e827a22009183f44ee86"
+  },
+  "RiemannHypothesis/Xi/CanonicalQuotientThetaCharacteristicGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CanonicalQuotientThetaCharacteristicGrowth.lean",
+    "git_blob_sha1": "7003bed8cbdfdf883a3533f5ecc860d85a624239",
+    "sha256": "398c3e9ae6a72d47a178ca1d346400ab92b946d7b145927e1739ae0e52d38662"
+  },
+  "RiemannHypothesis/ComplexAnalysis/ProximityGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/ProximityGrowth.lean",
+    "git_blob_sha1": "78de3b4a9027ccf17093146baf4259324f9d6c51",
+    "sha256": "2c4130bb3afe29e94aaf339599a4aef2f50b2b68da53361ffb0755d1c0850b9d"
+  },
+  "RiemannHypothesis/HadamardProduct/LogDerivative.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/LogDerivative.lean",
+    "git_blob_sha1": "52ab73097ddbc748ba2f7198616364ebde45ef1c",
+    "sha256": "0f6d76241e3da7221cf486c748faf51f44a262d75a9142b207529e36caf56586"
+  },
+  "RiemannHypothesis/HadamardProduct/GenusOne.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/GenusOne.lean",
+    "git_blob_sha1": "c6c344a622d9bcad390868dbd23b83452845f988",
+    "sha256": "6ea6e3041c9db215831e4fd3b5825797dea27f0fb6a497aec5523f61aab5ea69"
+  },
+  "RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/AntiHerglotz.lean",
+    "git_blob_sha1": "566fd65c8426b08121edf9bec7e80ba7d3850393",
+    "sha256": "1792b68059adde42fba35af15461764462d9b686e4a702eae240d5db0012fa88"
+  },
+  "RiemannHypothesis/ComplexAnalysis/LogDerivative.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/LogDerivative.lean",
+    "git_blob_sha1": "cae486eb8411d06b28f3aea3566ebf0f293445f2",
+    "sha256": "46e6818321ea99f466740578e0b16a0ba0b8a57f8b8ae5f3fb91921c9f7ffe64"
+  },
+  "RiemannHypothesis/ComplexAnalysis/PoleProbe.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/PoleProbe.lean",
+    "git_blob_sha1": "a74db92d1c07b67d9f761d12f7b8efcf1a1c25cd",
+    "sha256": "40401afe8024afdf5feb81be0da723a25139047f8e6d209281cb387ff2abffaa"
+  },
+  "RiemannHypothesis/RealZeros/Engine.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/RealZeros/Engine.lean",
+    "git_blob_sha1": "98dfa763e883e0bc2fcd994c1d069a3c7c4e4996",
+    "sha256": "0f48d57c45672a56f354c8cacc6e017c0a6c45e4809b5f89b44c96e6819c77c7"
+  },
+  "RiemannHypothesis/HadamardProduct/CanonicalProductMultiplicity.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/CanonicalProductMultiplicity.lean",
+    "git_blob_sha1": "7d4e015cc19764b85d6444458ab3caee1fee388a",
+    "sha256": "10da8fd539dee790695e73c76bc30565171aff83c5b3d72b8cfad091063b786f"
+  },
+  "RiemannHypothesis/Xi/CanonicalQuotientCharacteristicGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CanonicalQuotientCharacteristicGrowth.lean",
+    "git_blob_sha1": "62c468848fcce9a4eaa1ff1117e48a185ab8bccb",
+    "sha256": "c92a5502f4fd4a1c8f9d796ce199ca9332d2fd7fd5dddbdddbfbd8c29e00ab23"
+  },
+  "RiemannHypothesis/Xi/EntireXiLogNormGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/EntireXiLogNormGrowth.lean",
+    "git_blob_sha1": "e22429d5127e62f704d5af6bfc250b7b9d2233cc",
+    "sha256": "2be4e49647505f922cb097e3e781487fe4cbdb8e8a84024d684e640d09acac57"
+  },
+  "RiemannHypothesis/ComplexAnalysis/RealPartGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/RealPartGrowth.lean",
+    "git_blob_sha1": "6a63e3fe3ce2eed477fd51cfdb0a89cd93701aaa",
+    "sha256": "17f4a7906ac32639c2187ebcade312bbcf0fa91dbc1dc49bb14669aafb6a7128"
+  },
+  "RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/RealSymmetry.lean",
+    "git_blob_sha1": "4b9498701d307298067fb9d60b8aa3a6c14d26f2",
+    "sha256": "5f83e842a50fe85e7601290db5f7620244da46951ee129ac4135e8d6a07726ea"
+  },
+  "RiemannHypothesis/Xi/CanonicalDivisor.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CanonicalDivisor.lean",
+    "git_blob_sha1": "bb156fc86c0a9ca428ea622d1237177ca25e7ef5",
+    "sha256": "7fe314d6754729e36ffcbb43978d59d8226d47e007338493ca1b6a751eb299ec"
+  },
+  "RiemannHypothesis/Xi/CanonicalQuotientLogNormGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CanonicalQuotientLogNormGrowth.lean",
+    "git_blob_sha1": "e28b78388e8969f777dd2d3022a4783ae8fb57d2",
+    "sha256": "e2a7504dce7dbeb659c74c3914ad98ff819c8d2a37ff062543f5f146e3a3e2a8"
+  },
+  "RiemannHypothesis/Xi/EntireXiMellinGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/EntireXiMellinGrowth.lean",
+    "git_blob_sha1": "cec64c7e400fa98b45545bd1d445341f71434ba3",
+    "sha256": "7e917cc060fcc9f2358526e55f02538c3e42a905b8e0b38f11fb8086bbd650d4"
+  },
+  "RiemannHypothesis/ComplexAnalysis/GrowthRigidity.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/GrowthRigidity.lean",
+    "git_blob_sha1": "ff035a361103775ca04c6acfbd1a2ea9d80eee9f",
+    "sha256": "6393cb9257fb39f5979974b9eb01a86c2b426aaa9199f310bbb021d4c015cc4e"
+  },
+  "RiemannHypothesis/Xi/SignTargets.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/SignTargets.lean",
+    "git_blob_sha1": "1491789a57fed9b79073ed39c7d7babfbf3cd483",
+    "sha256": "5408924103ee1b4bc2fa939d6de918eadb3b225dc253df60a808f40414e7d65f"
+  },
+  "RiemannHypothesis/Xi/CanonicalProductSymmetry.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CanonicalProductSymmetry.lean",
+    "git_blob_sha1": "bccd789d5828f8fb0d4aef2ceca11fe7cfe8b003",
+    "sha256": "6940c75da42737642c461e82e62b964edd85a678eaf8773d3cae66dabee5af12"
+  },
+  "RiemannHypothesis/Xi/Definitions.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/Definitions.lean",
+    "git_blob_sha1": "8f9953aaeaa8e0513e721cad20dc80e49fd27a2e",
+    "sha256": "a421e366b8a199e997d88ff8cc822b51aff637bfab17e59e19f60ab663c70280"
+  },
+  "RiemannHypothesis/ComplexAnalysis/FactorialDyadicGrowth.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/FactorialDyadicGrowth.lean",
+    "git_blob_sha1": "fe59b92724b6c949a7630a53690ff05f75681a78",
+    "sha256": "4f0c560effde7259d8fa6ef52b17df85aebb39294dc71ad3bf8009769954a50c"
+  },
+  "RiemannHypothesis/Xi/JensenDyadicCountBridge.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/JensenDyadicCountBridge.lean",
+    "git_blob_sha1": "e50e9590167600d3509261515807370d218f5b21",
+    "sha256": "3712fa9953497863b55cfe7e260dba68d985a57706064b1bc480d78e5b337eda"
+  },
+  "RiemannHypothesis/Xi/Pullback.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/Pullback.lean",
+    "git_blob_sha1": "68eed47199f5796861cd0367a6e96f21191422a1",
+    "sha256": "8fd6242f9e252abbfa3c3b391923d44944b409bd87d05ea23ac6b050263a5b43"
+  },
+  "RiemannHypothesis/Xi/FunctionalEquation.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/FunctionalEquation.lean",
+    "git_blob_sha1": "854e820f68987dd30344f2c183eb1fc22098131a",
+    "sha256": "c8b22abfc9b7d193c2b7060fca2524263f606e10ab12ffc890f59ecaee5db34a"
+  },
+  "RiemannHypothesis/ComplexAnalysis/EvenAnalyticOrder.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/EvenAnalyticOrder.lean",
+    "git_blob_sha1": "433c27535efc992ce3ff65ae42f24a505d8f9efd",
+    "sha256": "1b40cdb7861734c5f5e13d55be65abc211cbcfcf5e1f27e8e89b9ab4a9f01659"
+  },
+  "RiemannHypothesis/Xi/CanonicalQuotientCriterion.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/CanonicalQuotientCriterion.lean",
+    "git_blob_sha1": "eb0b1eb959a0163a6cf2720dbe93865bb9f6ad78",
+    "sha256": "39a5b9d0917f4a261e0fd826c4105da87805af19c2b94c264209796eb4b7da19"
+  },
+  "RiemannHypothesis/ComplexAnalysis/EntireQuotient.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ComplexAnalysis/EntireQuotient.lean",
+    "git_blob_sha1": "6a0168aaa492a7cb84ff28092fdd00d83d36e3c4",
+    "sha256": "ca9213e5608b0d63e5d3a2a5fe982ffb72bf77b815c8a0f29ce6420cd471105e"
+  },
+  "RiemannHypothesis/Reduction/BacklundCanonicalDivisor.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Reduction/BacklundCanonicalDivisor.lean",
+    "git_blob_sha1": "a9567303abbc0b7e1134a8703cf2cc93f622cee9",
+    "sha256": "ca04cd2aa7b38d0443f1316c3c61ce2d0c79c32256d0490cdbb743d37aaee43c"
+  },
+  "RiemannHypothesis/Xi/DyadicZeroCountBridge.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/DyadicZeroCountBridge.lean",
+    "git_blob_sha1": "c547b811d456326980563a1e3f597eb15e51760b",
+    "sha256": "a8e22bbbe7c4fdff270926860d890608c499bf1aedd93bfd6441186e40bfd622"
+  },
+  "RiemannHypothesis/Xi/HadamardLogDerivativeCriterion.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/HadamardLogDerivativeCriterion.lean",
+    "git_blob_sha1": "541434b6429e59a41db85fd9448068a63e5546c4",
+    "sha256": "66f396b981d181a8eed8a62e5de61b2b98d96a670ac30a7a2c9841caa1aaf062"
+  },
+  "RiemannHypothesis/Xi/BacklundTuringBridge.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/BacklundTuringBridge.lean",
+    "git_blob_sha1": "37b371608dbe73f56cfbc8db915d1701a818beba",
+    "sha256": "415689e15ab1afc103378d0817d6c23137d7bacada4b85b1b33c62db14888ffc"
+  },
+  "RiemannHypothesis/Xi/RiemannHypothesisBridge.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/RiemannHypothesisBridge.lean",
+    "git_blob_sha1": "7cba38de7cc644aa6b0401e9aca7b92d9631e244",
+    "sha256": "4dc024d08641c4e8f8da5da7ac6c67af29fae3ca2e74c249042bb5b5a0fa7c04"
+  },
+  "RiemannHypothesis/Xi/ZetaMultiplicityBridge.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/ZetaMultiplicityBridge.lean",
+    "git_blob_sha1": "c321d43b71a6d0df372d58cca9ffc28c1d461888",
+    "sha256": "4ad8d6b8140d745a0e3841c700bd097064648480bcc51117363e53be9f750579"
+  },
+  "RiemannHypothesis/ZeroCounting/SmoothMainTerm.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ZeroCounting/SmoothMainTerm.lean",
+    "git_blob_sha1": "a293aa57a47ac7d8d012e901950307987d1ddfea",
+    "sha256": "a734783488373589e5502cb01e33e3c0db9b7d5bf261030e4786249af9c94223"
+  },
+  "RiemannHypothesis/ZeroCounting/ZetaZeros.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/ZeroCounting/ZetaZeros.lean",
+    "git_blob_sha1": "a278a57a04517e249cd1b35ef15fa35a795664e8",
+    "sha256": "9015953ecae3abec20c23f337d005edefe60c56e183a436254b4c4a5a2a219c9"
+  },
+  "RiemannHypothesis/Xi/StrictLagariasCriterion.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/Xi/StrictLagariasCriterion.lean",
+    "git_blob_sha1": "06f7fbdaf0ec55be9ccf8b09a16b28e09dada53b",
+    "sha256": "64be344e40e2ec962da464bc337df22d0f2eefd7305dd224721bb3cb8239494d"
+  },
+  "RiemannHypothesis/GammaCancellation/TextbookXi.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/GammaCancellation/TextbookXi.lean",
+    "git_blob_sha1": "99a096b98a8a6151673b09e2e415c803956b2590",
+    "sha256": "b08c3353a4bade05487631009f2ebbd1d993d524481274a858886105fe6059c7"
+  },
+  "RiemannHypothesis/HadamardProduct/OriginMultiplicityCriterion.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/OriginMultiplicityCriterion.lean",
+    "git_blob_sha1": "d62c6b8a5bd50d904961781a5389d502d780d017",
+    "sha256": "5c304d933e1fd7ef22b80d5901153483abca28a8f81056a4467d1f9e5dfe8f0e"
+  },
+  "RiemannHypothesis/GammaCancellation/PoleSet.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/GammaCancellation/PoleSet.lean",
+    "git_blob_sha1": "18872130e14f09b0ec1a76c00799d2e4a2746ad7",
+    "sha256": "eb5c37f7ded790b001f868fc8e6991973ae9a3ac1c74eea51e5d05746ae3eb63"
+  },
+  "RiemannHypothesis/GammaCancellation/CompletedZeta.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/GammaCancellation/CompletedZeta.lean",
+    "git_blob_sha1": "241e16b352269bb520c4cdbe6666eb1a95d1a7e7",
+    "sha256": "a68c5c838f8a4b7666f4fe579908946212ea0f052d81cdb6d6d2b929f88c001b"
+  },
+  "RiemannHypothesis/HadamardProduct/StrictRealZeroCriterion.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/StrictRealZeroCriterion.lean",
+    "git_blob_sha1": "01a562e528c0b28e0ef56d869779d59e76f7b8e2",
+    "sha256": "832d9b74b67b4d916d21808acb0280445e1f63cc3438a066670ae8e7f6d41028"
+  },
+  "RiemannHypothesis/HadamardProduct/ExponentialPrefactor.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/ExponentialPrefactor.lean",
+    "git_blob_sha1": "18deddd9213d8ab317cb2f07517b8ca45383363f",
+    "sha256": "b567173b5bce7c312e65f755ea29757e0339e9237abe1cd3fbf6f39fe5feb024"
+  },
+  "RiemannHypothesis/HadamardProduct/RealZeroSign.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/RealZeroSign.lean",
+    "git_blob_sha1": "f99b344ef7a1398da1f3ea1392cbfa7fce8ff301",
+    "sha256": "4309deef7755b23c1f1da8aca5cec5566a2269d5ffca0eb2d61ece83abfa193e"
+  },
+  "RiemannHypothesis/HadamardProduct/NatZeroData.lean": {
+    "source_repository": "randogelist/Hilber-Vector-Resolvent-Theory",
+    "source_commit": "29249c8ff158e97b20475320323206a29626e3b5",
+    "source_path": "RiemannHypothesis/HadamardProduct/NatZeroData.lean",
+    "git_blob_sha1": "0d65ba13669028207f55663cf96ac923bf058e27",
+    "sha256": "54ca9e5f26fd1d7e7e2e70bb63590425ecd058b6d9a6740b4d2eef5d95fd4934"
+  }
+}

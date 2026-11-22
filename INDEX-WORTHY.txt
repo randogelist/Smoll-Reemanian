@@ -1,0 +1,37 @@
+SMOLL-REEMANIAN — TWELVE CONTEXTUAL ENDPOINT GROUPS
+Status at initial source preparation: no new compiler verification.
+
+01 PositiveRealization: general probability measure concentrated on [0,1],
+   explicitly calibrated to every ordinary moment.
+02 Bernstein weights equal integrals of Bernstein basis polynomials.
+03 Positive realization implies all Bernstein weights nonnegative.
+04 Positive realization implies each cancellation defect zero.
+05 Actual realization implies FluxGood 0 0 at every index.
+06 Actual realization implies FluxStepFromEight 0 0.
+07 Actual realization implies literal Mathlib RiemannHypothesis through the
+   preserved cutoff-eight actual flux route.
+08 Exact falling-factorial grid calibration.
+09 Exact degree-nine second ordinary moment and discrepancy (u1-u2)/9.
+10 Degree-ten alternating kernel and nonunique real lifts of the degree-nine row.
+11 Explicit abstract degree-nine nonnegative prefix and variation one.
+12 Its negative variance excludes positive realization; finite-prefix positivity
+   alone does not imply all-order positive realization.
+
+EXISTING CALLER INTERFACES
+  W9Certificate.w9_accepted
+  W9Certificate.cancellation_eq_zero
+  W9Certificate.Forward.nativeRH_of_anchor_and_step
+  W9Certificate.Forward.ForwardWitness.nativeRH_of_check
+
+NEW CALLER INTERFACES
+  SmollReemanian.nativeRH_of_checkedWitness
+  SmollReemanian.CheckedWitness.nativeRH
+  SmollReemanian.nativeRH_of_actualFlux
+  SmollReemanian.nativeRH_of_positiveRealization
+
+OPEN INPUT
+  No actual PositiveRealization inhabitant, uniformly admitted actual flux,
+  or globally accepted ForwardWitness is constructed in this repository.
+
+The candidate gate requires SmollReemanian.Accepted.nativeRH to have exactly
+_root_.RiemannHypothesis and only standard transitive axioms.

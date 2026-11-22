@@ -1,0 +1,29 @@
+SMOLL-REEMANIAN / STRUCTURAL AMENDMENTS
+Date: 2026-11-22
+Repository: randogelist/Smoll-Reemanian
+Initial branch: main
+Mode: A_TIER_DERIVATION with GITHUB_MODE
+
+The existing project goal is preserved; this is the focused extraction and CI
+execution repository for the current twelve-endpoint Lean scope.
+
+The witness interfaces must remain distinct:
+  finite W9 arithmetic acceptance;
+  uniform actual FluxStepFromEight;
+  positive realization with every ordinary actual moment calibrated;
+  finite ForwardWitness checker acceptance;
+  closed native RiemannHypothesis theorem.
+
+The positive-realization structure is infinite semantic data. CheckedWitness
+contains an acceptance proof and is not itself a raw arithmetic certificate.
+Neither structure is asserted to have an inhabitant.
+
+A successful conditional audit may promote those exact conditional endpoints.
+Only the separate candidate gate may claim global admission. It must establish
+a declaration of exactly _root_.RiemannHypothesis without extra assumptions and
+freshly audit transitive axioms. Source, compiler, dependencies and run identity
+must match the reported evidence.
+
+The reserved user signal is emitted only by that successful native proof gate.
+A missing candidate is OPEN. A rejected candidate is REJECTED, not a disproof
+of RH. A missing cache or failed compiler/audit is BLOCKED or FAIL.

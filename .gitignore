@@ -1,0 +1,10 @@
+.lake/
+.smoll-cache/
+ci-results/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+
