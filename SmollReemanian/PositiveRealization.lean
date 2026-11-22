@@ -36,16 +36,18 @@ structure PositiveRealization (u : ℕ → ℝ) where
 
 namespace PositiveRealization
 
-variable {u : ℕ → ℝ} (R : PositiveRealization u)
+variable {u : ℕ → ℝ}
 
-instance : IsProbabilityMeasure R.measure := R.probability
+instance instIsProbabilityMeasure (R : PositiveRealization u) :
+    IsProbabilityMeasure R.measure := R.probability
 
 /-- Probability normalization fixes moment zero only. -/
-theorem moment_zero : u 0 = 1 := by
+theorem moment_zero (R : PositiveRealization u) : u 0 = 1 := by
   simpa using (PositiveRealization.moment R 0).symm
 
 /-- Every power is integrable because its norm is at most one almost everywhere. -/
-theorem integrable_pow (n : ℕ) : Integrable (fun x : ℝ => x ^ n) R.measure := by
+theorem integrable_pow (R : PositiveRealization u) (n : ℕ) :
+    Integrable (fun x : ℝ => x ^ n) R.measure := by
   apply (integrable_const (1 : ℝ)).mono'
   · exact (continuous_id.pow n).aestronglyMeasurable
   · filter_upwards [PositiveRealization.unitInterval R] with x hx
@@ -62,16 +64,17 @@ theorem integrable_pow (n : ℕ) : Integrable (fun x : ℝ => x ^ n) R.measure :
     exact hbound n
 
 /-- Every real polynomial is integrable for a positive realization. -/
-theorem integrable_polynomial (p : Polynomial ℝ) :
+theorem integrable_polynomial (R : PositiveRealization u) (p : Polynomial ℝ) :
     Integrable (fun x : ℝ => Polynomial.eval x p) R.measure := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
       simpa only [Polynomial.eval_add, Pi.add_apply] using hp.add hq
   | monomial n c =>
-      simpa only [Polynomial.eval_monomial] using (integrable_pow R n).const_mul c
+      simpa only [Polynomial.eval_monomial] using
+        (integrable_pow R n).const_mul c
 
 /-- All-order ordinary moment calibration extends to every polynomial. -/
-theorem integral_polynomial (p : Polynomial ℝ) :
+theorem integral_polynomial (R : PositiveRealization u) (p : Polynomial ℝ) :
     (∫ x, Polynomial.eval x p ∂R.measure) = momentFunctional u p := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
@@ -83,7 +86,8 @@ theorem integral_polynomial (p : Polynomial ℝ) :
         PositiveRealization.moment R, momentFunctional_monomial]
 
 /-- The calibrated functional is nonnegative on polynomials nonnegative on `[0,1]`. -/
-theorem momentFunctional_nonneg_of_nonneg (p : Polynomial ℝ)
+theorem momentFunctional_nonneg_of_nonneg (R : PositiveRealization u)
+    (p : Polynomial ℝ)
     (hp : ∀ x : ℝ, x ∈ Set.Icc (0 : ℝ) 1 → 0 ≤ Polynomial.eval x p) :
     0 ≤ momentFunctional u p := by
   rw [← integral_polynomial R p]
@@ -92,7 +96,7 @@ theorem momentFunctional_nonneg_of_nonneg (p : Polynomial ℝ)
   exact hp x hx
 
 /-- The Bernstein weights are the integrals of their nonnegative basis polynomials. -/
-theorem bernstein_integral (N j : ℕ) :
+theorem bernstein_integral (R : PositiveRealization u) (N j : ℕ) :
     (∫ x, (N.choose j : ℝ) * x ^ j * (1 - x) ^ (N - j) ∂R.measure) =
       bernsteinWeight u N j := by
   have h := integral_polynomial R (bernsteinPolynomial ℝ N j)
@@ -100,7 +104,8 @@ theorem bernstein_integral (N j : ℕ) :
   simpa [bernsteinPolynomial] using h
 
 /-- A single positive realization supplies every Bernstein row sign. -/
-theorem bernsteinWeight_nonneg (N j : ℕ) : 0 ≤ bernsteinWeight u N j := by
+theorem bernsteinWeight_nonneg (R : PositiveRealization u) (N j : ℕ) :
+    0 ≤ bernsteinWeight u N j := by
   rw [← bernstein_integral R N j]
   apply integral_nonneg_of_ae
   filter_upwards [PositiveRealization.unitInterval R] with x hx
@@ -109,8 +114,8 @@ theorem bernsteinWeight_nonneg (N j : ℕ) : 0 ≤ bernsteinWeight u N j := by
     (pow_nonneg (sub_nonneg.mpr hx.2) (N - j))
 
 /-- Positive adjacent child weights have zero weighted triangle defect. -/
-theorem cancellationDefect_eq_zero (n j : ℕ) (hj : j ≤ n) :
-    cancellationDefect u n j = 0 := by
+theorem cancellationDefect_eq_zero (R : PositiveRealization u)
+    (n j : ℕ) (hj : j ≤ n) : cancellationDefect u n j = 0 := by
   have hjR : (j : ℝ) ≤ n := by exact_mod_cast hj
   have ha : 0 ≤ (n : ℝ) + 1 - j := by linarith
   have hb : 0 ≤ (j : ℝ) + 1 := by positivity
@@ -122,7 +127,7 @@ theorem cancellationDefect_eq_zero (n j : ℕ) (hj : j ≤ n) :
   ring
 
 /-- The elementary variance restriction needed by the finite-prefix counterexample. -/
-theorem mean_square_le_second : (u 1) ^ 2 ≤ u 2 := by
+theorem mean_square_le_second (R : PositiveRealization u) : (u 1) ^ 2 ≤ u 2 := by
   let p : Polynomial ℝ :=
     Polynomial.monomial 2 1 + Polynomial.monomial 1 (-2 * u 1) +
       Polynomial.monomial 0 ((u 1) ^ 2)
