@@ -39,3 +39,10 @@ import SmollReemanian
 #print axioms SmollReemanian.nativeRH_of_actualFlux
 #print axioms SmollReemanian.finiteSeedAccepted
 #print axioms SmollReemanian.legacyZeroPacketRejected
+
+#print axioms SmollReemanian.subexpBridge_variation_sq_le_energy
+#print axioms SmollReemanian.subexpBridge_energy_le_variation_sq
+#print axioms SmollReemanian.subexpBridge_linear_le_exp
+#print axioms SmollReemanian.SUBEXPONENTIAL_ENERGY_IMPLIES_VARIATION
+#print axioms SmollReemanian.ACTUAL_SUBEXPONENTIAL_ENERGY_IMPLIES_RH
+#print axioms SmollReemanian.ACTUAL_SUBEXPONENTIAL_ENERGY_IFF_RH

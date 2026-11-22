@@ -1,0 +1,72 @@
+SMOLL-REEMANIAN — DYADIC ENERGY TO SUBEXPONENTIAL: B-TIER CONTINUATION
+Date 2026-11-22
+SCOPE: lead handoff section 6, conditional bridge only; no global input supplied.
+Parent main commit a220812c3b26586043ddd57b8c4436662f4c1a1c.
+No local Lean/Lake execution or kernel audit.
+
+1. Verified prior: original strict checker cannot accept a packet, see external
+   CI #73 at 01b92058, with standard-only transitive-axiom audit. This is
+   a grammar limitation, NOT a proof or disproof of RH.
+
+2. Prepared midpoint A-tier candidate:
+   SUBEXPONENTIAL_ENERGY_IMPLIES_VARIATION
+   ACTUAL_SUBEXPONENTIAL_ENERGY_IMPLIES_RH
+   ACTUAL_SUBEXPONENTIAL_ENERGY_IFF_RH
+   E_N(u) := sum_{j=0}^N BernsteinWeight(u,N,j)^2.
+   V_N(u) := sum_{j=0}^N |BernsteinWeight(u,N,j)|.
+   Cauchy-Schwarz: V_N² <= (N+1) E_N.
+   For actual unit-normalized data V_N>=1, so V_N<=V_N².
+   If E is subexponential, for every eps>0 choose an E-bound at eps/2;
+   N+1 <= (1+2/eps) exp(eps*N/2);
+   hence V_N<=C(1+2/eps) exp(eps*N), giving literal RH via HVR.
+   Under RH, the actual Bernstein weights are nonnegative with sum one;
+   thus E_N <= V_N²=1, proving the reverse implication.
+   All of this is a CONDITIONAL criterion.
+
+3. Remaining dyadic bridge. Assume C>=0, k0 natural, and for all k>=k0,
+   E_{2^(k+1)} <= exp(C*sqrt(2^k)) * E_{2^k}.
+   Since E_{2^k}>0 by normalization/Cauchy-Schwarz, iterate:
+      E_{2^k} <= E_{2^k0} exp(
+        C sum_{i=k0}^{k-1} sqrt(2^i)).
+   The geometric sum satisfies
+      sum_{i=k0}^{k-1} sqrt(2^i)
+         <= sqrt(2^k)/(sqrt(2)-1).
+   Therefore log E_{2^k}=O(2^(k/2)).
+   For general N choose k with 2^k<=N<2^(k+1).
+   Bernstein variation V_N is monotone by coarsening; so
+     V_N<=V_{2^(k+1)}
+         <= sqrt((2^(k+1)+1) E_{2^(k+1)})
+         <= exp(O(sqrt(N)+log(N))).
+   Therefore V_N is subexponential and native RH follows.
+   Formalization still must construct dyadic interval coverage, geometric
+   sum estimates, monotonicity transfer, and exponential epsilon envelope.
+   THESE ARE NOT THE SOURCE OF AN UNCONDITIONAL ACTUAL XI BOUND.
+
+4. Alternative algebraic certificate target (strictly stronger than the
+   exponential-sqrt dyadic step, but no real exp in its input):
+   for all N>=1,
+      E_{2N} <= (N+1) E_N.
+   Under RH: E_{2N}<=1 and E_N>=1/(N+1) by mass one.
+   Conversely iterating at N=2^k gives
+      E_{2^k} <= E_1 prod_{j<k}(2^j+1)
+               <= E_1 * 2^(k(k+1)/2).
+   Then V_N <= V_{2^(k+1)} <= sqrt((2^(k+1)+1)E_{2^(k+1)}),
+   yielding log V_N=O((log N)^2)=o(N), hence RH.
+   This is a useful possible all-order uniform checker inequality, not a
+   finite certificate and not proved for actual xi data.
+
+5. FIRST UNRESOLVED MATHEMATICAL OBSTRUCTION:
+   Obtain an independently established actual xi-specific estimate sufficient
+   to show the dyadic envelope, without assuming RH, nonnegative all-order
+   Bernstein weights, or the desired envelope as an opcode.
+   The W9 prefix and the existence of an unconstrained quadratic minimizer
+   do not determine the actual degree-ten moment or its successors.
+   Keep this input OPEN. No circular admission or closure signal.
+
+6. VERIFY/INTEGRATE:
+   Candidate module SmollReemanian/SubexponentialEnergyBridge.lean prepared;
+   ci/EndpointTypes.lean and ci/Audit.lean extended for exact contracts and
+   fresh theorem-level transitive axiom audit.
+   A source candidate becomes A-tier only if matching authorized external CI
+   compiles it and accepts standard axioms. The lead's other branches are
+   deliberately unaffected.

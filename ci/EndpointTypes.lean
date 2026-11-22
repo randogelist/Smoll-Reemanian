@@ -172,3 +172,25 @@ example :
 #check SmollReemanian.nativeRH_of_actualFlux
 #check SmollReemanian.finiteSeedAccepted
 #check SmollReemanian.legacyZeroPacketRejected
+
+-- Lead dyadic-energy handoff: conditional subexponential midpoint.
+example (u : ℕ → ℝ) (hzero : u 0 = 1)
+    (hE : RH_HilbertLimit.Subexponential
+      (SmollReemanian.subexpBridgeEnergy u)) :
+    RH_HilbertLimit.Subexponential
+      (RH_HilbertLimit.rowVariation u) :=
+  SmollReemanian.SUBEXPONENTIAL_ENERGY_IMPLIES_VARIATION u hzero hE
+
+example (hE : RH_HilbertLimit.Subexponential
+    (SmollReemanian.subexpBridgeEnergy
+      RH_HilbertLimit.actualNormalizedMoment)) :
+    _root_.RiemannHypothesis :=
+  SmollReemanian.ACTUAL_SUBEXPONENTIAL_ENERGY_IMPLIES_RH hE
+
+example :
+    RH_HilbertLimit.Subexponential
+      (SmollReemanian.subexpBridgeEnergy
+        RH_HilbertLimit.actualNormalizedMoment) ↔
+        _root_.RiemannHypothesis :=
+  SmollReemanian.ACTUAL_SUBEXPONENTIAL_ENERGY_IFF_RH
+
