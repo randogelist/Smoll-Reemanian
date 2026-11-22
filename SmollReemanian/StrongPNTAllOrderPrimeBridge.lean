@@ -102,7 +102,10 @@ theorem shiftedXiCoordinate_tendsto_one :
       ContinuousAt (fun _ : ℂ => (1 / 2 : ℂ)) (1 : ℂ) :=
     continuousAt_const
   have hsum := hconst.add complexSqrt_hasDerivAt_one.continuousAt
-  simpa only [shiftedXiCoordinate, Complex.sqrt_one] using hsum.tendsto
+  change Tendsto
+    ((fun _ : ℂ => (1 / 2 : ℂ)) + Complex.sqrt)
+    (𝓝 (1 : ℂ)) (𝓝 (3 / 2 : ℂ))
+  convert hsum.tendsto using 1 <;> norm_num [Complex.sqrt_one]
 
 /-- The completed-xi prime/archimedean identity holds as a germ at `s = 3/2`. -/
 theorem xiLogDerivative_eq_primeArchimedean_eventually_threeHalves :
