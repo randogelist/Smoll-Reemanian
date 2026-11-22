@@ -366,3 +366,28 @@ example (C : RationalRowPacket)
 example (h : CofinalSoundRationalRowPackets) :
     _root_.RiemannHypothesis :=
   nativeRH_of_cofinalSoundRationalRowPackets h
+
+-- This combined checker evaluates only finite rational row and mass data.
+-- Actual spectral node mass and coefficient soundness remain premises.
+example (C : RationalMassPacket) (hcheck : C.check = true) :
+    0 ≤ C.massRadius ∧
+      C.massRadius * (1 + 2 * C.massRadius) ^ C.base.degree ≤
+        C.base.tail :=
+  C.check_numeric hcheck
+
+example (C : RationalMassPacket) (s : Finset ActualPairIndex)
+    (hMass : (C.massLower : ℝ) ≤
+      ∑ i ∈ s, (canonicalNode i).re)
+    (hcheck : C.check = true) :
+    coneResidualBound s *
+      (1 + 2 * coneResidualBound s) ^ C.base.degree ≤
+        (C.base.tail : ℝ) :=
+  C.true_geometric_tail_le_checked s hMass hcheck
+
+example (C : RationalMassPacket) (s : Finset ActualPairIndex)
+    (hMass : (C.massLower : ℝ) ≤
+      ∑ i ∈ s, (canonicalNode i).re)
+    (hNominal : C.base.NominalSound s)
+    (hcheck : C.check = true) :
+    actualVariation C.base.degree ≤ (C.base.target : ℝ) :=
+  C.actualVariation_le_target_of_check s hMass hNominal hcheck
