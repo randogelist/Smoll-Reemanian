@@ -240,3 +240,34 @@ sum_{n>X}f(n) also needs a separate comparison to the integral J_k(X).
 
 Neither infinite tail passage nor moment-centered Taylor enclosure nor
 Bernstein contraction is proved by the finite error inequality.
+
+12. FIRST DERIVATION OBSTRUCTION — RAW PRIME TAYLOR CROSSING THE ZETA POLE
+
+The literal von-Mangoldt L-series on Re(s)>1,
+  L_Lambda(s) = sum_n Lambda(n) / n^s = -zeta'(s)/zeta(s),
+has a simple pole at s=1. The shift from the prime anchor s=3/2
+to the center s=1/2 crosses this pole. Consequently no unsmoothed
+Taylor series of L_Lambda about 3/2 can directly transport by distance 1:
+its radius of convergence is at most 1/2.
+
+The necessary cancellation object is
+  P(s) := L_Lambda(s) - 1/(s-1),
+which is holomorphic at s=1 after cancellation.
+For all natural k, the B-tier derivative identity is
+  P^(k)(3/2)
+    = (-1)^k [ L_(log^k Lambda)(3/2) - 2^(k+1) * k! ].
+
+The completed xi logarithmic derivative obeys, for Re(s)>1,
+  xi'(s)/xi(s)
+    = 1/s + Gamma_R'(s)/Gamma_R(s) - P(s).
+Only after proving source-matched pole subtraction, exact xi/gamma
+factorization and quantitative continuation/Taylor bounds can this
+prime-side input feed the center moments.
+
+FIRST_DERIVATION_OBSTRUCTION:
+  BLOCKED_EDGE=UNSUBTRACTED_PRIME_LSERIES_TAYLOR_TRANSPORT_S_3_OVER_2_TO_1_OVER_2
+  CAUSE=ZETA_POLE_AT_S_1_GIVES_L_LAMBDA_SIMPLE_POLE
+  UNRESOLVED_REQUIREMENT=FORMAL_POLE_SUBTRACTION_AND_XI_GAMMA_IDENTITY_WITH_VALID_TAYLOR_REMAINDER
+
+No RH-level Bernstein contraction, global checker admission or
+unconditional RH proof follows. STOP REMAINING CLOSING DERIVATION.
