@@ -94,12 +94,15 @@ EXPECTED_TARGETS = [
         "inverseZeroScaleBound",
         "cauchyDerivativeEnvelope",
         "exactCenterTaylorTransport",
+        "zetaOneZeroFreeOnRadiusThree",
+        "radiusThreeCauchyDerivativeEnvelope",
     )
 ]
 MODULES = [
     "SmollReemanian.StrongPNTZeroScaleHeight",
     "SmollReemanian.StrongPNTCauchyEnvelope",
     "SmollReemanian.StrongPNTRegularizedCenterTransport",
+    "SmollReemanian.StrongPNTRadiusThreeDisk",
     "SmollReemanian.StrongTheoremsFinite",
     "SmollReemanian.StrongTheoremsEnergy",
     "SmollReemanian.StrongTheoremsSpectral",

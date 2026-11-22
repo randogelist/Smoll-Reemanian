@@ -1,20 +1,22 @@
 import SmollReemanian.StrongPNTZeroScaleHeight
 import SmollReemanian.StrongPNTCauchyEnvelope
 import SmollReemanian.StrongPNTRegularizedCenterTransport
+import SmollReemanian.StrongPNTRadiusThreeDisk
 
 /-!
 # Small analytic strong-theorem endpoints
 
-This module gives the compact runner a stable surface for three externally
-verified analytic micro-goals:
+This module gives the compact runner a stable surface for externally verified
+analytic micro-goals:
 
 * the quantitative W9 exclusion radius for the actual squared zero scale;
 * its inverse-scale consequence;
-* the conditional Cauchy derivative envelope at `s = 3/2`;
-* exact all-order Taylor transport from `s = 3/2` to `s = 1/2`.
+* conditional Cauchy derivative envelopes at `s = 3/2`;
+* exact all-order Taylor transport from `s = 3/2` to `s = 1/2`;
+* the W9-certified radius-three zero-free disk for the zeta-one factor.
 
-The Cauchy endpoint retains its explicit boundary-sphere premise.  None of
-these endpoints supplies Bernstein contraction or an RH witness.
+The Cauchy endpoints retain explicit boundary-sphere premises.  None of these
+endpoints supplies Bernstein contraction or an RH witness.
 -/
 
 set_option autoImplicit false
@@ -56,6 +58,21 @@ theorem exactCenterTaylorTransport (n : ℕ) :
               regularizedPrimeLogDerivative (3 / 2 : ℂ)))
       (iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)) :=
   regularizedPrimeLogDerivative_centerTaylor_hasSum n
+
+/-- W9 and the explicit trivial-zero location exclude every zeta-one zero
+from the closed disk centered at `3/2` with radius `3`. -/
+theorem zetaOneZeroFreeOnRadiusThree
+    {s : ℂ} (hs : s ∈ Metric.closedBall (3 / 2 : ℂ) (3 : ℝ)) :
+    riemannZeta₁ s ≠ 0 :=
+  riemannZetaOne_ne_zero_closedBall_three hs
+
+/-- A supplied boundary bound on the W9-certified radius-three contour gives
+the stronger all-order Cauchy estimate at `s = 3/2`. -/
+theorem radiusThreeCauchyDerivativeEnvelope
+    (C : ℝ) (hC : RegularizedPrimeSphereBoundThree C) (n : ℕ) :
+    ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
+      n.factorial * C / (3 : ℝ) ^ n :=
+  regularizedPrimeLogDerivative_deriv_bound_radiusThree C hC n
 
 end Analytic
 end StrongTheorems
