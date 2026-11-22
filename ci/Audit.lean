@@ -74,3 +74,15 @@ import SmollReemanian
 #print axioms SmollReemanian.nativeRH_of_strongPNTBernsteinContraction
 #print axioms SmollReemanian.nativeRH_of_strongPNTAllWindowFits
 #print axioms SmollReemanian.actualMomentEnergyWindow_ten_of_strongPNTWindowFit
+
+#print axioms SmollReemanian.strongPNTWindowFit_iff_margin_nonneg
+#print axioms SmollReemanian.strongPNTReserve_nonneg
+#print axioms SmollReemanian.strongPNTFitMargin_lower_bound_of_telescoping
+#print axioms SmollReemanian.strongPNTWindowFit_of_telescoping
+#print axioms SmollReemanian.strongPNTAllWindowFits_of_telescopingFromTen
+#print axioms SmollReemanian.nativeRH_of_strongPNTTelescopingFromTen
+#print axioms SmollReemanian.StrongPNTTailPacket.check_eq_true_iff
+#print axioms SmollReemanian.StrongPNTTailPacket.telescopingContraction_of_check
+#print axioms SmollReemanian.StrongPNTTailPacket.nativeRH_of_checkedTailPacket
+#print axioms SmollReemanian.StrongPNTTailPacket.unitReserve_check
+#print axioms SmollReemanian.StrongPNTTailPacket.rejectedZeroDenominator_check
