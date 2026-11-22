@@ -1,20 +1,25 @@
 import SmollReemanian.StrongPNTZeroScaleHeight
 import SmollReemanian.StrongPNTCauchyEnvelope
 import SmollReemanian.StrongPNTRegularizedCenterTransport
+import SmollReemanian.StrongPNTSquareLogDerivativeBridge
+import SmollReemanian.StrongPNTThetaPrimeCoordinate
 
 /-!
 # Small analytic strong-theorem endpoints
 
-This module gives the compact runner a stable surface for three externally
-verified analytic micro-goals:
+This module gives the compact runner a stable surface for externally verified
+analytic micro-goals:
 
 * the quantitative W9 exclusion radius for the actual squared zero scale;
 * its inverse-scale consequence;
 * the conditional Cauchy derivative envelope at `s = 3/2`;
-* exact all-order Taylor transport from `s = 3/2` to `s = 1/2`.
+* exact all-order Taylor transport from `s = 3/2` to `s = 1/2`;
+* the exact square-coordinate logarithmic-derivative identity;
+* the exact theta-coordinate prime decomposition at the shifted anchor.
 
-The Cauchy endpoint retains its explicit boundary-sphere premise.  None of
-these endpoints supplies Bernstein contraction or an RH witness.
+The Cauchy endpoint retains its explicit boundary-sphere premise. None of
+these endpoints supplies an effective finite remainder, Bernstein contraction,
+or an RH witness.
 -/
 
 set_option autoImplicit false
@@ -56,6 +61,21 @@ theorem exactCenterTaylorTransport (n : ℕ) :
               regularizedPrimeLogDerivative (3 / 2 : ℂ)))
       (iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)) :=
   regularizedPrimeLogDerivative_centerTaylor_hasSum n
+
+/-- Exact global square-coordinate logarithmic-derivative bridge. -/
+theorem squareCoordinateLogDerivative (w : ℂ) :
+    logDeriv AWPIRH.centeredXi w =
+      (2 : ℂ) * w * actualLogDerivative (w ^ 2) :=
+  centeredXi_logDeriv_eq_two_mul_actualLogDerivative_square w
+
+/-- The theta-coordinate prime decomposition at the shifted anchor. -/
+theorem thetaPrimeCoordinateAtOne :
+    actualLogDerivative 1 =
+      (1 / 2 : ℂ) *
+        (1 / (3 / 2 : ℂ) +
+          logDeriv Complex.Gammaℝ (3 / 2 : ℂ) -
+          regularizedPrimeLogDerivative (3 / 2 : ℂ)) :=
+  actualLogDerivative_one_primeCoordinate
 
 end Analytic
 end StrongTheorems
