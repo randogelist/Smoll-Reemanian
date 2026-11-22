@@ -62,13 +62,13 @@ jobs:
       - name: Package and reconstruct through both native formats
         run: |
           set -euo pipefail
-          compression/native/bin/smoll3_package \
+          compression/native/bin/smoll-runner \
             pack compression-ci/lean-stages compression-ci/lean-cutout.smoll3 \
             | tee compression-ci/package-create.log
-          compression/native/bin/smoll3_package \
+          compression/native/bin/smoll-runner \
             verify compression-ci/lean-cutout.smoll3 \
             | tee compression-ci/package-verify.log
-          compression/native/bin/smoll3_package \
+          compression/native/bin/smoll-runner \
             unpack compression-ci/lean-cutout.smoll3 compression-ci/recovered-stages \
             | tee compression-ci/package-unpack.log
           compression/cutout/native/bin/smoll_lean_cutout \
@@ -115,7 +115,7 @@ jobs:
 
           cp compression-ci/lean-cutout.smoll3 compression-ci/tampered.smoll3
           printf 'X' >> compression-ci/tampered.smoll3
-          if compression/native/bin/smoll3_package \
+          if compression/native/bin/smoll-runner \
               verify compression-ci/tampered.smoll3 \
               > compression-ci/outer-tamper.log 2>&1; then
             echo "altered outer package was incorrectly accepted" >&2
