@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -146,6 +147,20 @@ def write_json(name: str, data: object) -> None:
     (OUTPUT_DIR / name).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
+def wait_for_deleted_ref(name: str, attempts: int = 20,
+                         delay_seconds: float = 1.0) -> bool:
+    """Allow GitHub's ref read path to converge after a successful git delete."""
+    for attempt in range(attempts):
+        if remote_ref("heads", name) is None:
+            if attempt:
+                print("REF_DELETE_CONFIRMED_AFTER_RETRIES=%s|%s" %
+                      (name, attempt), flush=True)
+            return True
+        if attempt + 1 < attempts:
+            time.sleep(delay_seconds)
+    return False
+
+
 def archive(reviewed: list[dict]) -> dict:
     eligible = [x for x in reviewed if x["status"] == "eligible"]
     result = {"created_tags": [], "deleted_branches": [],
@@ -180,8 +195,9 @@ def archive(reviewed: list[dict]) -> dict:
             write_json("archive-partial.json", result)
             reject("lease-protected deletion failed for " + entry["name"] +
                    ":\n" + proc.stderr[-1000:])
-        if remote_ref("heads", entry["name"]) is not None:
-            reject("deleted branch still resolves: " + entry["name"])
+        if not wait_for_deleted_ref(entry["name"]):
+            reject("deleted branch still resolves after bounded polling: " +
+                   entry["name"])
         result["deleted_branches"].append(entry["name"])
         write_json("archive-partial.json", result)
         print("ARCHIVED_WITH_TAG=" + entry["name"] + "|" + entry["sha"],
