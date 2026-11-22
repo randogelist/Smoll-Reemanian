@@ -45,3 +45,7 @@ import SmollReemanian
 #print axioms SmollReemanian.BERNSTEIN_UNIT_MASS_ENERGY_LOWER
 #print axioms SmollReemanian.BERNSTEIN_ENERGY_LE_ONE_OF_ROW_POS
 #print axioms SmollReemanian.BERNSTEIN_ENERGY_DYADIC_OF_NATIVE_RH
+
+#print axioms SmollReemanian.linear_growth_le_exp_rate
+#print axioms SmollReemanian.BERNSTEIN_UNIFORM_ENERGY_IMPLIES_RH
+#print axioms SmollReemanian.BERNSTEIN_UNIFORM_ENERGY_IFF_NATIVE_RH

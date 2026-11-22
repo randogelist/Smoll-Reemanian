@@ -190,3 +190,17 @@ example (hRH : _root_.RiemannHypothesis) (N : ℕ) :
       (N + 1 : ℝ) *
         SmollReemanian.bernsteinEnergy RH_HilbertLimit.actualNormalizedMoment N :=
   SmollReemanian.BERNSTEIN_ENERGY_DYADIC_OF_NATIVE_RH hRH N
+
+
+-- A uniform actual Bernstein energy cap implies RH; the cap is explicit.
+example (M : ℝ) (hM : 0 < M)
+    (hE : ∀ n : ℕ,
+      SmollReemanian.bernsteinEnergy RH_HilbertLimit.actualNormalizedMoment n ≤ M) :
+    _root_.RiemannHypothesis :=
+  SmollReemanian.BERNSTEIN_UNIFORM_ENERGY_IMPLIES_RH M hM hE
+
+example :
+    (∃ M : ℝ, 0 < M ∧ ∀ n : ℕ,
+      SmollReemanian.bernsteinEnergy RH_HilbertLimit.actualNormalizedMoment n ≤ M)
+      ↔ _root_.RiemannHypothesis :=
+  SmollReemanian.BERNSTEIN_UNIFORM_ENERGY_IFF_NATIVE_RH
