@@ -42,3 +42,29 @@ import SmollReemanian
 
 #print axioms W9Certificate.Forward.ForwardWitness.check_false
 #print axioms W9Certificate.Forward.no_accepted_forwardWitness
+
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_LE_VARIATION_SQ
+#print axioms SmollReemanian.BERNSTEIN_VARIATION_SQ_LE_CARD_ENERGY
+#print axioms SmollReemanian.BERNSTEIN_UNIT_MASS_ENERGY_LOWER
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_LE_ONE_OF_ROW_POS
+#print axioms SmollReemanian.linear_growth_le_exp_rate
+#print axioms SmollReemanian.BERNSTEIN_UNIFORM_ENERGY_IMPLIES_RH
+#print axioms SmollReemanian.BERNSTEIN_UNIFORM_ENERGY_IFF_NATIVE_RH
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_GENERAL
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_MIN_NONNEG
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_IFF
+#print axioms SmollReemanian.bernsteinWeight_overwriteNth
+#print axioms SmollReemanian.bernsteinQuadraticEnergy_overwriteNth
+#print axioms SmollReemanian.bernsteinLeadingCoeff_energy_pos
+#print axioms SmollReemanian.bernsteinQuadraticEnergy_eq_bernsteinEnergy
+#print axioms SmollReemanian.BERNSTEIN_NTH_MOMENT_ENERGY_IDENTITY
+#print axioms SmollReemanian.BERNSTEIN_NTH_MOMENT_WINDOW_IFF
+#print axioms SmollReemanian.bernsteinLeadingCoeff_energy_ten
+#print axioms SmollReemanian.actualDegreeTenMin_nonneg
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_ACTUAL_TEN
+#print axioms SmollReemanian.actualMomentEnergyWindow_iff_energy_le_one
+#print axioms SmollReemanian.actualBernsteinEnergy_le_one_through_nine
+#print axioms SmollReemanian.actualMomentEnergyWindow_through_nine
+#print axioms SmollReemanian.actualMomentEnergyWindow_of_step
+#print axioms SmollReemanian.ACTUAL_MOMENT_ENERGY_WINDOWS_FROM_TEN_IFF_NATIVE_RH
+#print axioms SmollReemanian.ACTUAL_MOMENT_ENERGY_STEP_FROM_NINE_IFF_NATIVE_RH
