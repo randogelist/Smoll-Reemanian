@@ -96,8 +96,8 @@ theorem regularizedPrime_radiusThree_centerTaylor_term_norm_le
         simpa only [div_eq_mul_inv, mul_comm] using
           (radiusThree_factorial_ratio_eq_choose m n)
       rw [div_eq_mul_inv, ← inv_pow, pow_add]
-      norm_num only [inv_ofNat]
       rw [← mul_assoc, hratio]
+      field_simp
       ring
 
 /-- Exact sum of the radius-three negative-binomial majorant. -/
