@@ -1,0 +1,67 @@
+SMOLL-REEMANIAN — STRONG THEOREM NATIVE LEAN CUTOUT
+STATUS=CANDIDATE_AWAITING_MATCHED_EXTERNAL_LEAN_AND_NATIVE_C_EVIDENCE
+DATE=2026-11-22
+BRANCH=codex/main-three-stage-native-c-compression
+PARENT=d9b9895be3452f415094ee9a6cf82c254f8a5800
+PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
+LOCAL_TARGET=INTEGRATE_STRONG_THEOREMS_AND_NATIVE_SOURCE_CUTOUT
+LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
+
+STRONG_THEOREM_ENTRYPOINT
+  MODULE=SmollReemanian.StrongTheorems
+  1 nativeRH_of_semanticStrongPNT
+  2 nativeRH_of_telescopingStrongPNT
+  3 directSpectralRow
+  4 primeArchimedeanDerivative
+  5 shiftedTaylorRemainder
+  6 rationalMassPacketVariation
+  7 cofinalActualVariation_of_discretePackets
+  8 nativeRH_of_threeStageCertificate
+  9 nativeRH_of_actualPositiveRealization
+ 10 nativeRH_of_actualFluxInterface
+
+SEMANTIC_THREE_STAGE_TARGET
+  NativeThreeStageCertificate := DiscreteSoundRationalMassPackets
+
+  This is not inhabited by transport acceptance.  It still requires, at every
+  positive integer precision, a finite rational mass packet, accepted Boolean
+  arithmetic, actual finite spectral mass soundness, nominal coefficient-box
+  soundness, sufficient degree, and a near-one target.
+
+NATIVE_SOURCE_PARTITION
+  STAGE_1_FOUNDATION
+    AWPIRH/**.lean
+    RH_HilbertLimit/**.lean
+    RiemannHypothesis/**.lean
+    W9Certificate/**.lean
+    OriginTrace.lean
+
+  STAGE_2_STRONG_THEOREMS
+    SmollReemanian.lean
+    SmollReemanian/**.lean
+
+  STAGE_3_AUDIT_AND_ADMISSION
+    ci/**.lean
+    candidates/**.lean when present
+
+NATIVE_TOOL
+  compression/cutout/native/smoll_lean_cutout.c
+  commands={build,verify,unpack}
+  internal_format=SMOLLSRC1
+  outer_format=SMOLL3PKG1
+  hash=SHA256_via_OpenSSL_EVP
+
+TRUST_BOUNDARY
+  Native source cutout proves deterministic byte preservation, stage
+  classification, bounded framing, per-file hashes, bundle hashes, and exact
+  reconstruction.  It does not compile Lean and does not establish any
+  theorem.  The external witness workflow remains the only authorized Lean
+  compiler and kernel-audit location.
+
+PROMOTION_REQUIREMENTS
+  A. exact-head native source-cutout workflow PASS;
+  B. exact-head external Lean source compilation PASS;
+  C. stable theorem exact types confirmed;
+  D. transitive axioms standard-only for all ten entrypoints;
+  E. no native RH admission unless an unconditional candidate is separately
+     admitted by the existing candidate gate.
