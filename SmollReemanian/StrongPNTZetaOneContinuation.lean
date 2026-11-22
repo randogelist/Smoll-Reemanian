@@ -82,7 +82,7 @@ theorem regularizedPrimeLogDerivative_analyticAt_one :
     AnalyticAt ℂ regularizedPrimeLogDerivative (1 : ℂ) := by
   have hzeta1 :
       AnalyticAt ℂ riemannZeta₁ (1 : ℂ) :=
-    (differentiable_riemannZeta₁.analyticOnNhd Set.isOpen_univ)
+    (differentiable_riemannZeta₁.analyticOnNhd isOpen_univ)
       (1 : ℂ) (by simp)
   have hquot :
       AnalyticAt ℂ
