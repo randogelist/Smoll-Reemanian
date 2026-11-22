@@ -9,9 +9,9 @@ namespace SmollReemanian
 open RH_HilbertLimit
 
 example (D : StrongPNTSpectralTailData) (N : ℕ) :
-    (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)) + D.tail N =
+    (∑ i ∈ D.included, canonicalNode i ^ (N + 1)) + D.tail N =
       (actualNormalizedMoment N : ℂ) :=
-  D.prefix_add_tail_eq_actualMoment N
+  D.included_add_tail_eq_actualMoment N
 
 example (D : StrongPNTSpectralTailData) (N : ℕ) :
     actualNormalizedMoment N - D.approximation N = (D.tail N).re :=
