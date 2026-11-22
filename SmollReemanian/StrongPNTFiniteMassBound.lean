@@ -1,4 +1,4 @@
-import SmollReemanian.StrongPNTDualWindowFit
+import SmollReemanian.StrongPNTGeometricBinomial
 
 /-!
 # Finite lower-mass certificate for the W9 spectral cone
