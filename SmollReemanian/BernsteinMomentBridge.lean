@@ -1,5 +1,7 @@
 import SmollReemanian.BernsteinEnergyWindow
 import Mathlib.Tactic.Omega
+import Mathlib.Tactic.NormNum
+import RH_HilbertLimit.ActualXi
 
 /-!
 # Exact Nth-moment Bernstein energy bridge
@@ -144,5 +146,46 @@ theorem BERNSTEIN_NTH_MOMENT_WINDOW_IFF
   exact BERNSTEIN_ENERGY_WINDOW_IFF
     (Finset.range (N + 1)) (nextBernsteinBaseline u N)
     (bernsteinLeadingCoeff N) (u N) cap (bernsteinLeadingCoeff_energy_pos N)
+
+
+/-- Exact rational leading-coefficient energy at degree ten. -/
+theorem bernsteinLeadingCoeff_energy_ten :
+    coeffEnergy (Finset.range 11) (bernsteinLeadingCoeff 10) = (184756 : ℝ) := by
+  norm_num [coeffEnergy, bernsteinLeadingCoeff, Finset.sum_range_succ, Nat.choose]
+
+/-- Constant energy from the actual first ten normalized xi moments. -/
+def actualDegreeTenBase : ℝ :=
+  baseEnergy (Finset.range 11)
+    (nextBernsteinBaseline RH_HilbertLimit.actualNormalizedMoment 10)
+
+/-- Cross coefficient using the actual moment prefix, independently of u_10. -/
+def actualDegreeTenCross : ℝ :=
+  crossEnergy (Finset.range 11)
+    (nextBernsteinBaseline RH_HilbertLimit.actualNormalizedMoment 10)
+    (bernsteinLeadingCoeff 10)
+
+/-- The minimum of the formal degree-ten xi moment energy is nonnegative.
+This does not assert that the actual tenth moment attains the minimum. -/
+theorem actualDegreeTenMin_nonneg :
+    0 ≤ actualDegreeTenBase - actualDegreeTenCross ^ 2 / 184756 := by
+  have h := BERNSTEIN_ENERGY_MIN_NONNEG
+    (Finset.range 11)
+    (nextBernsteinBaseline RH_HilbertLimit.actualNormalizedMoment 10)
+    (bernsteinLeadingCoeff 10) (bernsteinLeadingCoeff_energy_pos 10)
+  simpa only [actualDegreeTenBase, actualDegreeTenCross,
+    bernsteinLeadingCoeff_energy_ten, Nat.reduceAdd] using h
+
+/-- Exact conditional degree-ten window for the unchanged actual xi moment.
+No cap is supplied and no membership in a cap is asserted. -/
+theorem BERNSTEIN_ENERGY_WINDOW_ACTUAL_TEN (cap : ℝ) :
+    bernsteinQuadraticEnergy RH_HilbertLimit.actualNormalizedMoment 10 ≤ cap ↔
+      (184756 : ℝ) *
+        (RH_HilbertLimit.actualNormalizedMoment 10 +
+          actualDegreeTenCross / 184756) ^ 2 ≤
+      cap - (actualDegreeTenBase - actualDegreeTenCross ^ 2 / 184756) := by
+  simpa only [actualDegreeTenBase, actualDegreeTenCross,
+    Nat.reduceAdd, bernsteinLeadingCoeff_energy_ten] using
+    (BERNSTEIN_NTH_MOMENT_WINDOW_IFF
+      RH_HilbertLimit.actualNormalizedMoment 10 cap)
 
 end SmollReemanian
