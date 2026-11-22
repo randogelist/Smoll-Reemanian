@@ -319,3 +319,14 @@ example (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
       (coneMomentEnclosure s).approximation N| ≤
        ((85 / 84 : ℝ) * (1 - ∑ i ∈ s, lower i)) ^ (N + 1) :=
   coneMomentError_le_of_finiteLowerMass s lower h N
+
+example (i : ActualPairIndex) : 0 < (canonicalNode i).re :=
+  canonicalNode_re_pos_of_w9 i
+
+example (h : CofinalOnLineCanonicalMass) :
+    ∀ i : ActualPairIndex, (canonicalNode i).im = 0 :=
+  canonicalNode_all_real_of_cofinalOnLineMass h
+
+example (h : CofinalOnLineCanonicalMass) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinalOnLineCanonicalMass h
