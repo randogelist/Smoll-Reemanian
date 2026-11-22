@@ -272,3 +272,20 @@ example (k : ℕ) :
         LSeries ((LSeries.logMul^[k]) actualVonMangoldtComplex)
           (3 / 2 : ℂ) :=
   actualVonMangoldt_LSeries_iteratedDeriv_threeHalves k
+
+-- Exact pole removal on the prime half-plane.
+example {s : ℂ} (hs : 1 < s.re) :
+    LSeries actualVonMangoldtComplex s - 1 / (s - 1) =
+      regularizedPrimeLogDerivative s :=
+  primePoleSubtraction_eq_regularized hs
+
+-- The continuation is genuinely analytic at the removed pole.
+example :
+    AnalyticAt ℂ regularizedPrimeLogDerivative (1 : ℂ) :=
+  regularizedPrimeLogDerivative_analyticAt_one
+
+-- Exact regularized value at s=1.
+example :
+    regularizedPrimeLogDerivative (1 : ℂ) =
+      -(Real.eulerMascheroniConstant : ℂ) :=
+  regularizedPrimeLogDerivative_one

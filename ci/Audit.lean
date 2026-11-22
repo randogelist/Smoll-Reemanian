@@ -114,3 +114,8 @@ import SmollReemanian
 #print axioms SmollReemanian.primeChebyshevDiscrepancy_le_frozen
 #print axioms SmollReemanian.actualVonMangoldt_abscissa_lt_threeHalves
 #print axioms SmollReemanian.actualVonMangoldt_LSeries_iteratedDeriv_threeHalves
+#print axioms SmollReemanian.actualVonMangoldt_LSeries_eq_neg_zetaLogDeriv
+#print axioms SmollReemanian.zetaLogDeriv_eq_neg_inv_sub_add_zetaOne
+#print axioms SmollReemanian.primePoleSubtraction_eq_regularized
+#print axioms SmollReemanian.regularizedPrimeLogDerivative_analyticAt_one
+#print axioms SmollReemanian.regularizedPrimeLogDerivative_one

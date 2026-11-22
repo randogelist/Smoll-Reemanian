@@ -237,3 +237,26 @@ derivative theorem at s=3/2.
 This provides exact log-weighted prime Dirichlet derivatives. The
 completed-xi/gamma logarithmic derivative conversion and center
 Taylor remainder are distinct and remain OPEN; no closure inference.
+
+14. MATHLIB RIEMANN-ZETA-ONE REGULARIZATION
+
+Pinned Mathlib already provides the entire factor riemannZeta₁:
+  riemannZeta s = (s-1)^(-1) * riemannZeta₁ s    (s != 1),
+  riemannZeta₁ 1 = 1,
+  differentiable_riemannZeta₁ : Differentiable C riemannZeta₁.
+
+Define
+  Preg(s) := - logDeriv riemannZeta₁ s.
+On Re(s)>1, exact zeta factorization gives
+  L_Lambda(s) - 1/(s-1) = Preg(s).
+Preg is analytic at s=1 and Preg(1)=-EulerGamma.
+
+This removes the previous pole-crossing obstruction at the level of the
+prime logarithmic derivative. Remaining:
+  (a) connect Preg plus Gamma_R and 1/s to xi'/xi;
+  (b) establish a zero-free analytic domain large enough for quantitative
+      Taylor/Cauchy transport;
+  (c) combine the Strong-PNT weighted prime-tail estimates with that
+      transport to enclose actual normalized moments;
+  (d) prove the Bernstein contraction / terminating certificate.
+No closure claim.
