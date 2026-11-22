@@ -96,6 +96,7 @@ theorem nativeRH_of_cofinalOnLineCanonicalMass
     intro i
     exact ⟨hreal i, (canonicalNode_re_pos_of_w9 i).le⟩
   apply actualCanonicalCalibration.nodes_nonnegative_iff_nativeRH.mp
-  simpa only [actualCanonicalCalibration, canonicalCalibration] using hsegment
+  simpa only [actualCanonicalCalibration, canonicalCalibration,
+    canonicalCalibration_of_moment_identities] using hsegment
 
 end SmollReemanian
