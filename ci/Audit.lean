@@ -39,3 +39,12 @@ import SmollReemanian
 #print axioms SmollReemanian.nativeRH_of_actualFlux
 #print axioms SmollReemanian.finiteSeedAccepted
 #print axioms SmollReemanian.legacyZeroPacketRejected
+
+
+-- Fresh transitive audit of the current strict-checker obstruction.
+#print axioms W9Certificate.Forward.EqProof.nextDefectPolynomial_sound
+#print axioms W9Certificate.Forward.PremiseCode.nextDefectCoefficient_nonnegative
+#print axioms W9Certificate.Forward.NativeArithmeticCertificate.generatedLocalGoal_check_eq_false
+#print axioms W9Certificate.Forward.RegionalCertificates.current_check_eq_false
+#print axioms W9Certificate.Forward.ForwardWitness.current_check_eq_false
+#print axioms W9Certificate.Forward.no_current_checkedForwardWitness
