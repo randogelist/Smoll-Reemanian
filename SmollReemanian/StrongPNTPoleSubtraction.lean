@@ -37,8 +37,8 @@ theorem iteratedDeriv_one_div_sub_one_threeHalves (k : ℕ) :
   rw [iteratedDeriv_comp_sub_const
     (n := k) (f := fun y : ℂ => 1 / y) (s := (1 : ℂ))]
   have h := iteratedDerivWithin_one_div
-    (𝕜 := ℂ) (s := Set.univ) k Set.isOpen_univ
-  have hx := h (1 / 2 : ℂ) (by simp)
+    (𝕜 := ℂ) (s := Set.univ) k isOpen_univ
+  have hx := h (by simp : (1 / 2 : ℂ) ∈ Set.univ)
   simp only [iteratedDerivWithin_univ] at hx
   convert hx using 1 <;> norm_num
 
@@ -55,13 +55,16 @@ theorem poleSubtractedPrimeLogDerivative_iteratedDeriv_threeHalves (k : ℕ) :
   have hLanalytic :
       AnalyticAt ℂ (LSeries actualVonMangoldtComplex) (3 / 2 : ℂ) :=
     (LSeries_analyticOnNhd actualVonMangoldtComplex)
-      actualVonMangoldt_abscissa_lt_threeHalves
+      (3 / 2 : ℂ) actualVonMangoldt_abscissa_lt_threeHalves
   have hL : ContDiffAt ℂ k (LSeries actualVonMangoldtComplex) (3 / 2 : ℂ) :=
     hLanalytic.contDiffAt
   have hrec :
       ContDiffAt ℂ k (fun s : ℂ => 1 / (s - 1)) (3 / 2 : ℂ) := by
-    fun_prop
+    fun_prop (disch := norm_num)
   unfold poleSubtractedPrimeLogDerivative
+  change iteratedDeriv k
+    ((LSeries actualVonMangoldtComplex) - (fun s : ℂ => 1 / (s - 1)))
+    (3 / 2 : ℂ) = _
   rw [iteratedDeriv_sub hL hrec,
     actualVonMangoldt_LSeries_iteratedDeriv_threeHalves,
     iteratedDeriv_one_div_sub_one_threeHalves]
