@@ -1,0 +1,137 @@
+! B_TIER — STRONG PNT / BERNSTEIN CONTRACTION ROUTE
+DATE=2026-11-22
+BRANCH=codex/strong-pnt-bernstein-contraction
+BASE=52bbdbc6106e6ac74d4eaf7772d11c0c9995ba85
+PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
+LOCAL_TARGET=STRONG_PNT_TO_W9_SEEDED_BERNSTEIN_CONTRACTION
+LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
+
+0. EXISTING VERIFIED CLOSING INTERFACE
+
+Let
+
+  E_N := bernsteinEnergy actualNormalizedMoment N.
+
+The externally verified integration branch provides:
+
+  W9 -> E_N <= 1 for N <= 9,
+
+  ActualMomentEnergyWindow N <-> E_N <= 1,
+
+  ActualMomentEnergyStepFromNine :=
+    forall N >= 9,
+      ActualMomentEnergyWindow N -> ActualMomentEnergyWindow (N+1),
+
+  ActualMomentEnergyStepFromNine <-> RiemannHypothesis.
+
+Thus the new arithmetic target is exactly the successor, not the old
+ForwardWitness grammar. Main already proves that the old grammar rejects every
+packet.
+
+1. FORMAL STRONG-PNT SOURCE AVAILABLE FOR ADAPTATION
+
+The public project AlexKontorovich/PrimeNumberTheoremAnd contains, at commit
+3853b4ba456ebf0d441e46c68df49231b5ec0d8a and Lean 4.33.1, the theorem
+
+  theorem StrongPNT : exists c > 0,
+    (psi - id) =O[atTop]
+      fun x : Real => x * exp (-c * (log x)^(1/2)).
+
+This is close to this repository's pinned Lean 4.33.0, but it is not yet a
+matched dependency and therefore is not currently admissible A-tier evidence.
+The same source project also contains Mellin/Laplace inversion and sinc-window
+error modules which may supply a smoothed explicit-formula interface.
+
+2. FIRST ANALYTIC OBSTRUCTION
+
+The unsmoothed Mellin identity for Re(s)>1 has remainder majorant
+
+  integral_1^infinity |psi(x)-x| x^(-sigma-1) dx.
+
+Using classical strong PNT gives, after x=exp(t),
+
+  integral exp((1-sigma)t - c sqrt(t)) dt.
+
+For sigma < 1 this majorant diverges. In particular it does not directly reach
+the critical center sigma=1/2. Therefore the route cannot soundly use the raw
+Mellin kernel. A rapidly decaying or compactly windowed exact transform is a
+mandatory intermediate object.
+
+FIRST_DERIVATION_OBSTRUCTION:
+  BLOCKED_EDGE=RAW_STRONG_PNT_TO_ACTUAL_CENTER_MOMENTS
+  CAUSE=ABSOLUTE_MELLIN_MAJORANT_DIVERGES_FOR_SIGMA_LT_1
+  UNRESOLVED_REQUIREMENT=SMOOTHED_EXPLICIT_FORMULA_WITH_AUDITED_REMAINDER
+
+3. REQUIRED SMOOTHED PRIME-MOMENT DECOMPOSITION
+
+For each N >= 10 seek finite data P_N(X), an explicit archimedean term G_N,
+and a remainder T_N(X) such that
+
+  actualNormalizedMoment N = G_N + P_N(X) + T_N(X),
+
+where P_N(X) is a terminating weighted von-Mangoldt sum and strong PNT proves
+
+  |T_N(X)| <= tau_N(X).
+
+The kernel must have enough decay for the strong-PNT error envelope to be
+integrable. A Gaussian/log-Gaussian, compact Mellin window, or sinc-window
+regularization are the current admissible candidates.
+
+4. EXACT WINDOW GEOMETRY
+
+Write
+
+  C_N := coeffEnergy (range (N+1)) (bernsteinLeadingCoeff N),
+  center_N := crossEnergy(...)/C_N,
+  slack_N := 1 - (baseEnergy(...) - crossEnergy(...)^2/C_N).
+
+Then
+
+  ActualMomentEnergyWindow N
+
+is exactly
+
+  C_N * (actualNormalizedMoment N + center_N)^2 <= slack_N.
+
+If a certified approximation a_N and radius tau_N satisfy
+
+  |actualNormalizedMoment N - a_N| <= tau_N,
+
+and
+
+  C_N * (|a_N + center_N| + tau_N)^2 <= slack_N,
+
+then the actual window follows by the triangle inequality. This is the first
+purely arithmetic harness theorem to A-tier.
+
+At degree ten C_10=184756, so the first experiment is
+
+  184756 * (|a_10 + center_10| + tau_10)^2 <= slack_10.
+
+5. CONTRACTION TARGET
+
+A uniform certificate must prove
+
+  forall N >= 9,
+    ActualMomentEnergyWindow N ->
+    StrongPNTWindowFit (N+1).
+
+Together with the enclosure-to-window theorem this yields
+ActualMomentEnergyStepFromNine, hence native RH through the already verified
+harness.
+
+6. CHECKPOINTS
+
+SPNT-1  A-tier enclosure-to-window arithmetic lemma.
+SPNT-2  A-tier contraction-to-ActualMomentEnergyStepFromNine adapter.
+SPNT-3  Port/adapt the external StrongPNT theorem to the exact pinned toolchain.
+SPNT-4  Derive an exact smoothed prime-moment identity for the literal
+        actualNormalizedMoment.
+SPNT-5  Prove the strong-PNT tail estimate for its kernel.
+SPNT-6  Establish the degree-ten fit as the first nontrivial experiment.
+SPNT-7  Derive a uniform N -> N+1 kernel contraction.
+SPNT-8  Replace proof-valued analytic inputs by a terminating finite checker.
+SPNT-9  Admit a packet only after external exact-type and standard-axiom audit.
+
+No step above currently supplies SPNT-4 through SPNT-8. Consequently this note
+does not claim witness admission or RH.
