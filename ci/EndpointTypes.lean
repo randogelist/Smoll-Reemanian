@@ -172,3 +172,23 @@ example :
 #check SmollReemanian.nativeRH_of_actualFlux
 #check SmollReemanian.finiteSeedAccepted
 #check SmollReemanian.legacyZeroPacketRejected
+
+-- Support-only exact type contracts for the actual one-moment bridge.
+example (u : ℕ → ℝ) (N j : ℕ) (hj : j ≤ N) :
+    RH_HilbertLimit.bernsteinWeight u N j =
+      SmollReemanian.nextBernsteinBaseline u N j +
+        SmollReemanian.bernsteinLeadingCoeff N j * u N :=
+  SmollReemanian.BERNSTEIN_ONE_MOMENT_AFFINE u N j hj
+
+example (u : ℕ → ℝ) (N : ℕ) :
+    SmollReemanian.bernsteinEnergy u N =
+      SmollReemanian.bernsteinEnergyWindowProxy u N (u N) :=
+  SmollReemanian.BERNSTEIN_ENERGY_EQ_PROXY u N
+
+example :
+    SmollReemanian.coeffEnergy (Finset.range 11)
+      (SmollReemanian.bernsteinLeadingCoeff 10) = (184756 : ℝ) :=
+  SmollReemanian.BERNSTEIN_ENERGY_COEFF_TEN
+
+#check SmollReemanian.BERNSTEIN_ENERGY_WINDOW_ACTUAL
+
