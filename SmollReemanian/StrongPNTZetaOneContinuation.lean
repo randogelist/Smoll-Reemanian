@@ -39,7 +39,10 @@ theorem actualVonMangoldt_LSeries_eq_neg_zetaLogDeriv
     {s : ℂ} (hs : 1 < s.re) :
     LSeries actualVonMangoldtComplex s =
       - logDeriv riemannZeta s := by
-  simpa only [actualVonMangoldtComplex, logDeriv_apply, neg_div] using
+  change LSeries
+    (fun n : ℕ => (ArithmeticFunction.vonMangoldt n : ℂ)) s =
+      - logDeriv riemannZeta s
+  simpa only [logDeriv_apply, neg_div] using
     (ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs)
 
 /-- Exact multiplicative pole separation of the zeta logarithmic derivative
@@ -63,7 +66,6 @@ theorem zetaLogDeriv_eq_neg_inv_sub_add_zetaOne
     deriv_riemannZeta_eq_neg_inv_sub_sq_mul_add hs1,
     riemannZeta_eq_inv_sub_mul hs1]
   field_simp [hsub, hzeta1]
-  ring
 
 /-- On Re(s)>1, the finite-prime/L-series pole subtraction is exactly the
 analytic regularized zeta logarithmic derivative. -/
@@ -81,16 +83,19 @@ removed zeta pole. -/
 theorem regularizedPrimeLogDerivative_analyticAt_one :
     AnalyticAt ℂ regularizedPrimeLogDerivative (1 : ℂ) := by
   have hzeta1 :
-      AnalyticAt ℂ riemannZeta₁ (1 : ℂ) :=
-    (differentiable_riemannZeta₁.analyticOnNhd isOpen_univ)
-      (1 : ℂ) (by simp)
+      AnalyticAt ℂ riemannZeta₁ (1 : ℂ) := by
+    have hglobal : AnalyticOnNhd ℂ riemannZeta₁ Set.univ :=
+      differentiable_riemannZeta₁.differentiableOn.analyticOnNhd isOpen_univ
+    exact hglobal (1 : ℂ) (by simp)
   have hquot :
       AnalyticAt ℂ
         (fun s : ℂ => deriv riemannZeta₁ s / riemannZeta₁ s)
         (1 : ℂ) :=
     hzeta1.deriv.div hzeta1 (by simp)
   unfold regularizedPrimeLogDerivative
-  simpa only [logDeriv_apply] using hquot.neg
+  change AnalyticAt ℂ
+    (fun s : ℂ => -(deriv riemannZeta₁ s / riemannZeta₁ s)) (1 : ℂ)
+  simpa only [Pi.neg_apply] using hquot.neg
 
 /-- Exact value of the pole-removed prime logarithmic derivative at s=1. -/
 theorem regularizedPrimeLogDerivative_one :
