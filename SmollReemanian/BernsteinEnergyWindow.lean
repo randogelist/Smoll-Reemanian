@@ -1,4 +1,5 @@
 import RH_HilbertLimit.Bernstein
+import SmollReemanian.BernsteinEnergyBounds
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
