@@ -270,3 +270,24 @@ At s=3/2 and theta coordinate z=1,
 This is the exact handoff from the prime-side regularization to the
 literal HVR moment-generating logarithmic derivative. It is not a
 quantitative all-order enclosure or Bernstein contraction.
+
+16. EFFECTIVE CAUCHY REDUCTION
+
+The W9 corridor contains the CLOSED disk
+  closedBall(3/2,4/3).
+If one can certify a numerical C such that
+  ||regularizedPrimeLogDerivative(s)|| <= C
+for every s on sphere(3/2,4/3), then Cauchy's estimate gives
+  ||D^n regularizedPrime(3/2)|| <= n! * C / (4/3)^n.
+
+Since |1/2-3/2|=1, such a bound would make the Taylor coefficients
+geometrically summable with ratio 3/4.  A standard geometric estimate
+would then bound the truncation tail after M by a multiple of
+  C * (3/4)^M.
+
+Thus the remaining effective arithmetic target can be stated sharply as:
+  construct a source-audited RegularizedPrimeSphereBound C
+with explicit finite C, preferably from classical strong-PNT plus
+archimedean/zeta estimates.
+
+No sphere bound is constructed here; no Bernstein contraction or RH claim.

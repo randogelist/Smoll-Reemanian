@@ -307,3 +307,15 @@ example :
           logDeriv Complex.Gammaℝ (3 / 2 : ℂ) -
           regularizedPrimeLogDerivative (3 / 2 : ℂ)) :=
   actualLogDerivative_one_eq_archimedean_sub_regularized
+
+-- Closed W9 corridor disk, ready for Cauchy estimates.
+example :
+    DifferentiableOn ℂ regularizedPrimeLogDerivative
+      (Metric.closedBall (3 / 2 : ℂ) (4 / 3 : ℝ)) :=
+  regularizedPrimeLogDerivative_differentiableOn_closedBall_fourThirds
+
+-- Any explicit sphere bound yields all-order anchor derivative control.
+example (C : ℝ) (hC : RegularizedPrimeSphereBound C) (n : ℕ) :
+    ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
+      n.factorial * C / (4 / 3 : ℝ) ^ n :=
+  regularizedPrimeLogDerivative_deriv_bound_of_sphereBound C hC n
