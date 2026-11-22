@@ -313,3 +313,34 @@ Compactness can show existence of some C, but a terminating certificate
 needs an actual checkable value or a stronger finite contour enclosure.
 No RH admission follows without that explicit input and the final
 archimedean/theta/Bernstein bookkeeping.
+
+20. EXTERNAL VERIFICATION OBSTRUCTION — RADIUS-THREE CENTER BOUND
+
+CANDIDATE_COMMIT=3f6975d8ce50a504d8d862aa60f94658ab677fb9
+WORKFLOW_RUN=45018163948
+ATTEMPT_1=FAIL_BEFORE_STEPS;RUNNER_ID=0;STEPS=[]
+ATTEMPT_2=FAIL_BEFORE_STEPS;RUNNER_ID=0;STEPS=[]
+
+The candidate source retained on this branch attempts to combine the already
+A-tier verified radius-three Cauchy estimate and exact center Taylor transport
+into the negative-binomial center bound
+  ||D^n Preg(1/2)||
+    <= [n!*C/3^n] * (3/2)^(n+1).
+
+No Lean compiler was started on either attempt. Therefore this candidate is
+NOT A-tier and its latest algebraic normalization is UNVERIFIED.
+
+FIRST_DERIVATION_OBSTRUCTION:
+  BLOCKED_EDGE=RADIUS_THREE_CENTER_BOUND_EXTERNAL_VERIFICATION
+  CAUSE=AUTHORIZED_GITHUB_RUNNER_UNAVAILABLE_BEFORE_ANY_WORKFLOW_STEP
+  UNRESOLVED_REQUIREMENT=SUCCESSFUL_SOURCE_MATCHED_EXTERNAL_LEAN_4_33_0_RUN
+
+Per project policy:
+  RETAIN_CANDIDATE=YES
+  LOCAL_LEAN_FALLBACK=FORBIDDEN
+  RH_PROVED=FALSE
+  WITNESS_ADMISSION=OPEN
+
+The last A-tier mathematical endpoint before this obstruction is the verified
+radius-three zero-free zeta-one disk and corresponding Cauchy anchor derivative
+bound from run 45016823546.
