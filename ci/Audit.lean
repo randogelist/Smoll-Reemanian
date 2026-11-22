@@ -155,3 +155,9 @@ import SmollReemanian
 #print axioms SmollReemanian.RationalRowPacket.nominalVariation_le_rowUpper
 #print axioms SmollReemanian.RationalRowPacket.actualVariation_le_target_of_check
 #print axioms SmollReemanian.nativeRH_of_cofinalSoundRationalRowPackets
+
+#print axioms SmollReemanian.RationalMassPacket.check_numeric
+#print axioms SmollReemanian.RationalMassPacket.base_check
+#print axioms SmollReemanian.RationalMassPacket.coneResidualBound_le_massRadius
+#print axioms SmollReemanian.RationalMassPacket.true_geometric_tail_le_checked
+#print axioms SmollReemanian.RationalMassPacket.actualVariation_le_target_of_check
