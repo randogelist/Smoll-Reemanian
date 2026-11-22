@@ -1,6 +1,6 @@
 import SmollReemanian.StrongPNTMassGeometric
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormCast
+import Mathlib.Tactic.NormNum
 
 /-!
 # Proof-free finite rational Bernstein-row packet
