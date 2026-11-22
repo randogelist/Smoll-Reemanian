@@ -1,4 +1,4 @@
-import SmollReemanian.StrongPNTWindowHarness
+import SmollReemanian.StrongPNTShiftedAnchor
 
 set_option autoImplicit false
 noncomputable section
@@ -118,5 +118,19 @@ example (D : StrongPNTMomentEnclosure)
     (hfits : StrongPNTAllWindowFits D) :
     _root_.RiemannHypothesis :=
   nativeRH_of_strongPNTAllWindowFits D hfits
+
+/-- Exact shifted theta-to-xi logarithmic-derivative anchor. -/
+example :
+    actualLogDerivative 1 =
+      deriv AWPIRH.xi (3 / 2 : ℂ) /
+        (2 * AWPIRH.xi (3 / 2 : ℂ)) :=
+  actualLogDerivative_one_eq_xiLogDerivative
+
+/-- Exact von-Mangoldt Dirichlet series at the shifted anchor. -/
+example :
+    -deriv riemannZeta (3 / 2 : ℂ) / riemannZeta (3 / 2 : ℂ) =
+      ∑' n : ℕ,
+        ArithmeticFunction.vonMangoldt n / (n : ℂ) ^ (3 / 2 : ℂ) :=
+  vonMangoldt_logDerivative_threeHalves
 
 end SmollReemanian
