@@ -319,3 +319,8 @@ example (C : ℝ) (hC : RegularizedPrimeSphereBoundThree C) (n : ℕ) :
     ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
       n.factorial * C / (3 : ℝ) ^ n :=
   regularizedPrimeLogDerivative_deriv_bound_radiusThree C hC n
+
+-- The stronger W9 contour has some finite sphere bound by compactness.
+example :
+    ∃ C : ℝ, 0 ≤ C ∧ RegularizedPrimeSphereBoundThree C :=
+  exists_regularizedPrimeSphereBoundThree
