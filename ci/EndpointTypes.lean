@@ -301,3 +301,28 @@ example (D : StrongPNTMomentEnclosure)
       finiteRowEnergyUpper D.approximation D.error N ≤ 1) :
     _root_.RiemannHypothesis :=
   nativeRH_of_all_finiteRowUpper D hfits
+
+-- Exact geometric binomial specialization, not a generic worst-case error.
+example (rho : ℝ) (N j : ℕ) :
+    bernsteinMomentError (geometricMomentError rho) N j =
+      (Nat.choose N j : ℝ) * rho ^ (j + 1) *
+        (1 + rho) ^ (N - j) :=
+  bernsteinMomentError_geometric rho N j
+
+example (rho : ℝ) (N : ℕ) :
+    (∑ j ∈ Finset.range (N + 1),
+      bernsteinMomentError (geometricMomentError rho) N j) =
+        rho * (1 + 2 * rho) ^ N :=
+  sum_bernsteinMomentError_geometric rho N
+
+example (s : Finset ActualPairIndex) (N : ℕ) :
+    bernsteinEnergy actualNormalizedMoment N ≤
+      geometricFiniteRowEnergyUpper
+        (coneMomentEnclosure s).approximation (coneResidualBound s) N :=
+  actualBernsteinEnergy_le_geometricFiniteRowEnergyUpper s N
+
+example (s : Finset ActualPairIndex) (N : ℕ)
+    (hfit : geometricFiniteRowEnergyUpper
+        (coneMomentEnclosure s).approximation (coneResidualBound s) N ≤ 1) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_geometricFiniteRowUpper s N hfit
