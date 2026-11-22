@@ -1,4 +1,4 @@
-import SmollReemanian.ActualMomentEnergyWindow
+import SmollReemanian.StrongPNTWindowHarness
 
 set_option autoImplicit false
 noncomputable section
@@ -89,5 +89,34 @@ example :
 example :
     ActualMomentEnergyStepFromNine ↔ _root_.RiemannHypothesis :=
   ACTUAL_MOMENT_ENERGY_STEP_FROM_NINE_IFF_NATIVE_RH
+
+/-- The analytic enclosure remains a visible premise. -/
+example (D : StrongPNTMomentEnclosure) (N : ℕ) :
+    |actualNormalizedMoment N - D.approximation N| ≤ D.error N :=
+  D.encloses_actual_moment N
+
+/-- Exact arithmetic enclosure-to-window handoff. -/
+example (D : StrongPNTMomentEnclosure) (N : ℕ)
+    (hfit : StrongPNTWindowFit D N) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_strongPNTWindowFit D N hfit
+
+/-- Exact contraction-to-successor handoff. -/
+example (D : StrongPNTMomentEnclosure)
+    (hcontract : StrongPNTBernsteinContraction D) :
+    ActualMomentEnergyStepFromNine :=
+  actualMomentEnergyStepFromNine_of_strongPNTBernsteinContraction D hcontract
+
+/-- Exact conditional native-RH endpoint for a proved contraction. -/
+example (D : StrongPNTMomentEnclosure)
+    (hcontract : StrongPNTBernsteinContraction D) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_strongPNTBernsteinContraction D hcontract
+
+/-- Exact conditional native-RH endpoint for all post-W9 certified fits. -/
+example (D : StrongPNTMomentEnclosure)
+    (hfits : StrongPNTAllWindowFits D) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_strongPNTAllWindowFits D hfits
 
 end SmollReemanian
