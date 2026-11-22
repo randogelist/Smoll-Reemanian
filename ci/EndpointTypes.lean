@@ -248,3 +248,33 @@ example (D : StrongPNTSpectralTailData) (A : ℝ)
     (hcontract : StrongPNTTelescopingContraction D.toMomentEnclosure 10 A) :
     _root_.RiemannHypothesis :=
   D.nativeRH_of_spectralTail_telescoping A hcontract
+
+-- The finite dual-channel envelope is sound and tightens under list extension.
+example (snapshots : List (Finset ActualPairIndex)) (N : ℕ) :
+    dualMomentLower snapshots N ≤ actualNormalizedMoment N :=
+  dualMomentLower_le_actual snapshots N
+
+example (snapshots : List (Finset ActualPairIndex)) (N : ℕ) :
+    actualNormalizedMoment N ≤ dualMomentUpper snapshots N :=
+  actual_le_dualMomentUpper snapshots N
+
+example (snapshots : List (Finset ActualPairIndex))
+    (s : Finset ActualPairIndex) (N : ℕ) :
+    dualMomentLower snapshots N ≤ dualMomentLower (s :: snapshots) N :=
+  dualMomentLower_le_cons snapshots s N
+
+example (snapshots : List (Finset ActualPairIndex))
+    (s : Finset ActualPairIndex) (N : ℕ) :
+    dualMomentUpper (s :: snapshots) N ≤ dualMomentUpper snapshots N :=
+  dualMomentUpper_cons_le snapshots s N
+
+example (snapshots : List (Finset ActualPairIndex)) :
+    StrongPNTMomentEnclosure :=
+  dualMomentEnclosure snapshots
+
+-- The final theorem is conditional on all post-W9 fits; no semantic
+-- uniform recurrence is inferred from a finite list of prefixes.
+example (snapshots : List (Finset ActualPairIndex))
+    (hfits : StrongPNTAllWindowFits (dualMomentEnclosure snapshots)) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_dualMomentEnclosure_fits snapshots hfits
