@@ -270,3 +270,20 @@ At s=3/2 and theta coordinate z=1,
 This is the exact handoff from the prime-side regularization to the
 literal HVR moment-generating logarithmic derivative. It is not a
 quantitative all-order enclosure or Bernstein contraction.
+
+17. SQUARE-COORDINATE LOG-DERIVATIVE BRIDGE
+
+The exact identity theta(w^2)=centeredXi(w) implies
+  logDeriv centeredXi(w)=2*w*actualLogDerivative(w^2)
+for every complex w, with no nonvanishing premise.
+
+Formally this is the direct coordinate handoff needed after transporting
+prime/xi logarithmic derivatives to the center s=1/2.  The next coefficient
+target is the odd-derivative relation
+  actualComplexMoment(n)
+   = (-1)^n * D^(2n+1)[logDeriv centeredXi](0)
+       / (2*(2n+1)!),
+which still requires an all-order coefficient extraction from the square
+identity.
+
+No RH admission is claimed.

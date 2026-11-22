@@ -307,3 +307,9 @@ example :
           logDeriv Complex.Gammaℝ (3 / 2 : ℂ) -
           regularizedPrimeLogDerivative (3 / 2 : ℂ)) :=
   actualLogDerivative_one_eq_archimedean_sub_regularized
+
+-- Exact global square-coordinate logarithmic-derivative bridge.
+example (w : ℂ) :
+    logDeriv AWPIRH.centeredXi w =
+      (2 : ℂ) * w * actualLogDerivative (w ^ 2) :=
+  centeredXi_logDeriv_eq_two_mul_actualLogDerivative_square w
