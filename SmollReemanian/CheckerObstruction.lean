@@ -231,11 +231,11 @@ theorem PremiseCode.nextDefectCoefficient_nonnegative
 next-defect probe, independently of the chosen finite generator. -/
 theorem generatedLocalGoal_nextDefectCoefficient (g : GeneratorExpr) :
     (generatedLocalGoal g).nextDefectPolynomial.coeff 1 = (-1 : ℚ) := by
-  let prefix : FixedExpr :=
+  let pref : FixedExpr :=
     .add
       (.mul (.atom .coefficient) (.atom .nextWeightAbs))
       (.sub (nextFluxSuccExpr g) (nextFluxExpr g))
-  have hprefix : prefix.ProbeConstant := by
+  have hpref : pref.ProbeConstant := by
     exact FixedExpr.ProbeConstant.add
       (FixedExpr.ProbeConstant.mul
         (FixedExpr.ProbeConstant.atom_of_ne (by decide))
@@ -243,9 +243,9 @@ theorem generatedLocalGoal_nextDefectCoefficient (g : GeneratorExpr) :
       (FixedExpr.ProbeConstant.sub
         (nextFluxSuccExpr_probeConstant g)
         (nextFluxExpr_probeConstant g))
-  have hzero : prefix.nextDefectPolynomial.coeff 1 = 0 :=
-    FixedExpr.ProbeConstant.coeff_one_eq_zero hprefix
-  change (prefix.sub (.atom .nextDefect)).nextDefectPolynomial.coeff 1 = (-1 : ℚ)
+  have hzero : pref.nextDefectPolynomial.coeff 1 = 0 :=
+    FixedExpr.ProbeConstant.coeff_one_eq_zero hpref
+  change (pref.sub (.atom .nextDefect)).nextDefectPolynomial.coeff 1 = (-1 : ℚ)
   simp only [FixedExpr.nextDefectPolynomial, Polynomial.coeff_sub,
     hzero, Polynomial.coeff_X_one]
   norm_num
