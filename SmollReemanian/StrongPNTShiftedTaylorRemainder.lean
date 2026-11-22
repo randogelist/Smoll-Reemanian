@@ -37,8 +37,13 @@ def actualShiftedTaylorPartial (n M : ℕ) : ℂ :=
 theorem actualShiftedTaylorTerm_hasSum (n : ℕ) :
     HasSum (actualShiftedTaylorTerm n)
       (iteratedDeriv n actualLogDerivative 0) := by
-  simpa [actualShiftedTaylorTerm] using
-    actualLogDerivative_shiftedTaylor_hasSum n
+  change HasSum
+    (fun m : ℕ =>
+      (m.factorial : ℂ)⁻¹ *
+        ((-1 : ℂ) ^ m *
+          iteratedDeriv (m + n) actualLogDerivative (1 : ℂ)))
+    (iteratedDeriv n actualLogDerivative 0)
+  exact actualLogDerivative_shiftedTaylor_hasSum n
 
 /-- The error after the first `M` terms is exactly the shifted infinite tail. -/
 theorem actualShiftedTaylor_remainder_eq_tsum (n M : ℕ) :
@@ -77,8 +82,12 @@ theorem actualShiftedTaylor_remainder_norm_le
     calc
       ‖actualShiftedTaylorTerm n (i + M)‖ ≤
           C / (2 : ℝ) ^ (i + M) := by
-        simpa [actualShiftedTaylorTerm] using
-          actualLogDerivative_shiftedTaylorTerm_norm_le n (i + M) C hC
+        change ‖(((i + M).factorial : ℂ)⁻¹) *
+          ((-1 : ℂ) ^ (i + M) *
+            iteratedDeriv (i + M + n) actualLogDerivative (1 : ℂ))‖ ≤
+          C / (2 : ℝ) ^ (i + M)
+        exact actualLogDerivative_shiftedTaylorTerm_norm_le
+          n (i + M) C hC
       _ = ((1 : ℝ) / 2) ^ i * (C / (2 : ℝ) ^ M) := by
         rw [pow_add, div_pow]
         norm_num only [one_pow]
