@@ -2,23 +2,23 @@
 
 An external-CI Lean witness caller and native three-stage source transport for the Riemann-Hypothesis-Final framework.
 
-The repository preserves the literal Mathlib proposition `_root_.RiemannHypothesis`, the actual xi/zeta moment stack, the StrongPNT packet routes, positive-realization and actual-flux routes, and their visible premises. It now also provides a deterministic native-C cutout of every Lean source in the branch.
+The repository preserves the literal Mathlib proposition `_root_.RiemannHypothesis`, the actual xi/zeta moment stack, the StrongPNT packet routes, positive-realization and actual-flux routes, and their visible premises. It also provides a deterministic native-C cutout of every Lean source in the branch.
 
 ## Current status
 
-**The strong-theorem interface and native Lean-source cutout pass. Native RH admission remains open.**
+**The batched strong-theorem interface and native Lean-source cutout pass. Native RH admission remains open.**
 
-The verified branch point is [`0ebb8ff`](https://github.com/randogelist/Smoll-Reemanian/commit/0ebb8ff3740ceacfce45d0f078ce04e4aa4af169).
+The verified theorem-source commit is [`533fd6a`](https://github.com/randogelist/Smoll-Reemanian/commit/533fd6aa43370a55c1f0f66383267e1216a7d863).
 
-- [External Lean run 45013366172](https://github.com/randogelist/Smoll-Reemanian/actions/runs/45013366172) compiled the exact-head source inventory, passed the existing exact-type and fresh support audit, compiled the dedicated strong-theorem type module, and passed the new ten-target standard-only axiom gate.
-- The support layer contained 159 proof modules: 108 vendored foundation modules and 51 project/root modules. The run compiled one changed module and reused 158 matching verified modules.
-- [Native source-cutout run 45013366187](https://github.com/randogelist/Smoll-Reemanian/actions/runs/45013366187) packaged 163 Lean files in three stages, reconstructed all 163 byte-for-byte, and rejected altered internal and outer packages.
-- The source-stage counts are `108 / 51 / 4`; the outer package payload is 1,365,096 bytes with SHA-256 `a66222dcbb853f1eb9d5bb419627dc53e5e81fe343714e14f8d7a462ee2752cb`.
+- [External Lean run 45015102148](https://github.com/randogelist/Smoll-Reemanian/actions/runs/45015102148) authenticated the pinned Lean 4.33.0 environment, compiled or identity-admitted the exact-head source inventory, passed the existing exact-type and fresh support audit, compiled all four theorem batches, and passed the 53-entrypoint standard-only axiom gate.
+- The support layer contained 163 proof modules: 108 vendored foundation modules and 55 project/root modules. The run freshly compiled eight modules and reused 155 matching verified modules.
+- [Native source-cutout run 45015102133](https://github.com/randogelist/Smoll-Reemanian/actions/runs/45015102133) packaged 167 Lean files in three stages, reconstructed all 167 byte-for-byte, and rejected altered internal and outer packages.
+- The source-stage counts are `108 / 55 / 4`; the outer package payload is 1,393,214 bytes with SHA-256 `a9dfe4677fec457705a4656d3fee82c9dca7714070a10fefd1d51b428cb2f29c`.
 - The candidate gate reports `WITNESS_ADMISSION=OPEN` and `RH_PROVED=false`. No argument-free RH witness is supplied.
 
 ## Stable strong-theorem surface
 
-`SmollReemanian/StrongTheorems.lean` exposes ten stable entrypoints:
+`SmollReemanian/StrongTheorems.lean` keeps the ten core entrypoints:
 
 | Layer | Entry point | Meaning |
 | --- | --- | --- |
@@ -33,7 +33,16 @@ The verified branch point is [`0ebb8ff`](https://github.com/randogelist/Smoll-Re
 | Realization | `nativeRH_of_actualPositiveRealization` | All-order positive realization implies RH |
 | Flux | `nativeRH_of_actualFluxInterface` | Actual cutoff-eight flux successor implies RH |
 
-`SmollReemanian/StrongTheoremsTypes.lean` forces the complete types. `SmollReemanian/StrongTheoremsAudit.lean` prints the transitive axioms, and `ci/verify_strong_theorems.py` rejects anything beyond `propext`, `Classical.choice`, and `Quot.sound`.
+Four larger facade modules add 43 audited entrypoints:
+
+| Batch module | Count | Included spine |
+| --- | ---: | --- |
+| `StrongTheoremsFinite.lean` | 10 | factorial/grid calibration, degree-ten kernel freedom, finite-prefix positivity/obstruction, W9 seed acceptance, and the legacy checker no-go |
+| `StrongTheoremsEnergy.lean` | 9 | uniform Bernstein energy, W9 windows, StrongPNT fits/contraction, and checked tail-packet transport |
+| `StrongTheoremsSpectral.lean` | 14 | exact finite-plus-tail identities, geometric cone prefixes, monotone dual envelopes, and their conditional RH transports |
+| `StrongTheoremsPackets.lean` | 10 | rational row/mass checks, semantic soundness handoffs, discrete precision, cofinality, and conditional RH transport |
+
+`SmollReemanian/StrongTheoremsTypes.lean` forces all 53 complete types. `SmollReemanian/StrongTheoremsAudit.lean` prints all 53 transitive axiom records, and `ci/verify_strong_theorems.py` rejects anything beyond `propext`, `Classical.choice`, and `Quot.sound`.
 
 The aliases do not erase hypotheses. In particular:
 
@@ -53,9 +62,9 @@ Two nested native formats are used:
 
 The fixed source partition is:
 
-- `stage1.spectral-prefix`: vendored analytic, RH, W9, and AngularMaster foundation sources;
-- `stage2.row-mass`: `SmollReemanian.lean` and every `SmollReemanian/**.lean` theorem module;
-- `stage3.cofinal-link`: Lean audit and candidate-admission sources.
+- `stage1.spectral-prefix`: 108 vendored analytic, RH, W9, and AngularMaster foundation sources;
+- `stage2.row-mass`: 55 files comprising `SmollReemanian.lean` and every `SmollReemanian/**.lean` theorem module;
+- `stage3.cofinal-link`: 4 Lean audit and candidate-admission sources.
 
 The C11 programs use OpenSSL EVP SHA-256 and do not invoke Lean, Lake, Python, Docker, tar, a shell, or a network client. The external workflow compiles with `-Wall -Wextra -Werror -pedantic`, verifies both binary layers, reconstructs the repository source paths, compares every `.lean` file byte-for-byte, and tests fail-closed tamper rejection.
 

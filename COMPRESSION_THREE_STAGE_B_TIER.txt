@@ -3,7 +3,7 @@ STATUS=A_TIER_NATIVE_TRANSPORT;B_TIER_PAYLOAD_SEMANTICS
 DATE=2026-11-22
 BASE_MAIN_COMMIT=a7f9c2a89cb1c7a84b75699aee335d3fd3230a71
 BRANCH=codex/main-three-stage-native-c-compression
-VERIFIED_COMMIT=0ebb8ff3740ceacfce45d0f078ce04e4aa4af169
+VERIFIED_COMMIT=533fd6aa43370a55c1f0f66383267e1216a7d863
 PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
 LOCAL_TARGET=LOSSLESS_THREE_STAGE_CERTIFICATE_AND_LEAN_SOURCE_TRANSPORT
 LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
@@ -62,21 +62,30 @@ INNER_SOURCE_FORMAT=SMOLLSRC1
   fail-closed explicit source-stage classification
 
 EXACT_HEAD_NATIVE_EVIDENCE
-  RUN=45013366187
-  ARTIFACT_ID=14750797201
-  ARTIFACT_SHA256=bf1a91a039b5f7989673d2dfeffc280b70d156d1130a0ae29bbc80864800f984
+  RUN=45015102133
+  ARTIFACT_ID=14751402396
+  ARTIFACT_SHA256=0a809cf8166ef221a8476e60305220934e62b193d166d66ac0b842dbbb678bca
   COMPILER=Ubuntu_cc_13_3_0_C11_Wall_Wextra_Werror_pedantic
   HASH_PROVIDER=OpenSSL_3_0_13_EVP_SHA256
-  SOURCE_FILES=163
-  STAGE_COUNTS=108,51,4
-  OUTER_PAYLOAD_BYTES=1365096
-  OUTER_PACKAGE_SHA256=a66222dcbb853f1eb9d5bb419627dc53e5e81fe343714e14f8d7a462ee2752cb
+  SOURCE_FILES=167
+  STAGE_COUNTS=108,55,4
+  OUTER_PAYLOAD_BYTES=1393214
+  OUTER_PACKAGE_SHA256=a9dfe4677fec457705a4656d3fee82c9dca7714070a10fefd1d51b428cb2f29c
   PACK=PASS
   VERIFY=PASS
   UNPACK=PASS
-  BYTE_IDENTITY=PASS_163_OF_163
+  BYTE_IDENTITY=PASS_167_OF_167
   INTERNAL_TAMPER_REJECTION=PASS
   OUTER_TAMPER_REJECTION=PASS
+
+LEAN_SURFACE_BOUND_TO_STAGE_2
+  The row-mass stage now includes four coherent facade modules:
+    StrongTheoremsFinite.lean
+    StrongTheoremsEnergy.lean
+    StrongTheoremsSpectral.lean
+    StrongTheoremsPackets.lean
+  Together with the ten core aliases, these expose 53 exact audited
+  entrypoints without removing any mathematical premise.
 
 TRUST_BOUNDARY
   The native programs do not invoke Lean, Lake, Python, Docker, tar, a shell,
@@ -89,8 +98,9 @@ TRUST_BOUNDARY
 
 CURRENT_ENDPOINT
   The outer three-stage transport and inner full-Lean source cutout are
-  externally verified. The theorem caller surface is separately compiled and
-  audited by the Lean workflow. Payload semantics remain explicit and open.
+  externally verified for 167 sources. The 53-entry theorem caller surface is
+  separately source-matched, exact-type checked, and standard-axiom audited.
+  Payload semantics remain explicit and open.
 
 NEXT_SCOPED_ENDPOINT
   Freeze canonical byte schemas for all three semantic payloads and bind each

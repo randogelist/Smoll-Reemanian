@@ -1,36 +1,71 @@
-SMOLL-REEMANIAN — STRONG THEOREM NATIVE LEAN CUTOUT
+SMOLL-REEMANIAN — BATCHED STRONG THEOREM NATIVE LEAN CUTOUT
 STATUS=A_TIER_STRONG_INTERFACE_AND_NATIVE_SOURCE_TRANSPORT;SEMANTIC_CERTIFICATE_OPEN
 DATE=2026-11-22
 BRANCH=codex/main-three-stage-native-c-compression
-VERIFIED_COMMIT=0ebb8ff3740ceacfce45d0f078ce04e4aa4af169
+VERIFIED_COMMIT=533fd6aa43370a55c1f0f66383267e1216a7d863
 PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
 LOCAL_TARGET=INTEGRATE_STRONG_THEOREMS_AND_NATIVE_SOURCE_CUTOUT
 LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
 
-STRONG_THEOREM_ENTRYPOINT
+CORE_STRONG_THEOREM_ENTRYPOINT
   MODULE=SmollReemanian.StrongTheorems
-  1 nativeRH_of_semanticStrongPNT
-  2 nativeRH_of_telescopingStrongPNT
-  3 directSpectralRow
-  4 primeArchimedeanDerivative
-  5 shiftedTaylorRemainder
-  6 rationalMassPacketVariation
-  7 cofinalActualVariation_of_discretePackets
-  8 nativeRH_of_threeStageCertificate
-  9 nativeRH_of_actualPositiveRealization
- 10 nativeRH_of_actualFluxInterface
+   1 nativeRH_of_semanticStrongPNT
+   2 nativeRH_of_telescopingStrongPNT
+   3 directSpectralRow
+   4 primeArchimedeanDerivative
+   5 shiftedTaylorRemainder
+   6 rationalMassPacketVariation
+   7 cofinalActualVariation_of_discretePackets
+   8 nativeRH_of_threeStageCertificate
+   9 nativeRH_of_actualPositiveRealization
+  10 nativeRH_of_actualFluxInterface
+
+BATCHED_STRONG_THEOREM_MODULES
+  MODULE=SmollReemanian.StrongTheoremsFinite
+    ENTRYPOINTS=10
+    factorial and grid calibration
+    degree-ten perturbation and kernel coarsening
+    hypergeometric W9 positivity and exact variation
+    finite-prefix positive-realization obstruction
+    finite W9 seed acceptance
+    legacy forward-checker no-go
+
+  MODULE=SmollReemanian.StrongTheoremsEnergy
+    ENTRYPOINTS=9
+    uniform actual Bernstein energy
+    W9 energy windows and post-W9 RH equivalences
+    StrongPNT window fits and contraction handoff
+    checked tail-packet conditional RH transport
+
+  MODULE=SmollReemanian.StrongTheoremsSpectral
+    ENTRYPOINTS=14
+    exact finite-plus-tail identities
+    geometric tail and W9 cone-prefix bounds
+    spectral and dual moment enclosures
+    monotone noncrossing dual channels
+    conditional telescoping and all-fit RH transports
+
+  MODULE=SmollReemanian.StrongTheoremsPackets
+    ENTRYPOINTS=10
+    rational row arithmetic and nominal soundness handoff
+    rational mass arithmetic and true-tail transfer
+    actual variation bounds
+    discrete precision and cofinality transport
+    conditional native RH endpoints
+
+TOTAL_AUDITED_ENTRYPOINTS=53
 
 EXTERNAL_LEAN_EVIDENCE
-  RUN=45013366172
-  ARTIFACT_ID=14751151980
-  ARTIFACT_SHA256=6fc81f6e68124521456dd2f754077b64a537f10eb235d215676389085c9362af
-  SOURCE_INVENTORY=159
-  COMPILED_MODULES=1
-  REUSED_MODULES=158
+  RUN=45015102148
+  ARTIFACT_ID=14751725542
+  ARTIFACT_SHA256=ab4ca159fea727ab5e65735ea8f797ac08965eac62f7307145d86250a6cf61d9
+  SOURCE_INVENTORY=163
+  COMPILED_MODULES=8
+  REUSED_MODULES=155
   EXISTING_EXACT_TYPES=PASS
   EXISTING_FRESH_AXIOM_AUDIT=PASS
-  STRONG_THEOREM_EXACT_TYPES=PASS_10_OF_10
-  STRONG_THEOREM_AXIOMS=PASS_10_OF_10_STANDARD_ONLY
+  STRONG_THEOREM_EXACT_TYPES=PASS_53_OF_53
+  STRONG_THEOREM_AXIOMS=PASS_53_OF_53_STANDARD_ONLY
   ALLOWED_AXIOMS={propext,Classical.choice,Quot.sound}
   WITNESS_ADMISSION=OPEN
   RH_PROVED=FALSE
@@ -52,7 +87,7 @@ NATIVE_SOURCE_PARTITION
     W9Certificate/**.lean
     OriginTrace.lean
 
-  STAGE_2_STRONG_THEOREMS=51
+  STAGE_2_STRONG_THEOREMS=55
     SmollReemanian.lean
     SmollReemanian/**.lean
 
@@ -61,18 +96,18 @@ NATIVE_SOURCE_PARTITION
     candidates/**.lean when present
 
 EXTERNAL_NATIVE_EVIDENCE
-  RUN=45013366187
-  ARTIFACT_ID=14750797201
-  ARTIFACT_SHA256=bf1a91a039b5f7989673d2dfeffc280b70d156d1130a0ae29bbc80864800f984
-  LEAN_SOURCE_FILES=163
+  RUN=45015102133
+  ARTIFACT_ID=14751402396
+  ARTIFACT_SHA256=0a809cf8166ef221a8476e60305220934e62b193d166d66ac0b842dbbb678bca
+  LEAN_SOURCE_FILES=167
   INTERNAL_FORMAT=SMOLLSRC1
   OUTER_FORMAT=SMOLL3PKG1
-  OUTER_PAYLOAD_BYTES=1365096
-  OUTER_PACKAGE_SHA256=a66222dcbb853f1eb9d5bb419627dc53e5e81fe343714e14f8d7a462ee2752cb
+  OUTER_PAYLOAD_BYTES=1393214
+  OUTER_PACKAGE_SHA256=a9dfe4677fec457705a4656d3fee82c9dca7714070a10fefd1d51b428cb2f29c
   BUILD=PASS_C11_WALL_WEXTRA_WERROR_PEDANTIC
   INTERNAL_VERIFY=PASS
   OUTER_VERIFY=PASS
-  RECONSTRUCTION=PASS_163_OF_163_BYTE_IDENTICAL
+  RECONSTRUCTION=PASS_167_OF_167_BYTE_IDENTICAL
   INTERNAL_TAMPER_REJECTION=PASS
   OUTER_TAMPER_REJECTION=PASS
 
@@ -81,17 +116,20 @@ TRUST_BOUNDARY
   classification, bounded framing, per-file hashes, bundle hashes, and exact
   reconstruction. It does not compile Lean and does not establish any theorem.
 
-  External Lean evidence establishes the ten alias types and their standard-only
-  transitive axiom records. It does not supply any premise required by those
-  aliases and does not construct an argument-free RH witness.
+  External Lean evidence establishes the 53 facade types and their
+  standard-only transitive axiom records. It does not supply any premise
+  required by those interfaces and does not construct an argument-free RH
+  witness.
 
 CURRENT_ENDPOINT
-  The main StrongPNT/spectral/packet/realization/flux theorem surface is
-  integrated and externally audited. Every Lean source is reproducibly cut out
-  through the three native stages. The next unresolved layer is the semantic
-  content of the three payloads, not the transport or theorem caller surface.
+  The finite W9, energy, spectral-envelope, rational-packet, prime/analytic,
+  realization, and flux surfaces are integrated in coherent batches and
+  externally audited. Every Lean source is reproducibly cut out through the
+  three native stages. The next unresolved layer is semantic payload content,
+  not transport or theorem caller organization.
 
 NEXT_SCOPED_ENDPOINT
-  Freeze canonical binary schemas for spectral-prefix, row-mass, and cofinal-link
-  payloads; then bind producer receipts to actual node/interval soundness,
-  nominal packet soundness, mass soundness, and the cofinal packet schedule.
+  Freeze canonical binary schemas for spectral-prefix, row-mass, and
+  cofinal-link payloads; then bind producer receipts to actual node/interval
+  soundness, nominal packet soundness, mass soundness, and the cofinal packet
+  schedule.

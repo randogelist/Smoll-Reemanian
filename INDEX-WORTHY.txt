@@ -1,22 +1,22 @@
-SMOLL-REEMANIAN — STRONG THEOREM AND NATIVE CUTOUT REGISTER
+SMOLL-REEMANIAN — BATCHED STRONG THEOREM AND NATIVE CUTOUT REGISTER
 
 EXACT-HEAD EVIDENCE
-  commit: 0ebb8ff3740ceacfce45d0f078ce04e4aa4af169
-  external Lean run: 45013366172
-  Lean evidence artifact: 14751151980
-  Lean artifact SHA-256: 6fc81f6e68124521456dd2f754077b64a537f10eb235d215676389085c9362af
-  native source-cutout run: 45013366187
-  native artifact: 14750797201
-  native artifact SHA-256: bf1a91a039b5f7989673d2dfeffc280b70d156d1130a0ae29bbc80864800f984
-  outer source package SHA-256: a66222dcbb853f1eb9d5bb419627dc53e5e81fe343714e14f8d7a462ee2752cb
+  commit: 533fd6aa43370a55c1f0f66383267e1216a7d863
+  external Lean run: 45015102148
+  Lean evidence artifact: 14751725542
+  Lean artifact SHA-256: ab4ca159fea727ab5e65735ea8f797ac08965eac62f7307145d86250a6cf61d9
+  native source-cutout run: 45015102133
+  native artifact: 14751402396
+  native artifact SHA-256: 0a809cf8166ef221a8476e60305220934e62b193d166d66ac0b842dbbb678bca
+  outer source package SHA-256: a9dfe4677fec457705a4656d3fee82c9dca7714070a10fefd1d51b428cb2f29c
 
 SOURCE CUTOUT
-  163 Lean files were classified, hashed, packaged, unpacked, and compared
-  byte-for-byte.  Stage counts are 108 foundation, 51 project/root, and
-  4 audit/admission sources.  Both the internal SMOLLSRC1 bundles and the
+  167 Lean files were classified, hashed, packaged, unpacked, and compared
+  byte-for-byte. Stage counts are 108 foundation, 55 project/root, and
+  4 audit/admission sources. Both the internal SMOLLSRC1 bundles and the
   outer SMOLL3PKG1 package reject appended-byte tampering.
 
-STABLE STRONG-THEOREM ENTRYPOINTS
+CORE STRONG-THEOREM ENTRYPOINTS
   01 SmollReemanian.StrongTheorems.nativeRH_of_semanticStrongPNT
   02 SmollReemanian.StrongTheorems.nativeRH_of_telescopingStrongPNT
   03 SmollReemanian.StrongTheorems.directSpectralRow
@@ -28,26 +28,72 @@ STABLE STRONG-THEOREM ENTRYPOINTS
   09 SmollReemanian.StrongTheorems.nativeRH_of_actualPositiveRealization
   10 SmollReemanian.StrongTheorems.nativeRH_of_actualFluxInterface
 
+FINITE W9 AND CALIBRATION BATCH — 10
+  Finite.factorialCalibration
+  Finite.gridNineSecondMoment
+  Finite.degreeTenPerturbationPreservesPrefix
+  Finite.degreeTenKernelCoarsening
+  Finite.hypergeomNineRowsNonnegative
+  Finite.hypergeomNineVariationOne
+  Finite.hypergeomNineNoPositiveRealization
+  Finite.finitePrefixDoesNotImplyPositiveRealization
+  Finite.w9FiniteSeedAccepted
+  Finite.noAcceptedLegacyForwardWitness
+
+BERNSTEIN ENERGY AND STRONG-PNT BATCH — 9
+  Energy.uniformEnergyImpliesRH
+  Energy.uniformEnergyIffRH
+  Energy.w9EnergyWindowsThroughNine
+  Energy.postW9EnergyWindowsIffRH
+  Energy.energyStepFromNineIffRH
+  Energy.strongPNTFitGivesEnergyWindow
+  Energy.strongPNTContractionGivesEnergyStep
+  Energy.allStrongPNTFitsGiveRH
+  Energy.checkedTailPacketGivesRH
+
+SPECTRAL PREFIX AND DUAL-ENVELOPE BATCH — 14
+  Spectral.exactFinitePlusTail
+  Spectral.exactTailRealError
+  Spectral.geometricTailNormBound
+  Spectral.spectralMomentEnclosure
+  Spectral.spectralTailTelescopingGivesRH
+  Spectral.conePrefixMomentError
+  Spectral.conePrefixTelescopingGivesRH
+  Spectral.dualLowerBoundsActual
+  Spectral.actualBoundsDualUpper
+  Spectral.dualLowerMonotone
+  Spectral.dualUpperMonotone
+  Spectral.dualEnvelopesDoNotCross
+  Spectral.dualEnvelope
+  Spectral.dualEnvelopeFitsGiveRH
+
+RATIONAL PACKET AND COFINAL-TRANSPORT BATCH — 10
+  Packets.rowPacketCheckArithmetic
+  Packets.rowPacketNominalVariation
+  Packets.rowPacketVariation
+  Packets.cofinalRowPacketsGiveRH
+  Packets.massPacketCheckNumeric
+  Packets.massPacketTrueTail
+  Packets.massPacketVariation
+  Packets.discretePrecisionIndex
+  Packets.discretePacketsGiveCofinalVariation
+  Packets.discretePacketsGiveRH
+
 EXACT-TYPE AND AXIOM STATUS
-  All ten interfaces compiled under the pinned Lean 4.33.0 environment.
+  All 53 interfaces compiled under the pinned Lean 4.33.0 environment.
   SmollReemanian.StrongTheoremsTypes forces their complete types.
   The fail-closed parser accepted only propext, Classical.choice, and
   Quot.sound for every transitive axiom record.
+  Support audit: 8 modules freshly compiled, 155 identity-matching modules
+  reused, total support source inventory 163.
 
 SEMANTIC THREE-STAGE TARGET
   NativeThreeStageCertificate := DiscreteSoundRationalMassPackets
 
-  This proposition is not created by binary integrity.  It still requires a
+  This proposition is not created by binary integrity. It still requires a
   sound accepted RationalMassPacket at every positive precision, with actual
   spectral mass soundness, nominal coefficient-box soundness, sufficient
   degree, and a near-one target.
-
-UNDERLYING ESTABLISHED ENDPOINT GROUPS
-  Positive realization, Bernstein integral/nonnegativity, cancellation,
-  actual flux, factorial calibration, degree-nine discrepancy, degree-ten
-  kernel freedom, finite-prefix obstruction, StrongPNT window/telescoping,
-  finite spectral tails, cone/dual envelopes, rational row packets, and
-  rational mass packets remain available through the imported source spine.
 
 AUTHENTICATED RUNNER IDENTITY
   Lean 4.33.0 commit d8b18978322de05a8f3dba51ef03cf5461676c17
@@ -57,4 +103,4 @@ AUTHENTICATED RUNNER IDENTITY
 OPEN INPUT
   No inhabitant of NativeThreeStageCertificate, ActualPositiveRealization,
   uniformly admitted actual flux, or argument-free native RH candidate is
-  constructed.  WITNESS_ADMISSION remains OPEN and RH_PROVED remains false.
+  constructed. WITNESS_ADMISSION remains OPEN and RH_PROVED remains false.
