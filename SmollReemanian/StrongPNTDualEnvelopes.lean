@@ -126,13 +126,11 @@ def dualMomentEnclosure
   error_nonneg := by
     intro N
     have h := dualMomentLower_le_dualMomentUpper snapshots N
-    dsimp
     linarith
   encloses_actual_moment := by
     intro N
     have hlo := dualMomentLower_le_actual snapshots N
     have hhi := actual_le_dualMomentUpper snapshots N
-    dsimp
     apply abs_le.mpr
     constructor <;> linarith
 
