@@ -93,3 +93,11 @@ import SmollReemanian
 #print axioms SmollReemanian.actualLogDerivative_shiftedTaylor_hasSum_raw
 #print axioms SmollReemanian.iteratedDeriv_iteratedDeriv_actualLogDerivative
 #print axioms SmollReemanian.actualLogDerivative_shiftedTaylor_hasSum
+
+#print axioms SmollReemanian.strongPNTDecay_pos
+#print axioms SmollReemanian.strongPNTDecay_antitone
+#print axioms SmollReemanian.strongPNTDecay_le_one
+#print axioms SmollReemanian.StrongPNTExplicitBound.error_le_frozen
+#print axioms SmollReemanian.finitePrimeWeightSum_succ
+#print axioms SmollReemanian.finiteAbelSum
+#print axioms SmollReemanian.finiteVonMangoldtAbel

@@ -135,3 +135,43 @@ SPNT-9  Admit a packet only after external exact-type and standard-axiom audit.
 
 No step above currently supplies SPNT-4 through SPNT-8. Consequently this note
 does not claim witness admission or RH.
+
+7. ACTUAL CHEBYSHEV ENVELOPE AND FINITE ABEL STAGING
+
+The new source-native interface uses Chebyshev.psi from pinned Mathlib 4.33.0:
+  strongPNTDecay c x := exp (-c sqrt (log x)).
+  StrongPNTExplicitBound requires 0 <= K, 0 < c, 1 <= X0, and
+  forall x>=X0, |Chebyshev.psi x - x| <= K*x*strongPNTDecay c x.
+The mathematical existence of the bound is an EXPLICIT premise, not
+an axiom or constructor.
+
+For x>=X>=X0, the certified frozen factor gives
+  |Chebyshev.psi x - x| <= K*strongPNTDecay c X * x.
+
+The module also establishes exact finite Abel partial summation for arbitrary
+real weights, then specializes to the literal von-Mangoldt function.
+
+B-TIER ALL-ORDER LOG-TAIL DERIVATION (NOT YET COMPILED):
+For k>=0 let f_k(x)=x^(-3/2)(log x)^k, a=log X, and
+P_k(a)=sum_(j=0)^k (k!/j!) * 2^(k-j) * a^j.
+Then J_k(X)=integral_X^infinity f_k = 2*P_k(a)/sqrt(X).
+Using |f_k'| <= x^(-5/2)[k*(log x)^(k-1)+(3/2)*(log x)^k]
+and J_k=2*a^k/sqrt(X)+2*k*J_(k-1), Abel summation yields
+  |sum_(n>X) Lambda(n) f_k(n) - J_k(X)|
+     <= 4*K*strongPNTDecay c X*P_k(log X)/sqrt(X).
+At k=0 the k*(log x)^(k-1) term is absent.
+The real-cutoff boundary uses the strict sum n>X.
+
+FIRST UNRESOLVED EDGE:
+  instantiate StrongPNTExplicitBound from an authenticated source at
+  pinned Lean 4.33.0; connect the finite Abel sum to Chebyshev.psi
+  and complete the improper-integral estimate.
+
+SECOND UNRESOLVED EDGE:
+  derive all shifted completed-xi/gamma derivative relations and a
+  quantitative center Taylor remainder.
+
+THIRD UNRESOLVED EDGE:
+  uniform Bernstein window contraction and terminating witness
+  with check alone implying the successor.
+No unconditional RH claim or candidate admission.

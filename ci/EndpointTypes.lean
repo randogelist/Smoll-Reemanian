@@ -182,3 +182,29 @@ example : ¬ ∃ W : W9Certificate.Forward.ForwardWitness, W.check = true :=
 
 #check W9Certificate.Forward.ForwardWitness.check_false
 #check W9Certificate.Forward.no_accepted_forwardWitness
+-- Native strong-PNT arithmetic checkpoints with every premise explicit.
+example (c X x : ℝ) (hc : 0 ≤ c) (hX : 1 ≤ X) (hXx : X ≤ x) :
+    strongPNTDecay c x ≤ strongPNTDecay c X :=
+  strongPNTDecay_antitone c X x hc hX hXx
+
+example (D : StrongPNTExplicitBound) (X x : ℝ)
+    (hstart : D.start ≤ X) (hXx : X ≤ x) :
+    |Chebyshev.psi x - x| ≤
+      (D.amplitude * strongPNTDecay D.rate X) * x :=
+  D.error_le_frozen X x hstart hXx
+
+example (a f : ℕ → ℝ) (N : ℕ) :
+    (∑ n ∈ Finset.range (N + 1), a n * f n) =
+      finitePrimeWeightSum a N * f N +
+        ∑ n ∈ Finset.range N,
+          finitePrimeWeightSum a n * (f n - f (n + 1)) :=
+  finiteAbelSum a f N
+
+example (f : ℕ → ℝ) (N : ℕ) :
+    (∑ n ∈ Finset.range (N + 1),
+      ArithmeticFunction.vonMangoldt n * f n) =
+      finitePrimeWeightSum (fun n => ArithmeticFunction.vonMangoldt n) N * f N +
+        ∑ n ∈ Finset.range N,
+          finitePrimeWeightSum (fun k => ArithmeticFunction.vonMangoldt k) n *
+            (f n - f (n + 1)) :=
+  finiteVonMangoldtAbel f N
