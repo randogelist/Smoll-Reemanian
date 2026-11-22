@@ -2,8 +2,8 @@ import SmollReemanian.StrongTheorems
 
 /-!
 External compiler-log audit for the stable batched strong-theorem cutout
-entrypoints.  The main verifier compiles every project module from source and
-retains this module's output log.  This source does not alter any theorem,
+entrypoints. The main verifier compiles every project module from source and
+retains this module's output log. This source does not alter any theorem,
 assumption, candidate, or witness.
 -/
 
@@ -69,3 +69,5 @@ assumption, candidate, or witness.
 #print axioms SmollReemanian.StrongTheorems.Analytic.exactCenterTaylorTransport
 #print axioms SmollReemanian.StrongTheorems.Analytic.squareCoordinateLogDerivative
 #print axioms SmollReemanian.StrongTheorems.Analytic.thetaPrimeCoordinateAtOne
+#print axioms SmollReemanian.StrongTheorems.Analytic.zetaOneZeroFreeOnRadiusThree
+#print axioms SmollReemanian.StrongTheorems.Analytic.radiusThreeCauchyDerivativeEnvelope
