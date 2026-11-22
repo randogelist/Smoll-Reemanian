@@ -25,7 +25,6 @@ No local Lean, Lake, or local kernel audit.
 -/
 
 set_option autoImplicit false
-noncomputable section
 open scoped BigOperators
 
 namespace SmollReemanian
@@ -57,6 +56,8 @@ def check (C : RationalRowPacket) : Bool :=
   decide (C.nominal.size = C.degree + 1 ∧
     C.radius.size = C.degree + 1 ∧
     C.rowUpper + C.tail ≤ C.target)
+
+noncomputable section
 
 /-- A successful finite checker proves its literal arithmetic
 comparison, without asserting that the packet's numbers are true
