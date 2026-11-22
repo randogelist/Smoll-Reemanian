@@ -131,3 +131,10 @@ import SmollReemanian
 #print axioms SmollReemanian.dualMomentLower_le_dualMomentUpper
 #print axioms SmollReemanian.dualMomentEnclosure
 #print axioms SmollReemanian.nativeRH_of_dualMomentEnclosure_fits
+
+#print axioms SmollReemanian.bernsteinWeight_sub_eq
+#print axioms SmollReemanian.bernsteinMomentError_nonneg
+#print axioms SmollReemanian.bernsteinWeight_error_of_prefix
+#print axioms SmollReemanian.actualBernsteinEnergy_le_finiteRowEnergyUpper
+#print axioms SmollReemanian.actualMomentEnergyWindow_of_finiteRowUpper
+#print axioms SmollReemanian.nativeRH_of_all_finiteRowUpper
