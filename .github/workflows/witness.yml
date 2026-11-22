@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: smoll-witness-${{ github.event.pull_request.number || github.ref }}
+  group: smoll-witness-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -21,6 +21,9 @@ jobs:
       SMOLL_EXTERNAL_CI: "1"
       LEAN_NUM_THREADS: "2"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      ELAN_ARCHIVE_SIZE: "4985879"
+      ELAN_ARCHIVE_SHA256: "f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b"
+      LEAN_BINARY_SHA256: "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
     defaults:
       run:
         shell: bash
@@ -46,12 +49,18 @@ jobs:
           curl --fail --location --retry 3 \
             https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz \
             --output "$bootstrap_dir/elan.tar.gz"
+          test "$(stat -c %s "$bootstrap_dir/elan.tar.gz")" = "$ELAN_ARCHIVE_SIZE"
+          printf '%s  %s\n' "$ELAN_ARCHIVE_SHA256" "$bootstrap_dir/elan.tar.gz" | sha256sum --check -
+          sha256sum "$bootstrap_dir/elan.tar.gz" | tee ci-results/elan-bootstrap-sha256.txt
           tar -xzf "$bootstrap_dir/elan.tar.gz" -C "$bootstrap_dir"
           "$bootstrap_dir/elan-init" -y --default-toolchain none --no-modify-path
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install "$(cat lean-toolchain)"
           lean --version | tee ci-results/lean-version.txt
+          lean_binary="$(lean --print-prefix)/bin/lean"
+          printf '%s  %s\n' "$LEAN_BINARY_SHA256" "$lean_binary" | sha256sum --check -
+          sha256sum "$lean_binary" | tee ci-results/lean-binary-sha256.txt
 
       - name: Materialize the committed dependency manifest
         run: |
