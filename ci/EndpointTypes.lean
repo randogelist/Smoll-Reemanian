@@ -278,3 +278,26 @@ example (snapshots : List (Finset ActualPairIndex))
     (hfits : StrongPNTAllWindowFits (dualMomentEnclosure snapshots)) :
     _root_.RiemannHypothesis :=
   nativeRH_of_dualMomentEnclosure_fits snapshots hfits
+
+-- An exact finite binomial radius bounds the difference of two Bernstein weights.
+example (u a e : ℕ → ℝ) (N j : ℕ) (hj : j ≤ N)
+    (h : ∀ k : ℕ, k ≤ N → |u k - a k| ≤ e k) :
+    |bernsteinWeight u N j - bernsteinWeight a N j| ≤
+      bernsteinMomentError e N j :=
+  bernsteinWeight_error_of_prefix u a e N j hj h
+
+example (D : StrongPNTMomentEnclosure) (N : ℕ) :
+    bernsteinEnergy actualNormalizedMoment N ≤
+      finiteRowEnergyUpper D.approximation D.error N :=
+  actualBernsteinEnergy_le_finiteRowEnergyUpper D N
+
+example (D : StrongPNTMomentEnclosure) (N : ℕ)
+    (hfit : finiteRowEnergyUpper D.approximation D.error N ≤ 1) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_finiteRowUpper D N hfit
+
+example (D : StrongPNTMomentEnclosure)
+    (hfits : ∀ N : ℕ, 10 ≤ N →
+      finiteRowEnergyUpper D.approximation D.error N ≤ 1) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_all_finiteRowUpper D hfits
