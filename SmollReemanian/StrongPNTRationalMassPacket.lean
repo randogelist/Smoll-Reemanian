@@ -167,6 +167,8 @@ theorem actualVariation_le_target_of_check
       add_le_add hbox htail
     _ ≤ (C.base.target : ℝ) := hnumeric
 
+end
+
 end RationalMassPacket
 
 end SmollReemanian
