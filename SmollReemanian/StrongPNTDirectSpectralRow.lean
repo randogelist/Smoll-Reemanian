@@ -61,9 +61,6 @@ theorem bernsteinWeight_rePower_eq_spectralTerm_re
     intro r hr
     rw [show j + r + 1 = (j + 1) + r by omega, pow_add]
     ring
-  have hneg (r : ℕ) :
-      (-1 : ℂ) ^ r = (((-1 : ℝ) ^ r) : ℂ) := by
-    simpa using (Complex.ofReal_pow (-1 : ℝ) r).symm
   have hreal :
       (spectralTerm N j z).re =
         ∑ r ∈ Finset.range (N - j + 1),
@@ -72,23 +69,22 @@ theorem bernsteinWeight_rePower_eq_spectralTerm_re
     rw [hcomplex, Complex.re_sum]
     apply Finset.sum_congr rfl
     intro r hr
-    rw [hneg r]
-    have hscalar :
-        (Nat.choose N j : ℂ) * (((-1 : ℝ) ^ r) : ℂ) *
-            (Nat.choose (N - j) r : ℂ) =
-          (((Nat.choose N j : ℝ) * (-1 : ℝ) ^ r *
-            (Nat.choose (N - j) r : ℝ) : ℝ) : ℂ) := by
-      apply Complex.ext <;> simp <;> ring
-    calc
-      ((Nat.choose N j : ℂ) * (((-1 : ℝ) ^ r) : ℂ) *
-          (Nat.choose (N - j) r : ℂ) * z ^ (j + r + 1)).re =
-        ((((Nat.choose N j : ℝ) * (-1 : ℝ) ^ r *
-          (Nat.choose (N - j) r : ℝ) : ℝ) : ℂ) *
-            z ^ (j + r + 1)).re := by rw [hscalar]
-      _ = (Nat.choose N j : ℝ) * (-1 : ℝ) ^ r *
-            (Nat.choose (N - j) r : ℝ) *
-              (z ^ (j + r + 1)).re := by
-        simp
+    let a : ℝ :=
+      (Nat.choose N j : ℝ) * (-1 : ℝ) ^ r *
+        (Nat.choose (N - j) r : ℝ)
+    have hterm :
+        (Nat.choose N j : ℂ) * (-1 : ℂ) ^ r *
+              (Nat.choose (N - j) r : ℂ) * z ^ (j + r + 1) =
+          (a : ℂ) * z ^ (j + r + 1) := by
+      dsimp [a]
+      rw [show (-1 : ℂ) ^ r = (((-1 : ℝ) ^ r) : ℂ) by
+        simpa using (Complex.ofReal_pow (-1 : ℝ) r).symm]
+      push_cast
+      ring
+    rw [hterm]
+    dsimp [a]
+    simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+      zero_mul, sub_zero]
   unfold bernsteinWeight
   rw [Finset.mul_sum]
   simpa [mul_assoc, mul_comm, mul_left_comm] using hreal.symm
