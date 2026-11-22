@@ -41,7 +41,9 @@ theorem regularizedPrimeLogDerivative_analyticAt_corridor
         (fun w : ℂ => deriv riemannZeta₁ w / riemannZeta₁ w) s :=
     hzeta1Analytic.deriv.div hzeta1Analytic hzeta1
   unfold regularizedPrimeLogDerivative
-  simpa only [logDeriv_apply] using hquot.neg
+  apply AnalyticAt.congr hquot.neg
+  filter_upwards with w
+  rfl
 
 /-- Exact theta-coordinate version of the prime/archimedean decomposition.
 The hypotheses only ensure that the principal complex square root is
@@ -77,7 +79,10 @@ theorem actualLogDerivative_eq_primeCoordinate
       HasDerivAt AWPIRH.theta
         (deriv AWPIRH.xi s * (z ^ (-1 / 2 : ℂ) / 2)) z := by
     have hcomp := hcenter.comp z (Complex.hasDerivAt_sqrt hz)
-    simpa only [AWPIRH.theta, Function.comp_def] using hcomp
+    change HasDerivAt
+      (fun u : ℂ => AWPIRH.centeredXi (Complex.sqrt u))
+      (deriv AWPIRH.xi s * (z ^ (-1 / 2 : ℂ) / 2)) z
+    exact hcomp
   have hcorr :
       logDeriv AWPIRH.xi s =
         1 / s + logDeriv Complex.Gammaℝ s -
@@ -99,17 +104,14 @@ theorem actualLogDerivative_eq_primeCoordinate
         ring
     _ = _ := by rw [hcorr]
 
-/-- The general theta-coordinate formula reduces at z=1 to the previously
-verified shifted-anchor identity. -/
+/-- The general theta-coordinate formula agrees at z=1 with the already
+verified shifted-anchor decomposition. -/
 theorem actualLogDerivative_one_primeCoordinate :
     actualLogDerivative 1 =
       (1 / 2 : ℂ) *
         (1 / (3 / 2 : ℂ) +
           logDeriv Complex.Gammaℝ (3 / 2 : ℂ) -
-          regularizedPrimeLogDerivative (3 / 2 : ℂ)) := by
-  simpa using
-    (actualLogDerivative_eq_primeCoordinate
-      (z := (1 : ℂ)) (by exact Or.inl (by norm_num))
-      (by norm_num) (by norm_num))
+          regularizedPrimeLogDerivative (3 / 2 : ℂ)) :=
+  actualLogDerivative_one_eq_archimedean_sub_regularized
 
 end SmollReemanian
