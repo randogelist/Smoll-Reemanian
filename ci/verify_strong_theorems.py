@@ -97,6 +97,8 @@ EXPECTED_TARGETS = [
         "inverseZeroScaleBound",
         "cauchyDerivativeEnvelope",
         "exactCenterTaylorTransport",
+        "zetaOneZeroFreeOnRadiusThree",
+        "radiusThreeCauchyDerivativeEnvelope",
         "squareCoordinateLogDerivative",
         "thetaPrimeCoordinateAtOne",
     )
@@ -105,6 +107,7 @@ MODULES = [
     "SmollReemanian.StrongPNTZeroScaleHeight",
     "SmollReemanian.StrongPNTCauchyEnvelope",
     "SmollReemanian.StrongPNTRegularizedCenterTransport",
+    "SmollReemanian.StrongPNTRadiusThreeDisk",
     "SmollReemanian.StrongPNTDualWindowFit",
     "SmollReemanian.StrongPNTOnLineMassSaturation",
     "SmollReemanian.StrongPNTSquareLogDerivativeBridge",

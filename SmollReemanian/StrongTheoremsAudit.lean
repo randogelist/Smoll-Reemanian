@@ -67,5 +67,7 @@ assumption, candidate, or witness.
 #print axioms SmollReemanian.StrongTheorems.Analytic.inverseZeroScaleBound
 #print axioms SmollReemanian.StrongTheorems.Analytic.cauchyDerivativeEnvelope
 #print axioms SmollReemanian.StrongTheorems.Analytic.exactCenterTaylorTransport
+#print axioms SmollReemanian.StrongTheorems.Analytic.zetaOneZeroFreeOnRadiusThree
+#print axioms SmollReemanian.StrongTheorems.Analytic.radiusThreeCauchyDerivativeEnvelope
 #print axioms SmollReemanian.StrongTheorems.Analytic.squareCoordinateLogDerivative
 #print axioms SmollReemanian.StrongTheorems.Analytic.thetaPrimeCoordinateAtOne
