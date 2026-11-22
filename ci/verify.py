@@ -303,12 +303,18 @@ def parse_axioms(text, targets):
     for target in targets:
         start = f"AXIOM_BEGIN|{target}"
         end = f"AXIOM_END|{target}"
-        if text.count(start) != 1 or text.count(end) != 1:
+        # Delimiters must match whole output lines.  The old substring count
+        # wrongly identified declaration-name prefixes as duplicate markers,
+        # e.g. coneMomentEnclosure and coneMomentEnclosure_error.
+        lines = text.splitlines()
+        starts = [i for i, line in enumerate(lines) if line.strip() == start]
+        ends = [i for i, line in enumerate(lines) if line.strip() == end]
+        if len(starts) != 1 or len(ends) != 1:
             fail(f"Missing/duplicated axiom delimiters: {target}")
-        start_index, end_index = text.index(start), text.index(end)
+        start_index, end_index = starts[0], ends[0]
         if end_index <= start_index:
             fail(f"Reversed axiom delimiters: {target}")
-        block = text[start_index + len(start):end_index]
+        block = "\n".join(lines[start_index + 1:end_index])
         quoted = re.escape(target)
         matches = re.findall(r"'" + quoted + r"'\s+depends on axioms:\s*\[([^\]]*)\]", block, re.S)
         empty = re.findall(r"'" + quoted + r"'\s+does not depend on any axioms", block)

@@ -1,6 +1,7 @@
 import SmollReemanian
 
 set_option autoImplicit false
+noncomputable section
 open scoped BigOperators
 open MeasureTheory
 open SmollReemanian RH_HilbertLimit
@@ -182,3 +183,211 @@ example : ¬ ∃ W : W9Certificate.Forward.ForwardWitness, W.check = true :=
 
 #check W9Certificate.Forward.ForwardWitness.check_false
 #check W9Certificate.Forward.no_accepted_forwardWitness
+
+-- Exact semantic Strong-PNT handoff.
+example (D : StrongPNTMomentEnclosure) (N : ℕ)
+    (hfit : StrongPNTWindowFit D N) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_strongPNTWindowFit D N hfit
+
+example (D : StrongPNTMomentEnclosure)
+    (hcontract : StrongPNTBernsteinContraction D) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_strongPNTBernsteinContraction D hcontract
+
+-- Quantitative telescoping margin input.
+example (D : StrongPNTMomentEnclosure) (N : ℕ) :
+    StrongPNTWindowFit D N ↔ 0 ≤ strongPNTFitMargin D N :=
+  strongPNTWindowFit_iff_margin_nonneg D N
+
+example (D : StrongPNTMomentEnclosure) (start : ℕ) (A : ℝ)
+    (hcontract : StrongPNTTelescopingContraction D start A) :
+    ∀ N : ℕ, start ≤ N →
+      strongPNTReserve A N ≤ strongPNTFitMargin D N :=
+  strongPNTFitMargin_lower_bound_of_telescoping D start A hcontract
+
+example (D : StrongPNTMomentEnclosure) (A : ℝ)
+    (hcontract : StrongPNTTelescopingContraction D 10 A) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_strongPNTTelescopingFromTen D A hcontract
+
+example (C : StrongPNTTailPacket) (D : StrongPNTMomentEnclosure)
+    (hcheck : C.check = true) (hsound : C.Sound D) :
+    _root_.RiemannHypothesis :=
+  C.nativeRH_of_checkedTailPacket D hcheck hsound
+
+example : StrongPNTTailPacket.unitReserve.check = true :=
+  StrongPNTTailPacket.unitReserve_check
+
+example : StrongPNTTailPacket.rejectedZeroDenominator.check = false :=
+  StrongPNTTailPacket.rejectedZeroDenominator_check
+
+-- Finite spectral set plus geometric Strong-PNT tail.
+example (D : StrongPNTSpectralTailData) (N : ℕ) :
+    (∑ i ∈ D.included, canonicalNode i ^ (N + 1)) + D.tail N =
+      (actualNormalizedMoment N : ℂ) :=
+  D.included_add_tail_eq_actualMoment N
+
+example (D : StrongPNTSpectralTailData) (N : ℕ) :
+    actualNormalizedMoment N - D.approximation N = (D.tail N).re :=
+  D.actualMoment_sub_approximation_eq_tail_re N
+
+example (D : StrongPNTSpectralTailData) (N : ℕ) :
+    ‖D.tail N‖ ≤ D.mass * D.radius ^ N :=
+  D.tail_norm_le N
+
+example (D : StrongPNTSpectralTailData) (N : ℕ) :
+    |actualNormalizedMoment N - D.approximation N| ≤
+      D.mass * D.radius ^ N :=
+  D.encloses_actual_moment N
+
+example (D : StrongPNTSpectralTailData) : StrongPNTMomentEnclosure :=
+  D.toMomentEnclosure
+
+example (D : StrongPNTSpectralTailData) (A : ℝ)
+    (hcontract : StrongPNTTelescopingContraction D.toMomentEnclosure 10 A) :
+    _root_.RiemannHypothesis :=
+  D.nativeRH_of_spectralTail_telescoping A hcontract
+
+-- The finite dual-channel envelope is sound and tightens under list extension.
+example (snapshots : List (Finset ActualPairIndex)) (N : ℕ) :
+    dualMomentLower snapshots N ≤ actualNormalizedMoment N :=
+  dualMomentLower_le_actual snapshots N
+
+example (snapshots : List (Finset ActualPairIndex)) (N : ℕ) :
+    actualNormalizedMoment N ≤ dualMomentUpper snapshots N :=
+  actual_le_dualMomentUpper snapshots N
+
+example (snapshots : List (Finset ActualPairIndex))
+    (s : Finset ActualPairIndex) (N : ℕ) :
+    dualMomentLower snapshots N ≤ dualMomentLower (s :: snapshots) N :=
+  dualMomentLower_le_cons snapshots s N
+
+example (snapshots : List (Finset ActualPairIndex))
+    (s : Finset ActualPairIndex) (N : ℕ) :
+    dualMomentUpper (s :: snapshots) N ≤ dualMomentUpper snapshots N :=
+  dualMomentUpper_cons_le snapshots s N
+
+example (snapshots : List (Finset ActualPairIndex)) :
+    StrongPNTMomentEnclosure :=
+  dualMomentEnclosure snapshots
+
+-- The final theorem is conditional on all post-W9 fits; no semantic
+-- uniform recurrence is inferred from a finite list of prefixes.
+example (snapshots : List (Finset ActualPairIndex))
+    (hfits : StrongPNTAllWindowFits (dualMomentEnclosure snapshots)) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_dualMomentEnclosure_fits snapshots hfits
+
+-- An exact finite binomial radius bounds the difference of two Bernstein weights.
+example (u a e : ℕ → ℝ) (N j : ℕ) (hj : j ≤ N)
+    (h : ∀ k : ℕ, k ≤ N → |u k - a k| ≤ e k) :
+    |bernsteinWeight u N j - bernsteinWeight a N j| ≤
+      bernsteinMomentError e N j :=
+  bernsteinWeight_error_of_prefix u a e N j hj h
+
+example (D : StrongPNTMomentEnclosure) (N : ℕ) :
+    bernsteinEnergy actualNormalizedMoment N ≤
+      finiteRowEnergyUpper D.approximation D.error N :=
+  actualBernsteinEnergy_le_finiteRowEnergyUpper D N
+
+example (D : StrongPNTMomentEnclosure) (N : ℕ)
+    (hfit : finiteRowEnergyUpper D.approximation D.error N ≤ 1) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_finiteRowUpper D N hfit
+
+example (D : StrongPNTMomentEnclosure)
+    (hfits : ∀ N : ℕ, 10 ≤ N →
+      finiteRowEnergyUpper D.approximation D.error N ≤ 1) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_all_finiteRowUpper D hfits
+
+-- Exact geometric binomial specialization, not a generic worst-case error.
+example (rho : ℝ) (N j : ℕ) :
+    bernsteinMomentError (geometricMomentError rho) N j =
+      (Nat.choose N j : ℝ) * rho ^ (j + 1) *
+        (1 + rho) ^ (N - j) :=
+  bernsteinMomentError_geometric rho N j
+
+example (rho : ℝ) (N : ℕ) :
+    (∑ j ∈ Finset.range (N + 1),
+      bernsteinMomentError (geometricMomentError rho) N j) =
+        rho * (1 + 2 * rho) ^ N :=
+  sum_bernsteinMomentError_geometric rho N
+
+example (s : Finset ActualPairIndex) (N : ℕ) :
+    bernsteinEnergy actualNormalizedMoment N ≤
+      geometricFiniteRowEnergyUpper
+        (coneMomentEnclosure s).approximation (coneResidualBound s) N :=
+  actualBernsteinEnergy_le_geometricFiniteRowEnergyUpper s N
+
+example (s : Finset ActualPairIndex) (N : ℕ)
+    (hfit : geometricFiniteRowEnergyUpper
+        (coneMomentEnclosure s).approximation (coneResidualBound s) N ≤ 1) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_geometricFiniteRowUpper s N hfit
+
+-- Every finite lower-mass witness gives a scalar majorant for the true
+-- total Bernstein coefficient error, without a zero-completeness input.
+example (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
+    (hlower : ∀ i ∈ s, lower i ≤ (canonicalNode i).re) (N : ℕ) :
+    (∑ j ∈ Finset.range (N + 1),
+      bernsteinMomentError (coneMomentEnclosure s).error N j) ≤
+      finiteMassGeometricRadius s lower *
+        (1 + 2 * finiteMassGeometricRadius s lower) ^ N :=
+  coneBernsteinTotalError_le_finiteMassMajorant s lower hlower N
+
+-- The packet's concrete fields contain only finite rational data.
+example (C : RationalRowPacket)
+    (hcheck : C.check = true) :
+    C.rowUpper + C.tail ≤ C.target :=
+  C.check_arithmetic hcheck
+
+example (C : RationalRowPacket) (s : Finset ActualPairIndex)
+    (hbox : C.NominalSound s) :
+    rowVariation (coneMomentEnclosure s).approximation C.degree ≤
+      (C.rowUpper : ℝ) :=
+  C.nominalVariation_le_rowUpper s hbox
+
+-- Crucially, the Boolean alone does not claim soundness of the
+-- numerical approximations of actual canonical zero data.
+example (C : RationalRowPacket)
+    (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
+    (hlower : ∀ i ∈ s, lower i ≤ (canonicalNode i).re)
+    (hnominal : C.NominalSound s)
+    (htail :
+      finiteMassGeometricRadius s lower *
+        (1 + 2 * finiteMassGeometricRadius s lower) ^ C.degree ≤
+          (C.tail : ℝ))
+    (hcheck : C.check = true) :
+    actualVariation C.degree ≤ (C.target : ℝ) :=
+  C.actualVariation_le_target_of_check s lower hlower hnominal htail hcheck
+
+example (h : CofinalSoundRationalRowPackets) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinalSoundRationalRowPackets h
+
+-- This combined checker evaluates only finite rational row and mass data.
+-- Actual spectral node mass and coefficient soundness remain premises.
+example (C : RationalMassPacket) (hcheck : C.check = true) :
+    0 ≤ C.massRadius ∧
+      C.massRadius * (1 + 2 * C.massRadius) ^ C.base.degree ≤
+        C.base.tail :=
+  C.check_numeric hcheck
+
+example (C : RationalMassPacket) (s : Finset ActualPairIndex)
+    (hMass : (C.massLower : ℝ) ≤
+      ∑ i ∈ s, (canonicalNode i).re)
+    (hcheck : C.check = true) :
+    coneResidualBound s *
+      (1 + 2 * coneResidualBound s) ^ C.base.degree ≤
+        (C.base.tail : ℝ) :=
+  C.true_geometric_tail_le_checked s hMass hcheck
+
+example (C : RationalMassPacket) (s : Finset ActualPairIndex)
+    (hMass : (C.massLower : ℝ) ≤
+      ∑ i ∈ s, (canonicalNode i).re)
+    (hNominal : C.base.NominalSound s)
+    (hcheck : C.check = true) :
+    actualVariation C.base.degree ≤ (C.base.target : ℝ) :=
+  C.actualVariation_le_target_of_check s hMass hNominal hcheck
