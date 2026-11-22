@@ -95,3 +95,18 @@ import SmollReemanian
 #print axioms SmollReemanian.StrongPNTSpectralTailData.encloses_actual_moment
 #print axioms SmollReemanian.StrongPNTSpectralTailData.toMomentEnclosure
 #print axioms SmollReemanian.StrongPNTSpectralTailData.nativeRH_of_spectralTail_telescoping
+
+#print axioms SmollReemanian.canonicalNode_re_nonneg_of_w9
+#print axioms SmollReemanian.canonicalNode_re_hasSum_one
+#print axioms SmollReemanian.canonicalNode_norm_le_coneRe
+#print axioms SmollReemanian.finite_re_sum_le_one
+#print axioms SmollReemanian.coneResidualReal_nonneg
+#print axioms SmollReemanian.coneResidualBound_nonneg
+#print axioms SmollReemanian.outside_re_tsum_eq_residual
+#print axioms SmollReemanian.outside_re_le_residual
+#print axioms SmollReemanian.outside_norm_le_coneResidualBound
+#print axioms SmollReemanian.outside_norm_tsum_le_coneResidualBound
+#print axioms SmollReemanian.coneSpectralTailData
+#print axioms SmollReemanian.coneMomentEnclosure
+#print axioms SmollReemanian.coneMomentEnclosure_error
+#print axioms SmollReemanian.nativeRH_of_conePrefix_telescoping
