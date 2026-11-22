@@ -71,6 +71,9 @@ def arithmeticZeroPacket : RationalMassPacket where
 semantic checker. No RH claim follows from this finite result. -/
 theorem arithmeticZeroPacket_check :
     arithmeticZeroPacket.check = true := by
-  decide
+  norm_num [arithmeticZeroPacket,
+    RationalMassPacket.check, RationalMassPacket.massRadius,
+    RationalRowPacket.check, RationalRowPacket.rowUpper,
+    Finset.sum_range_succ]
 
 end SmollReemanian
