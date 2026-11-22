@@ -60,3 +60,7 @@ assumption, candidate, or witness.
 #print axioms SmollReemanian.StrongTheorems.Packets.discretePrecisionIndex
 #print axioms SmollReemanian.StrongTheorems.Packets.discretePacketsGiveCofinalVariation
 #print axioms SmollReemanian.StrongTheorems.Packets.discretePacketsGiveRH
+#print axioms SmollReemanian.StrongTheorems.Analytic.zeroScaleOutsideW9Radius
+#print axioms SmollReemanian.StrongTheorems.Analytic.inverseZeroScaleBound
+#print axioms SmollReemanian.StrongTheorems.Analytic.cauchyDerivativeEnvelope
+#print axioms SmollReemanian.StrongTheorems.Analytic.exactCenterTaylorTransport
