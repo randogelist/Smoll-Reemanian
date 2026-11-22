@@ -1,0 +1,186 @@
+SMOLL-REEMANIAN — LEAD SUPPORT / B-TIER CUMULATIVE HANDOFF
+Date: 2026-11-22
+Branch: codex/lead-bernstein-energy-window
+Parent: main at e601c56cd7c7938cd3b5646babdf1f0387abffa6
+Mode: B_TIER_DERIVATION + GITHUB_MODE
+Project goal: preserve RIEMANN_HYPOTHESIS_FINAL_GOAL
+Local scope: checker-grammar no-go, Bernstein-energy window, dyadic-energy bridge
+Verification: STATIC SOURCE PREPARATION ONLY; external Lean 4.33.0 CI required.
+No local Lean, Lake invoking Lean, or local kernel audit was performed.
+No unconditional RH claim. No custom axioms, sorry, admit, or native_decide.
+
+0. LEAD HANDOFF — FOLLOW IN THIS ORDER
+   (1) Before any more generator/seed guessing, establish checker-grammar obstruction.
+   (2) Develop exact quadratic Bernstein energy, including one-free-moment windows.
+   (3) Compute the degree-ten formal feasibility window for actual u_0,...,u_9.
+   (4) Prove the conditional dyadic energy envelope => subexponential variation => RH.
+   (5) Find an INDEPENDENT actual-xi spectral/analytic inequality implying the
+       dyadic energy bound. No desired bound may be declared a premise and called
+       an unconditional result.
+   (6) Only when a closed native RH proof is supplied may the candidate gate
+       claim RH_PROVED=true; all conditional successes are separate.
+
+1. EXISTING FIXED DEFINITIONS
+   u_k  := RH_HilbertLimit.actualNormalizedMoment k
+   B_Nj := RH_HilbertLimit.bernsteinWeight u N j
+   V_N  := sum_{j=0}^N |B_Nj|
+   C_n  := sum_{j=0}^n cancellationDefect u n j
+   C_n  = (n+1) * (V_{n+1} - V_n), with C_n >= 0.
+   W9 establishes B_Nj>=0 for N<=9; hence V_N=1 for N<=9.
+   Existing HVR analytic closure: Subexponential V => literal Mathlib RH.
+   Existing forward implication is conditional; actual uniform input is OPEN.
+
+2. CHECKER CONE OBSTRUCTION — FIRST LEAN ENDPOINT
+   The kernel-generated local next-row target is
+      G = K*|B_{n+1,j}| + (H_{n+1,j+1}-H_{n+1,j})
+          - cancellationDefect(u,n+1,j).
+   In FixedExpr, the last term is -(atom nextDefect).
+
+   The finite native-premise registry supplies:
+     coefficientNonnegative
+     currentLocal
+     currentBoundary
+     currentWeightAbsNonnegative
+     currentDefectNonnegative
+     nextWeightAbsNonnegative
+     nextDefectNonnegative.
+   The only occurrence of atom nextDefect among these seven expressions is
+   + nextDefect in nextDefectNonnegative. Multipliers must be rational >=0.
+   The remaining generated flux/index terms depend on generator row/column
+   but do not contain this atom.
+
+   Define generic valuation eval_x of FixedExpr in a commutative ring,
+   evaluating arbitrary atoms by x : FixedAtom -> Real. Prove the soundness of
+   every EqProof constructor for EVERY valuation x (not only actual data).
+   Compare x_0 and x_1: all atoms agree except
+       x_0(nextDefect)=0,  x_1(nextDefect)=1.
+   Then target difference = -1, while the nonnegative premise combination
+   difference equals sum{multiplier_i : code_i = nextDefectNonnegative} >=0.
+   This contradicts the checked equality. Regions left/interior/right
+   each must pass the local target, so any ForwardWitness.check=true is blocked.
+
+   Desired theorem: CHECKER_GRAMMAR_OBSTRUCTION :
+       forall W : W9Certificate.Forward.ForwardWitness, W.check = false.
+
+   FIRST OBSTRUCTION REPORT: Until the general-valuation soundness lemma is
+   externally checked, this is a B-tier structural argument, NOT an A-tier
+   statement and not a disproof of RH. It indicates the current checker
+   grammar must gain independently justified next-row information.
+   Do not add the goal itself as a new premise, and do not mask an axiom.
+
+3. QUADRATIC BERNSTEIN ENERGY
+   E_N := sum_{j=0}^N (B_Nj)^2 >=0.
+   P_N(z) := sum_{j=0}^N B_Nj z^j.
+   Exact binomial/moment generating identity:
+     P_N(z) = sum_{k=0}^N binom(N,k) u_k (z-1)^k.
+   By coefficient pairing,
+     E_N = sum_{k,l=0}^N (-1)^(k+l)
+              binom(N,k) binom(N,l) binom(k+l,k) u_k u_l.
+   The real symmetric matrix in the double sum is a Gram matrix, because
+   its quadratic form equals a sum of squares. No spectral estimate follows
+   from this algebra alone.
+
+4. ONE-FREE-MOMENT AFFINE WINDOW (GENERAL)
+   Fix N>=1, u_0,...,u_{N-1}; write t := u_N. The Nth Bernstein row is
+     B_Nj(t) = A_Nj + c_Nj*t,
+     c_Nj = (-1)^(N-j) binom(N,j),
+     A_Nj = B_Nj with the Nth moment replaced by 0.
+   Set
+     S_N = sum_j c_Nj^2 = binom(2N,N) > 0,
+     D_N = sum_j A_Nj*c_Nj,
+     T_N = sum_j A_Nj^2.
+   Exact energy:
+     E_N(t) = T_N+2D_N*t+S_N*t^2
+            = (T_N-D_N^2/S_N) + S_N*(t+D_N/S_N)^2.
+   The optimal moment is t_* = -D_N/S_N.
+   The minimum E_N^min = T_N-D_N^2/S_N is nonnegative by
+   Cauchy-Schwarz or evaluation at t=t_*.
+
+   For a real cap M, E_N(t)<=M has a solution iff M>=E_N^min.
+   When feasible, all admissible t form the interval
+      |t-t_*| <= sqrt((M-E_N^min)/S_N).
+   These formulas are exact, finite, and constructive. They do not determine
+   where the actual xi moment t=u_N lies.
+
+   New candidate Lean module:
+     SmollReemanian/BernsteinEnergyWindow.lean
+   Prepared definitions:
+     affineEnergy, baseEnergy, crossEnergy, coeffEnergy,
+     bernsteinLeadingCoeff, nextBernsteinBaseline,
+     bernsteinEnergyWindowProxy.
+   Prepared named theorem candidates:
+     BERNSTEIN_ENERGY_WINDOW_GENERAL
+     BERNSTEIN_ENERGY_MIN_NONNEG
+     BERNSTEIN_ENERGY_WINDOW_IFF.
+   Their source is UNCOMPILED until external CI accepts it.
+
+5. DEGREE TEN ACTUAL WINDOW
+   At N=10, the leading coefficient norm is exactly
+     S_10 = binom(20,10) = 184756.
+   Define the actual-prefix coefficients
+     A_10,j = 10-choose-j * sum_{r=0}^{9-j}
+                (-1)^r (10-j-choose-r) u_{j+r}, for j<=9,
+     A_10,10 = 0.
+   Then
+     c_10,j=(-1)^(10-j) binom(10,j);
+     D_10=sum_j c_10,j*A_10,j;
+     T_10=sum_j A_10,j^2;
+     E_10(t) = T_10+2D_10*t+184756*t^2.
+
+   Targeted exact algebraic Lean endpoints:
+     BERNSTEIN_ONE_MOMENT_AFFINE
+     BINOMIAL_COEFFICIENT_NORM_VANDERMONDE
+     BERNSTEIN_ENERGY_WINDOW_ACTUAL_TEN.
+   The actual t is u_10, not a freely choosable certificate input.
+   No claim yet that the actual u_10 lies in any beneficial window.
+
+6. DYADIC ENERGY ENVELOPE => RH (CONDITIONAL)
+   A proposed sufficient actual-sequence estimate is:
+     DYADIC_E(C,k0):
+       C>=0 and for every k>=k0,
+       E_(2^(k+1)) <= exp(C*sqrt(2^k))*E_(2^k).
+
+   E_N is strictly positive because sum_j B_Nj=u_0=1.
+   Iteration over dyadic k gives
+     log E_(2^k) <= log E_(2^k0)
+                     + C*sum_{i=k0}^{k-1} 2^(i/2)
+                 = O(2^(k/2)).
+   Cauchy-Schwarz yields
+     V_N^2 <= (N+1)*E_N.
+   For 2^k <= N <= 2^(k+1), monotonicity of V_N yields
+     V_N <= V_(2^(k+1)).
+   Consequently log V_N = O(sqrt(N)+log(N)) = o(N), and existing HVR
+   converts subexponential V to actual native RH.
+
+   Formalization target:
+     DYADIC_BERNSTEIN_ENVELOPE_IMPLIES_RH
+   Its analytic hypothesis must stay VISIBLE. Proving this implication
+   conditional on DYADIC_E is not the same as proving DYADIC_E.
+
+7. ACTUAL MATHEMATICAL OBSTRUCTION
+   Need a new independent xi-specific spectral/angular inequality strong
+   enough to bound E_(2^(k+1)) / E_(2^k) subexponentially and uniformly.
+   Finite W9 positivity, quadratic completion, or the existence of an
+   unrestricted minimizer t_* does NOT give this. In particular, an
+   unconstrained next moment can drive E_N(t) arbitrarily high.
+
+8. LEAN / CI EXECUTION POLICY
+   - External GitHub Actions or authorized native Windows only.
+   - No local Lean, Lake invoking Lean, or local kernel audit.
+   - Existing compiler/toolchain/cache/source pins remain unchanged.
+   - Do not touch main's ongoing CI debugging or the hardening branch.
+   - New candidate must pass matching external compiler, exact-type test
+     and fresh transitive axiom audit before A-tier promotion.
+   - The B-tier TXT is a prepared derivation, not a compiler receipt.
+   - Never emit a global closure signal from the conditional route.
+
+9. NEXT CHECKPOINTS
+   C1: Obtain external CI evidence for BernsteinEnergyWindow.lean.
+   C2: Prove the generic valuation soundness and checker no-go theorem.
+   C3: Close affine Bernstein coefficient bridge and norm Vandermonde.
+   C4: Record actual degree-ten window, with actual u_10 unassumed.
+   C5: Formalize DYADIC_E=>RH from Cauchy-Schwarz and HVR.
+   C6: Pursue independent actual xi spectral-energy estimate.
+   C7: Only then attempt Accepted.nativeRH under strict native verification.
+
+STATUS: B_TIER_SOURCE_PREPARED. ALL NEW LEAN PROOFS UNVERIFIED EXTERNALLY.
