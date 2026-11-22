@@ -6,6 +6,10 @@ import SmollReemanian.StrongPNTAllOrderPrimeBridge
 import SmollReemanian.StrongPNTRationalDiscreteSchedule
 import SmollReemanian.PositiveRealization
 import SmollReemanian.WitnessCaller
+import SmollReemanian.StrongTheoremsFinite
+import SmollReemanian.StrongTheoremsEnergy
+import SmollReemanian.StrongTheoremsSpectral
+import SmollReemanian.StrongTheoremsPackets
 
 /-!
 # Stable strong-theorem entrypoints for the native three-stage cutout

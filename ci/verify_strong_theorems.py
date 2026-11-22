@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed external audit for the stable strong-theorem cutout surface."""
+"""Fail-closed external audit for the stable batched strong-theorem surface."""
 from __future__ import annotations
 
 import hashlib
@@ -28,8 +28,71 @@ EXPECTED_TARGETS = [
     "SmollReemanian.StrongTheorems.nativeRH_of_threeStageCertificate",
     "SmollReemanian.StrongTheorems.nativeRH_of_actualPositiveRealization",
     "SmollReemanian.StrongTheorems.nativeRH_of_actualFluxInterface",
+] + [
+    f"SmollReemanian.StrongTheorems.Finite.{name}"
+    for name in (
+        "factorialCalibration",
+        "gridNineSecondMoment",
+        "degreeTenPerturbationPreservesPrefix",
+        "degreeTenKernelCoarsening",
+        "hypergeomNineRowsNonnegative",
+        "hypergeomNineVariationOne",
+        "hypergeomNineNoPositiveRealization",
+        "finitePrefixDoesNotImplyPositiveRealization",
+        "w9FiniteSeedAccepted",
+        "noAcceptedLegacyForwardWitness",
+    )
+] + [
+    f"SmollReemanian.StrongTheorems.Energy.{name}"
+    for name in (
+        "uniformEnergyImpliesRH",
+        "uniformEnergyIffRH",
+        "w9EnergyWindowsThroughNine",
+        "postW9EnergyWindowsIffRH",
+        "energyStepFromNineIffRH",
+        "strongPNTFitGivesEnergyWindow",
+        "strongPNTContractionGivesEnergyStep",
+        "allStrongPNTFitsGiveRH",
+        "checkedTailPacketGivesRH",
+    )
+] + [
+    f"SmollReemanian.StrongTheorems.Spectral.{name}"
+    for name in (
+        "exactFinitePlusTail",
+        "exactTailRealError",
+        "geometricTailNormBound",
+        "spectralMomentEnclosure",
+        "spectralTailTelescopingGivesRH",
+        "conePrefixMomentError",
+        "conePrefixTelescopingGivesRH",
+        "dualLowerBoundsActual",
+        "actualBoundsDualUpper",
+        "dualLowerMonotone",
+        "dualUpperMonotone",
+        "dualEnvelopesDoNotCross",
+        "dualEnvelope",
+        "dualEnvelopeFitsGiveRH",
+    )
+] + [
+    f"SmollReemanian.StrongTheorems.Packets.{name}"
+    for name in (
+        "rowPacketCheckArithmetic",
+        "rowPacketNominalVariation",
+        "rowPacketVariation",
+        "cofinalRowPacketsGiveRH",
+        "massPacketCheckNumeric",
+        "massPacketTrueTail",
+        "massPacketVariation",
+        "discretePrecisionIndex",
+        "discretePacketsGiveCofinalVariation",
+        "discretePacketsGiveRH",
+    )
 ]
 MODULES = [
+    "SmollReemanian.StrongTheoremsFinite",
+    "SmollReemanian.StrongTheoremsEnergy",
+    "SmollReemanian.StrongTheoremsSpectral",
+    "SmollReemanian.StrongTheoremsPackets",
     "SmollReemanian.StrongTheorems",
     "SmollReemanian.StrongTheoremsTypes",
     "SmollReemanian.StrongTheoremsAudit",
@@ -139,7 +202,7 @@ def main() -> None:
         json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print(
-        "STRONG_THEOREMS_AUDIT=PASS|TARGETS=10|"
+        f"STRONG_THEOREMS_AUDIT=PASS|TARGETS={len(targets)}|"
         "STANDARD_ONLY=true|RH_PROVED=false",
         flush=True,
     )
