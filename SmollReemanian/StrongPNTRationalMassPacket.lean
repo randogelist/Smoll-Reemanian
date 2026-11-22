@@ -63,7 +63,7 @@ theorem check_numeric
         C.massRadius * (1 + 2 * C.massRadius) ^ C.base.degree ≤
           C.base.tail) = true ∧ C.base.check = true := by
     simpa only [check, Bool.and_eq_true] using hcheck
-  exact of_decide_true hpair.1
+  exact of_decide_eq_true hpair.1
 
 /-- A successful combined check also verifies the underlying finite
 array lengths and nominal-row arithmetic. -/
