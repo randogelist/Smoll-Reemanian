@@ -33,9 +33,13 @@ theorem actualComplexScale_norm_gt_169_div_4
         ((1 / 2 : ℂ) + Complex.sqrt (-actualComplexScale i)) = 0 := by
     simpa [AWPIRH.theta, AWPIRH.centeredXi] using htheta
   have him := actual_xi_zero_thirteen_halves_lt_abs_im hxi
+  have himsqrt :
+      (13 / 2 : ℝ) <
+        |(Complex.sqrt (-actualComplexScale i)).im| := by
+    simpa using him
   have hsqrt :
       (13 / 2 : ℝ) < ‖Complex.sqrt (-actualComplexScale i)‖ :=
-    him.trans_le (Complex.abs_im_le_norm _)
+    himsqrt.trans_le (Complex.abs_im_le_norm _)
   have hsquare :
       (13 / 2 : ℝ) ^ 2 <
         ‖Complex.sqrt (-actualComplexScale i)‖ ^ 2 := by
@@ -58,7 +62,7 @@ theorem actualComplexScale_inv_norm_lt_4_div_169
   have hleft : (0 : ℝ) < 169 / 4 := by norm_num
   have hright : 0 < ‖actualComplexScale i‖ :=
     hleft.trans hscale
-  have hinv := (inv_lt_inv₀ hleft hright).2 hscale
+  have hinv := (inv_lt_inv₀ hright hleft).2 hscale
   norm_num at hinv ⊢
   exact hinv
 
