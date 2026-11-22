@@ -172,3 +172,21 @@ example :
 #check SmollReemanian.nativeRH_of_actualFlux
 #check SmollReemanian.finiteSeedAccepted
 #check SmollReemanian.legacyZeroPacketRejected
+
+
+-- Finite energy inequalities; the dyadic forward use retains explicit RH.
+example (u : ℕ → ℝ) (N : ℕ) :
+    SmollReemanian.bernsteinEnergy u N ≤
+      (RH_HilbertLimit.rowVariation u N) ^ 2 :=
+  SmollReemanian.BERNSTEIN_ENERGY_LE_VARIATION_SQ u N
+
+example (u : ℕ → ℝ) (N : ℕ) :
+    (RH_HilbertLimit.rowVariation u N) ^ 2 ≤
+      (N + 1 : ℝ) * SmollReemanian.bernsteinEnergy u N :=
+  SmollReemanian.BERNSTEIN_VARIATION_SQ_LE_CARD_ENERGY u N
+
+example (hRH : _root_.RiemannHypothesis) (N : ℕ) :
+    SmollReemanian.bernsteinEnergy RH_HilbertLimit.actualNormalizedMoment (2 * N) ≤
+      (N + 1 : ℝ) *
+        SmollReemanian.bernsteinEnergy RH_HilbertLimit.actualNormalizedMoment N :=
+  SmollReemanian.BERNSTEIN_ENERGY_DYADIC_OF_NATIVE_RH hRH N

@@ -39,3 +39,9 @@ import SmollReemanian
 #print axioms SmollReemanian.nativeRH_of_actualFlux
 #print axioms SmollReemanian.finiteSeedAccepted
 #print axioms SmollReemanian.legacyZeroPacketRejected
+
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_LE_VARIATION_SQ
+#print axioms SmollReemanian.BERNSTEIN_VARIATION_SQ_LE_CARD_ENERGY
+#print axioms SmollReemanian.BERNSTEIN_UNIT_MASS_ENERGY_LOWER
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_LE_ONE_OF_ROW_POS
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_DYADIC_OF_NATIVE_RH
