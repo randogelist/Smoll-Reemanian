@@ -74,3 +74,18 @@ example (u : ℕ → ℝ) (N k : ℕ) (hk : k ≤ N) :
 #check SmollReemanian.nativeRH_of_actualFlux
 #check SmollReemanian.finiteSeedAccepted
 #check SmollReemanian.legacyZeroPacketRejected
+
+
+-- Independent type contracts for the strict checker no-go result.
+-- They concern the current raw certificate grammar, not the RH proposition.
+example (C : W9Certificate.Forward.NativeArithmeticCertificate)
+    (g : W9Certificate.Forward.GeneratorExpr) :
+    C.checkAgainst g (W9Certificate.Forward.generatedLocalGoal g) = false :=
+  W9Certificate.Forward.NativeArithmeticCertificate.generatedLocalGoal_check_eq_false C g
+
+example (W : W9Certificate.Forward.ForwardWitness) :
+    W.check = false :=
+  W9Certificate.Forward.ForwardWitness.current_check_eq_false W
+
+example : ¬ ∃ W : W9Certificate.Forward.ForwardWitness, W.check = true :=
+  W9Certificate.Forward.no_current_checkedForwardWitness
