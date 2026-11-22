@@ -32,6 +32,7 @@ jobs:
       - name: Revalidate all fourteen branch tips without mutating refs
         run: |
           set -euo pipefail
+          mkdir -p maintenance-results
           python3 maintenance/archive-2026-11-22/archive_merged_branches.py preflight \
             | tee maintenance-results/preflight-status.txt
           grep -E '^SMOLL_ARCHIVE_PREFLIGHT=PASS' maintenance-results/preflight-status.txt
