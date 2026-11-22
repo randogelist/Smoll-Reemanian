@@ -219,3 +219,18 @@ example (N : ℕ) :
 #check SmollReemanian.bernsteinQuadraticEnergy_eq_proxy
 #check SmollReemanian.BERNSTEIN_NTH_MOMENT_ENERGY_IDENTITY
 #check SmollReemanian.BERNSTEIN_NTH_MOMENT_WINDOW_IFF
+
+-- Exact degree-ten xi energy characterization, with no admitted cap.
+example :
+    coeffEnergy (Finset.range 11) (bernsteinLeadingCoeff 10) = (184756 : ℝ) :=
+  bernsteinLeadingCoeff_energy_ten
+
+example : 0 ≤ actualDegreeTenBase - actualDegreeTenCross ^ 2 / 184756 :=
+  actualDegreeTenMin_nonneg
+
+example (cap : ℝ) :
+    bernsteinQuadraticEnergy actualNormalizedMoment 10 ≤ cap ↔
+      (184756 : ℝ) * (actualNormalizedMoment 10 +
+        actualDegreeTenCross / 184756) ^ 2 ≤
+      cap - (actualDegreeTenBase - actualDegreeTenCross ^ 2 / 184756) :=
+  BERNSTEIN_ENERGY_WINDOW_ACTUAL_TEN cap
