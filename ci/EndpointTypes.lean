@@ -172,3 +172,31 @@ example :
 #check SmollReemanian.nativeRH_of_actualFlux
 #check SmollReemanian.finiteSeedAccepted
 #check SmollReemanian.legacyZeroPacketRejected
+
+
+-- Exact algebraic one-free-moment Bernstein bridges; no positive-realization
+-- or numerical actual-xi bound is supplied by any of these statements.
+example (u : ℕ → ℝ) (N j : ℕ) (hj : j ≤ N) (t : ℝ) :
+    RH_HilbertLimit.bernsteinWeight (fun k => if k = N then t else u k) N j =
+      SmollReemanian.nextBernsteinBaseline u N j +
+        SmollReemanian.bernsteinLeadingCoeff N j * t :=
+  SmollReemanian.BERNSTEIN_ONE_MOMENT_AFFINE u N j hj t
+
+example (u : ℕ → ℝ) (N : ℕ) (t : ℝ) :
+    (∑ j ∈ Finset.range (N + 1),
+      (RH_HilbertLimit.bernsteinWeight (fun k => if k = N then t else u k) N j) ^ 2) =
+      SmollReemanian.bernsteinEnergyWindowProxy u N t :=
+  SmollReemanian.BERNSTEIN_ENERGY_ONE_MOMENT_AFFINE u N t
+
+example (N : ℕ) :
+    (∑ j ∈ Finset.range (N + 1), (RH_HilbertLimit.actualWeight N j) ^ 2) =
+      SmollReemanian.bernsteinEnergyWindowProxy RH_HilbertLimit.actualNormalizedMoment N
+        (RH_HilbertLimit.actualNormalizedMoment N) :=
+  SmollReemanian.BERNSTEIN_ENERGY_ACTUAL_XI N
+
+example :
+    SmollReemanian.coeffEnergy (Finset.range 11)
+      (SmollReemanian.bernsteinLeadingCoeff 10) = (184756 : ℝ) :=
+  SmollReemanian.BERNSTEIN_ENERGY_TEN_LEADING_COEFF
+
+#check SmollReemanian.BERNSTEIN_ENERGY_WINDOW_ACTUAL_TEN

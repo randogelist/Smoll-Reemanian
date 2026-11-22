@@ -39,3 +39,14 @@ import SmollReemanian
 #print axioms SmollReemanian.nativeRH_of_actualFlux
 #print axioms SmollReemanian.finiteSeedAccepted
 #print axioms SmollReemanian.legacyZeroPacketRejected
+
+#print axioms SmollReemanian.affineEnergy_expand
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_GENERAL
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_MIN_NONNEG
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_IFF
+#print axioms SmollReemanian.BERNSTEIN_ONE_MOMENT_AFFINE
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_ONE_MOMENT_AFFINE
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_ACTUAL_MOMENT_PROXY
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_ACTUAL_XI
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_TEN_LEADING_COEFF
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_ACTUAL_TEN

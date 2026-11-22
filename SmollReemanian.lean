@@ -2,3 +2,6 @@ import SmollReemanian.PositiveRealization
 import SmollReemanian.GridCalibration
 import SmollReemanian.FiniteObstruction
 import SmollReemanian.WitnessCaller
+
+import SmollReemanian.BernsteinEnergyWindow
+import SmollReemanian.BernsteinEnergyBridge
