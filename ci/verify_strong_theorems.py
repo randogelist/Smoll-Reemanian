@@ -99,6 +99,8 @@ EXPECTED_TARGETS = [
         "exactCenterTaylorTransport",
         "squareCoordinateLogDerivative",
         "thetaPrimeCoordinateAtOne",
+        "zetaOneZeroFreeOnRadiusThree",
+        "radiusThreeCauchyDerivativeEnvelope",
     )
 ]
 MODULES = [
@@ -109,6 +111,7 @@ MODULES = [
     "SmollReemanian.StrongPNTOnLineMassSaturation",
     "SmollReemanian.StrongPNTSquareLogDerivativeBridge",
     "SmollReemanian.StrongPNTThetaPrimeCoordinate",
+    "SmollReemanian.StrongPNTRadiusThreeDisk",
     "SmollReemanian.StrongTheoremsFinite",
     "SmollReemanian.StrongTheoremsEnergy",
     "SmollReemanian.StrongTheoremsSpectral",
