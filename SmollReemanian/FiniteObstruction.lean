@@ -75,7 +75,7 @@ theorem hypergeomNine_negative_square :
         _ = Polynomial.C (-2 : ℝ) * Polynomial.C (4 / 9 : ℝ) :=
           Polynomial.C_mul
         _ = -(2 : Polynomial ℝ) * Polynomial.C (4 / 9 : ℝ) := by
-          rw [Polynomial.C_neg, Polynomial.C_eq_natCast]
+          rw [Polynomial.C_neg, Polynomial.C_ofNat]
     have hc2 : Polynomial.C (16 / 81 : ℝ) =
         Polynomial.C (4 / 9 : ℝ) ^ 2 := by
       rw [show (16 / 81 : ℝ) = (4 / 9 : ℝ) ^ 2 by norm_num]
