@@ -128,3 +128,4 @@ import SmollReemanian
 #print axioms SmollReemanian.riemannZetaOne_ne_zero_closedBall_three
 #print axioms SmollReemanian.regularizedPrimeLogDerivative_differentiableOn_closedBall_three
 #print axioms SmollReemanian.regularizedPrimeLogDerivative_deriv_bound_radiusThree
+#print axioms SmollReemanian.exists_regularizedPrimeSphereBoundThree
