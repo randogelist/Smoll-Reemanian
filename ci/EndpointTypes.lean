@@ -326,3 +326,13 @@ example (s : Finset ActualPairIndex) (N : ℕ)
         (coneMomentEnclosure s).approximation (coneResidualBound s) N ≤ 1) :
     ActualMomentEnergyWindow N :=
   actualMomentEnergyWindow_of_geometricFiniteRowUpper s N hfit
+
+-- Every finite lower-mass witness gives a scalar majorant for the true
+-- total Bernstein coefficient error, without a zero-completeness input.
+example (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
+    (hlower : ∀ i ∈ s, lower i ≤ (canonicalNode i).re) (N : ℕ) :
+    (∑ j ∈ Finset.range (N + 1),
+      bernsteinMomentError (coneMomentEnclosure s).error N j) ≤
+      finiteMassGeometricRadius s lower *
+        (1 + 2 * finiteMassGeometricRadius s lower) ^ N :=
+  coneBernsteinTotalError_le_finiteMassMajorant s lower hlower N
