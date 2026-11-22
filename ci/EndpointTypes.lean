@@ -208,3 +208,29 @@ example (f : ℕ → ℝ) (N : ℕ) :
           finitePrimeWeightSum (fun k => ArithmeticFunction.vonMangoldt k) n *
             (f n - f (n + 1)) :=
   finiteVonMangoldtAbel f N
+
+-- The actual psi symbol is exactly the cumulative literal von-Mangoldt sum.
+example (N : ℕ) :
+    finitePrimeWeightSum (fun n => ArithmeticFunction.vonMangoldt n) N =
+      Chebyshev.psi (N : ℝ) :=
+  finiteVonMangoldtSum_eq_chebyshevPsi N
+
+-- Finite real Abel summation, with derivative and integrability still visible.
+example (f : ℝ → ℝ) (a b : ℝ)
+    (ha : 0 ≤ a) (hab : a ≤ b)
+    (hdiff : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ f t)
+    (hint : MeasureTheory.IntegrableOn (deriv f) (Set.Icc a b)) :
+    (∑ n ∈ Finset.Ioc ⌊a⌋₊ ⌊b⌋₊,
+      f (n : ℝ) * ArithmeticFunction.vonMangoldt n) =
+      f b * Chebyshev.psi b - f a * Chebyshev.psi a -
+        ∫ t in Set.Ioc a b, deriv f t * Chebyshev.psi t :=
+  literalPrimeAbelInterval f a b ha hab hdiff hint
+
+-- An actual strong-PNT Big-O hypothesis, not a construction, yields the
+-- explicit constants/threshold interface.
+example (c : ℝ) (hc : 0 < c)
+    (hBigO : Asymptotics.IsBigO Filter.atTop
+      (fun x : ℝ => Chebyshev.psi x - x)
+      (fun x : ℝ => x * strongPNTDecay c x)) :
+    Nonempty StrongPNTExplicitBound :=
+  strongPNTExplicitBound_of_bigO c hc hBigO

@@ -1,5 +1,7 @@
 import SmollReemanian.StrongPNTShiftedTaylor
 import Mathlib.NumberTheory.Chebyshev
+import Mathlib.NumberTheory.AbelSummation
+import Mathlib.Analysis.Asymptotics.Defs
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Ring
 
@@ -123,5 +125,83 @@ theorem finiteVonMangoldtAbel (f : ℕ → ℝ) (N : ℕ) :
           (fun k => ArithmeticFunction.vonMangoldt k) n *
             (f n - f (n + 1)) :=
   finiteAbelSum (fun n => ArithmeticFunction.vonMangoldt n) f N
+
+/-- Exact match between the finite von-Mangoldt partial sum and the literal
+Chebyshev summatory function at a natural cutoff. -/
+theorem finiteVonMangoldtSum_eq_chebyshevPsi (N : ℕ) :
+    finitePrimeWeightSum (fun n => ArithmeticFunction.vonMangoldt n) N =
+      Chebyshev.psi (N : ℝ) := by
+  unfold finitePrimeWeightSum
+  rw [Nat.range_succ_eq_Icc_zero, Chebyshev.psi_eq_sum_Icc]
+  simp only [Nat.floor_natCast]
+
+/-- Mathlib's real-variable Abel summation formula for the exact von-Mangoldt
+weights and the literal Chebyshev.psi, on a finite interval. -/
+theorem literalPrimeAbelInterval
+    (f : ℝ → ℝ) (a b : ℝ)
+    (ha : 0 ≤ a) (hab : a ≤ b)
+    (hdiff : ∀ t ∈ Set.Icc a b, DifferentiableAt ℝ f t)
+    (hint : MeasureTheory.IntegrableOn (deriv f) (Set.Icc a b)) :
+    (∑ n ∈ Finset.Ioc ⌊a⌋₊ ⌊b⌋₊,
+      f (n : ℝ) * ArithmeticFunction.vonMangoldt n) =
+      f b * Chebyshev.psi b - f a * Chebyshev.psi a -
+        ∫ t in Set.Ioc a b, deriv f t * Chebyshev.psi t := by
+  simpa only [Chebyshev.psi_eq_sum_Icc] using
+    (sum_mul_eq_sub_sub_integral_mul
+      (c := fun n => ArithmeticFunction.vonMangoldt n)
+      (f := f) ha hab hdiff hint)
+
+/-- Asymptotic strong PNT on the actual psi yields some explicit envelope
+constants and threshold. The Big-O statement is a visible assumption. -/
+theorem strongPNTExplicitBound_of_bigO
+    (c : ℝ) (hc : 0 < c)
+    (hBigO : Asymptotics.IsBigO Filter.atTop
+      (fun x : ℝ => Chebyshev.psi x - x)
+      (fun x : ℝ => x * strongPNTDecay c x)) :
+    Nonempty StrongPNTExplicitBound := by
+  obtain ⟨K, hK, hEventually⟩ :=
+    (Asymptotics.isBigO_iff').mp hBigO
+  obtain ⟨X₀, hX₀⟩ := Filter.eventually_atTop.1 hEventually
+  refine ⟨{
+    amplitude := K
+    rate := c
+    start := max 1 X₀
+    amplitude_nonneg := hK.le
+    rate_pos := hc
+    start_ge_one := le_max_left _ _
+    error_bound := ?_
+  }⟩
+  intro x hx
+  have hX₀x : X₀ ≤ x := (le_max_right 1 X₀).trans hx
+  have h1x : (1 : ℝ) ≤ x := (le_max_left 1 X₀).trans hx
+  have hfactor : 0 ≤ x * strongPNTDecay c x :=
+    mul_nonneg (le_trans (by norm_num : (0 : ℝ) ≤ 1) h1x)
+      (strongPNTDecay_pos c x).le
+  have h := hX₀ x hX₀x
+  simpa only [Real.norm_eq_abs, abs_of_nonneg hfactor] using h
+
+/-- The formal StrongPNT statement in the public PNT project uses precisely
+Chebyshev.psi and the real half-power model. It remains a visible premise
+until compiled with matching source and dependencies. -/
+theorem strongPNTExplicitBound_of_literatureHypothesis
+    (hPNT : ∃ c : ℝ, 0 < c ∧
+      Asymptotics.IsBigO Filter.atTop
+        (fun x : ℝ => Chebyshev.psi x - x)
+        (fun x : ℝ =>
+          x * Real.exp (-c * (Real.log x) ^ ((1 : ℝ) / 2)))) :
+    Nonempty StrongPNTExplicitBound := by
+  rcases hPNT with ⟨c, hc, hBigO⟩
+  have hmodel :
+      (fun x : ℝ =>
+        x * Real.exp (-c * (Real.log x) ^ ((1 : ℝ) / 2))) =
+      (fun x : ℝ => x * strongPNTDecay c x) := by
+    funext x
+    simp only [strongPNTDecay, Real.sqrt_eq_rpow]
+  have hBigO' : Asymptotics.IsBigO Filter.atTop
+      (fun x : ℝ => Chebyshev.psi x - x)
+      (fun x : ℝ => x * strongPNTDecay c x) := by
+    simpa only [hmodel] using hBigO
+  exact strongPNTExplicitBound_of_bigO c hc hBigO'
+
 
 end SmollReemanian

@@ -175,3 +175,27 @@ THIRD UNRESOLVED EDGE:
   uniform Bernstein window contraction and terminating witness
   with check alone implying the successor.
 No unconditional RH claim or candidate admission.
+
+8. DIRECT FORMAL MATHLIB ABEL / BIG-O INTERFACE
+
+At pinned Mathlib db584cd6, Mathlib.NumberTheory.AbelSummation exports
+  sum_mul_eq_sub_sub_integral_mul
+for weighted von-Mangoldt sums over a real interval. Its exact specialization
+replaces the finite Abel surrogate for the passage to real Chebyshev.psi.
+The public PNT source at 3853b4b.. defines
+  noncomputable abbrev ChebyshevPsi x := Chebyshev.psi x
+so there is no mathematical data mismatch in the summatory function.
+
+Pinned Mathlib.Analysis.Asymptotics.Defs exposes
+  Asymptotics.isBigO_iff'
+and Filter.eventually_atTop, yielding amplitude K and threshold X0 from an
+unconditional StrongPNT Big-O theorem with c>0. Porting/authenticating that
+external proof at this repository's Lean 4.33.0 is OPEN.
+
+The published Fiori-Kadiri-Swidinsky explicit bound for x>2:
+  |psi(x)-x| < 9.22106*x*(log x)^(3/2)*exp(-0.8476836 sqrt(log x))
+implies a conservative B-tier parameter triple (K,c,X0)=(1000,0.4,3):
+take t=sqrt(log x), d=0.4476836, and use
+  t^3 exp(-d t) <= 6/d^3;
+  9.22106 * 6 / d^3 < 617 < 1000.
+The published inequality is NOT imported as a Lean theorem here.

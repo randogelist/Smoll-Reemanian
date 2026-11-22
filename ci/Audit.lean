@@ -101,3 +101,8 @@ import SmollReemanian
 #print axioms SmollReemanian.finitePrimeWeightSum_succ
 #print axioms SmollReemanian.finiteAbelSum
 #print axioms SmollReemanian.finiteVonMangoldtAbel
+
+#print axioms SmollReemanian.finiteVonMangoldtSum_eq_chebyshevPsi
+#print axioms SmollReemanian.literalPrimeAbelInterval
+#print axioms SmollReemanian.strongPNTExplicitBound_of_bigO
+#print axioms SmollReemanian.strongPNTExplicitBound_of_literatureHypothesis
