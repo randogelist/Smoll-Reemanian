@@ -131,3 +131,10 @@ import SmollReemanian
 #print axioms SmollReemanian.dualMomentLower_le_dualMomentUpper
 #print axioms SmollReemanian.dualMomentEnclosure
 #print axioms SmollReemanian.nativeRH_of_dualMomentEnclosure_fits
+
+#print axioms SmollReemanian.abs_shift_le_max_endpoints
+#print axioms SmollReemanian.dualEndpointRadius_nonneg
+#print axioms SmollReemanian.dualEndpointRadius_cons_le
+#print axioms SmollReemanian.actualMomentEnergyWindow_of_dualEndpointWindowFit
+#print axioms SmollReemanian.dualEndpointWindowFit_cons
+#print axioms SmollReemanian.nativeRH_of_all_dualEndpointWindowFits
