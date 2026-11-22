@@ -80,3 +80,10 @@ import SmollReemanian
 #print axioms SmollReemanian.theta_hasDerivAt_one
 #print axioms SmollReemanian.actualLogDerivative_one_eq_xiLogDerivative
 #print axioms SmollReemanian.vonMangoldt_logDerivative_threeHalves
+
+#print axioms SmollReemanian.theta_zero_norm_gt_169_div_four
+#print axioms SmollReemanian.theta_zero_dist_one_gt_165_div_four
+#print axioms SmollReemanian.theta_ne_zero_of_dist_one_le
+#print axioms SmollReemanian.actualLogDerivative_analyticAt_of_dist_one_lt
+#print axioms SmollReemanian.actualLogDerivative_analyticOnNhd_ball_one
+#print axioms SmollReemanian.actualLogDerivative_differentiableOn_closedBall_one_two
