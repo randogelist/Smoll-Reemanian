@@ -68,7 +68,9 @@ theorem integrable_polynomial (R : PositiveRealization u) (p : Polynomial ℝ) :
     Integrable (fun x : ℝ => Polynomial.eval x p) R.measure := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
-      simpa only [Polynomial.eval_add, Pi.add_apply] using hp.add hq
+      apply Integrable.congr (hp.add hq)
+      filter_upwards with x
+      simp [Polynomial.eval_add]
   | monomial n c =>
       simpa only [Polynomial.eval_monomial] using
         (integrable_pow R n).const_mul c
