@@ -1,6 +1,6 @@
 import SmollReemanian.StrongPNTRationalRowPacket
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormCast
+import Mathlib.Tactic.NormNum
 
 /-!
 # Proof-free rational mass-and-row checker
