@@ -9,3 +9,4 @@ import SmollReemanian.BernsteinUniformEnergyCriterion
 import SmollReemanian.BernsteinEnergyWindow
 import SmollReemanian.BernsteinMomentBridge
 import SmollReemanian.ActualMomentEnergyWindow
+import SmollReemanian.StrongPNTWindowHarness
