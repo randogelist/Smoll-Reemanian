@@ -39,3 +39,11 @@ import SmollReemanian
 #print axioms SmollReemanian.nativeRH_of_actualFlux
 #print axioms SmollReemanian.finiteSeedAccepted
 #print axioms SmollReemanian.legacyZeroPacketRejected
+
+-- Fresh transitive-axiom evidence for the lead's finite quadratic window.
+#print axioms SmollReemanian.affineEnergy_nonneg
+#print axioms SmollReemanian.coeffEnergy_nonneg
+#print axioms SmollReemanian.affineEnergy_expand
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_GENERAL
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_MIN_NONNEG
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_IFF
