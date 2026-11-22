@@ -150,13 +150,13 @@ theorem finitePrimeWeightedError_abs_le
           |primeChebyshevDiscrepancy L * f L|) +
         |∑ n ∈ Finset.Ico L M,
           primeChebyshevDiscrepancy n * (f n - f (n + 1))| :=
-      add_le_add_right (abs_sub _ _) _
+      add_le_add_left (abs_sub _ _) _
     _ ≤ |primeChebyshevDiscrepancy M| * |f M| +
         |primeChebyshevDiscrepancy L| * |f L| +
         ∑ n ∈ Finset.Ico L M,
           |primeChebyshevDiscrepancy n| * |f n - f (n + 1)| := by
       simpa only [abs_mul] using
-        (add_le_add_left hsum
+        (add_le_add_right hsum
           (|primeChebyshevDiscrepancy M * f M| +
             |primeChebyshevDiscrepancy L * f L|))
 
