@@ -1,13 +1,17 @@
 import SmollReemanian.StrongPNTSpectralEnclosure
 import SmollReemanian.StrongPNTConePrefix
 import SmollReemanian.StrongPNTDualEnvelopes
+import SmollReemanian.StrongPNTDualWindowFit
+import SmollReemanian.StrongPNTOnLineMassSaturation
 
 /-!
 # Stable spectral-prefix and dual-envelope theorem batch
 
 This facade groups the exact finite-plus-tail identities, W9 cone enclosure,
-and monotone dual-envelope construction.  It does not construct an effective
-zero enumeration or a uniform post-W9 fit.
+monotone dual-envelope construction, refinement-stable endpoint windows, and
+the conditional cofinal on-line mass route.  It does not construct an
+effective zero enumeration, an all-order post-W9 fit, or a cofinal mass
+generator.
 
 Only source-matched external CI may compile and audit these declarations.
 Local Lean and Lake execution remain forbidden.
@@ -126,6 +130,27 @@ theorem dualEnvelopeFitsGiveRH
       StrongPNTAllWindowFits (dualMomentEnclosure snapshots)) :
     _root_.RiemannHypothesis :=
   nativeRH_of_dualMomentEnclosure_fits snapshots hfits
+
+/-- A single dual-endpoint fit gives the exact actual Bernstein window. -/
+theorem dualEndpointFitGivesEnergyWindow
+    (snapshots : List (Finset ActualPairIndex)) (N : ℕ)
+    (hfit : DualEndpointWindowFit snapshots N) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_dualEndpointWindowFit snapshots N hfit
+
+/-- Dual-endpoint fits at every post-W9 degree close literal native RH. -/
+theorem allDualEndpointFitsGiveRH
+    (snapshots : List (Finset ActualPairIndex))
+    (hfits : ∀ N : ℕ, 10 ≤ N → DualEndpointWindowFit snapshots N) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_all_dualEndpointWindowFits snapshots hfits
+
+/-- Cofinal finite mass carried by independently certified on-line nodes
+closes literal native RH. The cofinal generator remains an explicit premise. -/
+theorem cofinalOnLineMassGivesRH
+    (h : CofinalOnLineCanonicalMass) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinalOnLineCanonicalMass h
 
 end Spectral
 end StrongTheorems
