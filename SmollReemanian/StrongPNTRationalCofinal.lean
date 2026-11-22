@@ -14,7 +14,7 @@ criterion. The all-order cofinal generator is a semantic hypothesis,
 NOT a constructed algorithm or a globally accepted RH witness.
 
 A closed degree-zero smoke packet below verifies that the raw Boolean
-is genuinely reducible with Lean's decide tactic. It is only a finite
+is certified by exact rational normalization. It is only a finite
 arithmetic exercise and not a global RH candidate.
 
 No local Lean/Lake execution or local kernel audits; CI only.
@@ -67,7 +67,7 @@ def arithmeticZeroPacket : RationalMassPacket where
       target := 2 }
   massLower := 0
 
-/-- Force native finite rational evaluation, not a nonterminating
+/-- Force exact finite rational verification, not a nonterminating
 semantic checker. No RH claim follows from this finite result. -/
 theorem arithmeticZeroPacket_check :
     arithmeticZeroPacket.check = true := by
