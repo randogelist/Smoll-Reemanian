@@ -14,3 +14,4 @@ import SmollReemanian.StrongPNTTelescoping
 import SmollReemanian.StrongPNTSpectralEnclosure
 import SmollReemanian.StrongPNTConePrefix
 import SmollReemanian.StrongPNTConeSchedule
+import SmollReemanian.StrongPNTDualEnvelopes
