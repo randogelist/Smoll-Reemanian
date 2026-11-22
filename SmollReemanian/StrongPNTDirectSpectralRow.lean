@@ -73,9 +73,22 @@ theorem bernsteinWeight_rePower_eq_spectralTerm_re
     apply Finset.sum_congr rfl
     intro r hr
     rw [hneg r]
-    simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-      mul_zero, sub_zero, zero_mul]
-    ring
+    have hscalar :
+        (Nat.choose N j : ℂ) * (((-1 : ℝ) ^ r) : ℂ) *
+            (Nat.choose (N - j) r : ℂ) =
+          (((Nat.choose N j : ℝ) * (-1 : ℝ) ^ r *
+            (Nat.choose (N - j) r : ℝ) : ℝ) : ℂ) := by
+      apply Complex.ext <;> simp <;> ring
+    calc
+      ((Nat.choose N j : ℂ) * (((-1 : ℝ) ^ r) : ℂ) *
+          (Nat.choose (N - j) r : ℂ) * z ^ (j + r + 1)).re =
+        ((((Nat.choose N j : ℝ) * (-1 : ℝ) ^ r *
+          (Nat.choose (N - j) r : ℝ) : ℝ) : ℂ) *
+            z ^ (j + r + 1)).re := by rw [hscalar]
+      _ = (Nat.choose N j : ℝ) * (-1 : ℝ) ^ r *
+            (Nat.choose (N - j) r : ℝ) *
+              (z ^ (j + r + 1)).re := by
+        simp
   unfold bernsteinWeight
   rw [Finset.mul_sum]
   simpa [mul_assoc, mul_comm, mul_left_comm] using hreal.symm
