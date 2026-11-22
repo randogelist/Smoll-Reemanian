@@ -342,3 +342,14 @@ example (h : CofinalNearOne actualVariation) :
 example (h : CofinalGeometricSpectralSqueeze) :
     _root_.RiemannHypothesis :=
   nativeRH_of_cofinalGeometricSpectralSqueeze h
+
+-- Literal actual xi Bernstein variation, with actual node lower mass input
+-- and a finite nominal row envelope. The all-order generator is visible.
+example (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
+    (hlower : ∀ i ∈ s, lower i ≤ (canonicalNode i).re) (N : ℕ) :
+    actualVariation N ≤ finiteMassNominalRowUpper s lower N :=
+  actualVariation_le_finiteMassNominalRowUpper s lower hlower N
+
+example (h : CofinalFiniteMassSpectralSqueeze) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinalFiniteMassSpectralSqueeze h
