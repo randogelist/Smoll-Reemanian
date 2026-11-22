@@ -1,0 +1,62 @@
+import SmollReemanian.StrongPNTZeroScaleHeight
+import SmollReemanian.StrongPNTCauchyEnvelope
+import SmollReemanian.StrongPNTRegularizedCenterTransport
+
+/-!
+# Small analytic strong-theorem endpoints
+
+This module gives the compact runner a stable surface for three externally
+verified analytic micro-goals:
+
+* the quantitative W9 exclusion radius for the actual squared zero scale;
+* its inverse-scale consequence;
+* the conditional Cauchy derivative envelope at `s = 3/2`;
+* exact all-order Taylor transport from `s = 3/2` to `s = 1/2`.
+
+The Cauchy endpoint retains its explicit boundary-sphere premise.  None of
+these endpoints supplies Bernstein contraction or an RH witness.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+namespace SmollReemanian
+namespace StrongTheorems
+namespace Analytic
+
+open AngularMaster RH_HilbertLimit
+
+/-- The W9 height gap puts every actual squared pullback scale outside
+`169 / 4`. -/
+theorem zeroScaleOutsideW9Radius (i : ActualPairIndex) :
+    (169 / 4 : ℝ) < ‖actualComplexScale i‖ :=
+  actualComplexScale_norm_gt_169_div_4 i
+
+/-- The same W9 gap gives the uniform inverse-scale radius `4 / 169`. -/
+theorem inverseZeroScaleBound (i : ActualPairIndex) :
+    ‖(actualComplexScale i)⁻¹‖ < (4 / 169 : ℝ) :=
+  actualComplexScale_inv_norm_lt_4_div_169 i
+
+/-- A supplied boundary-sphere norm bound gives an explicit all-order
+Cauchy estimate at the prime anchor `s = 3/2`. -/
+theorem cauchyDerivativeEnvelope
+    (C : ℝ) (hC : RegularizedPrimeSphereBound C) (n : ℕ) :
+    ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
+      n.factorial * C / (4 / 3 : ℝ) ^ n :=
+  regularizedPrimeLogDerivative_deriv_bound_of_sphereBound C hC n
+
+/-- Exact all-order Taylor transport from the prime anchor `s = 3/2` to the
+critical-center point `s = 1/2`. -/
+theorem exactCenterTaylorTransport (n : ℕ) :
+    HasSum
+      (fun m : ℕ =>
+        (m.factorial : ℂ)⁻¹ *
+          ((-1 : ℂ) ^ m *
+            iteratedDeriv (m + n)
+              regularizedPrimeLogDerivative (3 / 2 : ℂ)))
+      (iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)) :=
+  regularizedPrimeLogDerivative_centerTaylor_hasSum n
+
+end Analytic
+end StrongTheorems
+end SmollReemanian
