@@ -88,7 +88,7 @@ import SmollReemanian
 #print axioms SmollReemanian.StrongPNTTailPacket.rejectedZeroDenominator_check
 
 #print axioms SmollReemanian.StrongPNTSpectralTailData.tail_summable
-#print axioms SmollReemanian.StrongPNTSpectralTailData.prefix_add_tail_eq_actualMoment
+#print axioms SmollReemanian.StrongPNTSpectralTailData.included_add_tail_eq_actualMoment
 #print axioms SmollReemanian.StrongPNTSpectralTailData.actualMoment_sub_approximation_eq_tail_re
 #print axioms SmollReemanian.StrongPNTSpectralTailData.tail_term_norm_le
 #print axioms SmollReemanian.StrongPNTSpectralTailData.tail_norm_le
