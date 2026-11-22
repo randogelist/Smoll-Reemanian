@@ -73,7 +73,7 @@ theorem hypergeomNine_negative_square :
         Polynomial.C (4 / 9 : ℝ) ^ 2 := by
       rw [show (16 / 81 : ℝ) = (4 / 9 : ℝ) ^ 2 by norm_num]
       simp
-    simp only [← Polynomial.C_mul_X_pow_eq_monomial, map_one]
+    simp only [← Polynomial.C_mul_X_pow_eq_monomial, map_one, Polynomial.C_ofNat]
     rw [hc1, hc2]
     ring
   rw [hpoly]
@@ -84,7 +84,7 @@ theorem hypergeomNine_negative_square :
 theorem hypergeomNine_no_positiveRealization :
     ¬ Nonempty (PositiveRealization hypergeomNine) := by
   rintro ⟨R⟩
-  have h := R.mean_square_le_second
+  have h := PositiveRealization.mean_square_le_second R
   norm_num [hypergeomNine] at h
 
 /-- Finite Bernstein-row positivity does not imply a global positive realization. -/
