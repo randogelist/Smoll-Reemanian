@@ -1,3 +1,4 @@
+import SmollReemanian.StrongPNTGeometricCofinal
 import SmollReemanian.StrongPNTMassGeometric
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -67,7 +68,7 @@ theorem check_arithmetic (C : RationalRowPacket)
       C.nominal.size = C.degree + 1 ∧
       C.radius.size = C.degree + 1 ∧
       C.rowUpper + C.tail ≤ C.target :=
-    of_decide_true hcheck
+    of_decide_eq_true hcheck
   exact h.2.2
 
 /-- The semantic nominal-row validation: the finite rational radii
