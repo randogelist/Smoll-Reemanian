@@ -82,7 +82,8 @@ theorem regularizedPrimeLogDerivative_iteratedDeriv_differentiableOn_ball
       (Metric.ball (3 / 2 : ℂ) (5 / 4 : ℝ)) := by
   have h :=
     regularizedPrimeLogDerivative_analyticOnNhd_ball_threeHalves
-  exact (h.iterated_deriv n).differentiableOn
+  simpa only [iteratedDeriv_eq_iterate] using
+    (h.iterated_deriv n).differentiableOn
 
 /-- Exact Taylor transport, retaining Mathlib's native scalar-action form. -/
 theorem regularizedPrimeLogDerivative_centerTaylor_hasSum_raw
