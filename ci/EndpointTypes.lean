@@ -305,3 +305,17 @@ example (snapshots : List (Finset ActualPairIndex))
     (hfits : ∀ N : ℕ, 10 ≤ N → DualEndpointWindowFit snapshots N) :
     _root_.RiemannHypothesis :=
   nativeRH_of_all_dualEndpointWindowFits snapshots hfits
+
+-- Finite node lower-mass input bounds the entire omitted spectral tail.
+example (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
+    (h : ∀ i ∈ s, lower i ≤ (canonicalNode i).re) :
+    coneResidualBound s ≤
+      (85 / 84 : ℝ) * (1 - ∑ i ∈ s, lower i) :=
+  coneResidualBound_le_of_finiteLowerMass s lower h
+
+example (s : Finset ActualPairIndex) (lower : ActualPairIndex → ℝ)
+    (h : ∀ i ∈ s, lower i ≤ (canonicalNode i).re) (N : ℕ) :
+    |actualNormalizedMoment N -
+      (coneMomentEnclosure s).approximation N| ≤
+       ((85 / 84 : ℝ) * (1 - ∑ i ∈ s, lower i)) ^ (N + 1) :=
+  coneMomentError_le_of_finiteLowerMass s lower h N
