@@ -145,3 +145,7 @@ import SmollReemanian
 #print axioms SmollReemanian.coneMomentEnclosure_error_eq_geometric
 #print axioms SmollReemanian.actualBernsteinEnergy_le_geometricFiniteRowEnergyUpper
 #print axioms SmollReemanian.actualMomentEnergyWindow_of_geometricFiniteRowUpper
+
+#print axioms SmollReemanian.bernsteinWeight_rePower_eq_spectralTerm_re
+#print axioms SmollReemanian.bernsteinWeight_sum_momentSequences
+#print axioms SmollReemanian.coneFiniteSpectralRow_eq_directTerms
