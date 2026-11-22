@@ -31,6 +31,7 @@ import SmollReemanian.StrongPNTShiftedTaylor
 import SmollReemanian.StrongPNTTaylorContracts
 import SmollReemanian.StrongPNTShiftedCauchy
 import SmollReemanian.StrongPNTShiftedTaylorRemainder
+import SmollReemanian.StrongPNTZeroScaleHeight
 import SmollReemanian.StrongPNTPrimeAbelEnvelope
 import SmollReemanian.StrongPNTDiscreteTail
 import SmollReemanian.StrongPNTPrimeDerivatives
