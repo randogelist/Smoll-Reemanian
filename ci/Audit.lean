@@ -121,3 +121,13 @@ import SmollReemanian
 #print axioms SmollReemanian.StrongPNTConeSchedule.upper_eq_enclosure_upper
 #print axioms SmollReemanian.StrongPNTConeSchedule.nativeRH_of_telescoping
 #print axioms SmollReemanian.StrongPNTConeSchedule.nativeRH_of_allWindowFits
+
+#print axioms SmollReemanian.coneMomentLowerBound_le_actual
+#print axioms SmollReemanian.actual_le_coneMomentUpperBound
+#print axioms SmollReemanian.dualMomentLower_le_actual
+#print axioms SmollReemanian.actual_le_dualMomentUpper
+#print axioms SmollReemanian.dualMomentLower_le_cons
+#print axioms SmollReemanian.dualMomentUpper_cons_le
+#print axioms SmollReemanian.dualMomentLower_le_dualMomentUpper
+#print axioms SmollReemanian.dualMomentEnclosure
+#print axioms SmollReemanian.nativeRH_of_dualMomentEnclosure_fits
