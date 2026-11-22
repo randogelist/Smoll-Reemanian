@@ -1,0 +1,107 @@
+SMOLL-REEMANIAN — EXACT DEGREE-TEN ENERGY PRESIEVE
+Status: B-TIER MATHEMATICAL DERIVATION; no actual-moment numerical certification.
+Branch: codex/lead-bernstein-energy-window
+Date: 2026-11-22
+
+0. SCOPE
+   This is a direct supporting derivation for the lead's
+   BERNSTEIN_ENERGY_WINDOW_GENERAL / DYADIC_BERNSTEIN_ENVELOPE_IMPLIES_RH
+   route. It does not assume RH or claim that any actual xi moment satisfies
+   a proposed energy cap. It supplies the exact finite algebra at N=10.
+
+1. MOMENT SETUP
+   Let u_0=1 be the actual normalized xi moment zero, and leave u_1,...,u_10
+   as their literal values (no surrogate or guessed moments).
+
+   B_{N,j}(u) = binom(N,j) * sum_{r=0}^{N-j}
+                   (-1)^r binom(N-j,r) u_{j+r}.
+
+   For N>=1, replace u_N by a real variable t. Put
+      A_{N,j} = B_{N,j} with u_N replaced by 0;
+      c_{N,j} = (-1)^(N-j)*binom(N,j).
+   Then B_{N,j}(t)=A_{N,j}+c_{N,j}t for all 0<=j<=N.
+
+2. QUADRATIC ENERGY
+      E_N(t) = sum_{j=0}^N (A_{N,j}+c_{N,j}t)^2
+             = T_N + 2 D_N t + S_N t^2,
+      T_N = sum_j A_{N,j}^2,
+      D_N = sum_j A_{N,j}c_{N,j},
+      S_N = sum_j c_{N,j}^2 = binom(2N,N).
+
+   Completion of squares:
+      E_N(t) = (T_N-D_N^2/S_N) + S_N*(t+D_N/S_N)^2.
+   This is a positive quadratic form in t with unique minimizer -D_N/S_N.
+
+3. CLOSED FORM FOR THE CROSS COEFFICIENT
+   For k<N, the coefficient of u_k in D_N is
+     d_{N,k}
+     = sum_{j=0}^k c_{N,j} binom(N,j)
+                          (-1)^(k-j) binom(N-j,k-j)
+     = (-1)^(N+k) * binom(N,k) *
+         sum_{j=0}^k binom(N,j) binom(k,j)
+     = (-1)^(N+k) binom(N,k) binom(N+k,k).
+   The second equality uses
+     binom(N,j)binom(N-j,k-j)=binom(N,k)binom(k,j).
+   The third is Vandermonde's identity.
+   Therefore
+     D_N = sum_{k=0}^{N-1}
+           (-1)^(N+k) binom(N,k) binom(N+k,k) u_k.
+   This is an exact linear functional of the PREVIOUS moments.
+
+4. SPECIALIZATION N=10
+      S_10 = binom(20,10) = 184756.
+      D_10 = u_0 - 110 u_1 + 2970 u_2 - 34320 u_3
+             + 210210 u_4 - 756756 u_5 + 1681680 u_6
+             - 2333760 u_7 + 1969110 u_8 - 923780 u_9.
+
+   Define
+      T_10 = sum_{k,l=0}^9 (-1)^(k+l) binom(10,k) binom(10,l)
+                                     binom(k+l,k) u_k u_l.
+   Then
+      E_10(t) = 184756 t^2 + 2 D_10 t + T_10,
+      t_* = -D_10/184756,
+      E_10^min = T_10 - D_10^2/184756 >= 0.
+
+   For any proposed cap M, the feasible moment window is:
+      M >= E_10^min, and
+      |t + D_10/184756| <= sqrt((M-E_10^min)/184756).
+
+   Actual admissibility requires t = u_10, not merely a nonempty interval.
+
+5. EXAMPLE — NOT ACTUAL XI
+   For the abstract hypergeomNine prefix u_0=1, u_1=4/9, u_2=1/6,
+   u_3=1/21, u_4=1/126 and u_5,...,u_9=0, exact arithmetic gives
+      D_10=30313/63,
+      T_10=30313/7938,
+      E_10(t)=184756*t^2+(60626/63)*t+30313/7938.
+   The minimizing t is -30313/11639628.
+   This is a rational sanity check, NOT a candidate actual xi moment.
+   The abstract prefix is already known to have negative ordinary variance.
+
+6. REQUIRED A-TIER ENDPOINTS
+   BERNSTEIN_ONE_MOMENT_AFFINE:
+     exact difference of moment sequences at degree N.
+   BINOMIAL_COEFFICIENT_NORM_VANDERMONDE:
+     sum_j binom(N,j)^2 = binom(2N,N).
+   CROSS_COEFFICIENT_CLOSED_FORM:
+     D_N = sum_{k<N} (-1)^(N+k)binom(N,k)binom(N+k,k)*u_k.
+   BERNSTEIN_ENERGY_WINDOW_ACTUAL_TEN:
+     exact formula with u_k = actualNormalizedMoment k.
+   Each has a concrete proof plan via finite binomial identities and
+   polynomial ring simplification. NONE is currently externally verified.
+
+7. NEXT ACTUAL ANALYTIC QUESTION
+   Can an independently established xi/theta spectral estimate locate
+     actualNormalizedMoment 10
+   inside a cap M associated with a uniform dyadic-envelope strategy?
+   An arbitrary finite energy cap need not be necessary for RH; a rejected
+   overly strong cap is not a disproof of RH.
+   Single-degree N=10 feasibility is a PRESIEVE, never a uniform conclusion.
+
+   Uniform target (still OPEN):
+      E_{2^(k+1)} <= exp(C*sqrt(2^k))*E_{2^k} for every k>=k0,
+      with C finite, independent of k.
+   Along with the Cauchy-Schwarz variation bound and HVR, this would imply RH.
+   No unconditional proof of this estimate is presently supplied.
+
+POLICY: No local Lean/Lake, no local kernel audit, no custom axioms, no RH signal.
