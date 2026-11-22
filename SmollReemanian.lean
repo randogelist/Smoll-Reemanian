@@ -15,3 +15,4 @@ import SmollReemanian.StrongPNTSpectralEnclosure
 import SmollReemanian.StrongPNTConePrefix
 import SmollReemanian.StrongPNTConeSchedule
 import SmollReemanian.StrongPNTDualEnvelopes
+import SmollReemanian.StrongPNTDualWindowFit
