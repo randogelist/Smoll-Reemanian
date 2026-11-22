@@ -278,3 +278,30 @@ example (snapshots : List (Finset ActualPairIndex))
     (hfits : StrongPNTAllWindowFits (dualMomentEnclosure snapshots)) :
     _root_.RiemannHypothesis :=
   nativeRH_of_dualMomentEnclosure_fits snapshots hfits
+
+-- Exact support contracts for refinement-stable dual Bernstein endpoint fits.
+example (a x b c : ℝ) (hax : a ≤ x) (hxb : x ≤ b) :
+    |x + c| ≤ max (|a + c|) (|b + c|) :=
+  abs_shift_le_max_endpoints a x b c hax hxb
+
+example (snapshots : List (Finset ActualPairIndex))
+    (s : Finset ActualPairIndex) (N : ℕ) :
+    dualEndpointRadius (s :: snapshots) N ≤
+      dualEndpointRadius snapshots N :=
+  dualEndpointRadius_cons_le snapshots s N
+
+example (snapshots : List (Finset ActualPairIndex)) (N : ℕ)
+    (hfit : DualEndpointWindowFit snapshots N) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_dualEndpointWindowFit snapshots N hfit
+
+example (snapshots : List (Finset ActualPairIndex))
+    (s : Finset ActualPairIndex) (N : ℕ)
+    (hfit : DualEndpointWindowFit snapshots N) :
+    DualEndpointWindowFit (s :: snapshots) N :=
+  dualEndpointWindowFit_cons snapshots s N hfit
+
+example (snapshots : List (Finset ActualPairIndex))
+    (hfits : ∀ N : ℕ, 10 ≤ N → DualEndpointWindowFit snapshots N) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_all_dualEndpointWindowFits snapshots hfits
