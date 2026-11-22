@@ -106,3 +106,9 @@ import SmollReemanian
 #print axioms SmollReemanian.literalPrimeAbelInterval
 #print axioms SmollReemanian.strongPNTExplicitBound_of_bigO
 #print axioms SmollReemanian.strongPNTExplicitBound_of_literatureHypothesis
+#print axioms SmollReemanian.positiveUnitMassThrough
+#print axioms SmollReemanian.primeCenteredPartialSum
+#print axioms SmollReemanian.primeChebyshevDiscrepancy_succ
+#print axioms SmollReemanian.finitePrimeCenteredAbelIoc
+#print axioms SmollReemanian.finitePrimeWeightedErrorIoc
+#print axioms SmollReemanian.primeChebyshevDiscrepancy_le_frozen

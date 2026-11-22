@@ -234,3 +234,27 @@ example (c : ℝ) (hc : 0 < c)
       (fun x : ℝ => x * strongPNTDecay c x)) :
     Nonempty StrongPNTExplicitBound :=
   strongPNTExplicitBound_of_bigO c hc hBigO
+
+-- Exact finite integer-centered prime discrepancy:
+example (N : ℕ) :
+    finitePrimeWeightSum primeCenteredCoefficient N =
+      primeChebyshevDiscrepancy N :=
+  primeCenteredPartialSum N
+
+-- Exact finite interval sum-minus-main-term, no PNT hypothesis.
+example (f : ℕ → ℝ) (L M : ℕ) (hLM : L ≤ M) :
+    (∑ n ∈ Finset.Ioc L M,
+      ArithmeticFunction.vonMangoldt n * f n) -
+    (∑ n ∈ Finset.Ioc L M, f n) =
+      primeChebyshevDiscrepancy M * f M -
+      primeChebyshevDiscrepancy L * f L +
+      ∑ n ∈ Finset.Ico L M,
+        primeChebyshevDiscrepancy n * (f n - f (n + 1)) :=
+  finitePrimeWeightedErrorIoc f L M hLM
+
+-- The strong-PNT estimate is visible as explicit data, not an added axiom.
+example (D : StrongPNTExplicitBound) (X : ℝ) (N : ℕ)
+    (hstart : D.start ≤ X) (hXN : X ≤ (N : ℝ)) :
+    |primeChebyshevDiscrepancy N| ≤
+      (D.amplitude * strongPNTDecay D.rate X) * (N : ℝ) :=
+  primeChebyshevDiscrepancy_le_frozen D X N hstart hXN

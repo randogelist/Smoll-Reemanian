@@ -199,3 +199,24 @@ take t=sqrt(log x), d=0.4476836, and use
   t^3 exp(-d t) <= 6/d^3;
   9.22106 * 6 / d^3 < 617 < 1000.
 The published inequality is NOT imported as a Lean theorem here.
+
+9. FINITE DISCREPANCY TAIL (EXACT ARITHMETIC LAYER)
+
+For any L<=M, weight f:Nat->Real, define
+  a(n) = Lambda(n) - (if n=0 then 0 else 1),
+  R(n) = Chebyshev.psi(n)-n.
+Then sum_{k=0}^n a(k)=R(n). Consequently
+  sum_{L<n<=M} (Lambda(n)-1) f(n)
+  = R(M) f(M)-R(L) f(L)
+    + sum_{L<=n<M} R(n) (f(n)-f(n+1)).
+This finite exact identity is unconditional; all terms are finite.
+Mathlib's real Chebyshev.psi matches the formal strong-PNT project.
+
+Given explicit PNT data D and X>=D.start, for all n>=X:
+  |R(n)| <= [D.amplitude*strongPNTDecay D.rate X]*n.
+The exact finite identity plus monotone weights and a geometric/integral
+bound on the discrete derivatives is the remaining quantitative step to the
+uniform cutoff-tail estimate.
+
+No infinite endpoint, weighted logarithmic tail, completed-xi derivative
+bound, Bernstein contraction, or accepted native RH is claimed.
