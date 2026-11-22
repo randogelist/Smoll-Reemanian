@@ -47,3 +47,11 @@ import SmollReemanian
 #print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_GENERAL
 #print axioms SmollReemanian.BERNSTEIN_ENERGY_MIN_NONNEG
 #print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_IFF
+
+-- Standard-only transitive axiom check for the exact Nth-moment bridge.
+#print axioms SmollReemanian.bernsteinWeight_overwriteNth
+#print axioms SmollReemanian.bernsteinQuadraticEnergy_overwriteNth
+#print axioms SmollReemanian.bernsteinLeadingCoeff_energy_pos
+#print axioms SmollReemanian.bernsteinQuadraticEnergy_eq_proxy
+#print axioms SmollReemanian.BERNSTEIN_NTH_MOMENT_ENERGY_IDENTITY
+#print axioms SmollReemanian.BERNSTEIN_NTH_MOMENT_WINDOW_IFF
