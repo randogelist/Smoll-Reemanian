@@ -258,3 +258,29 @@ example (D : StrongPNTExplicitBound) (X : ℝ) (N : ℕ)
     |primeChebyshevDiscrepancy N| ≤
       (D.amplitude * strongPNTDecay D.rate X) * (N : ℝ) :=
   primeChebyshevDiscrepancy_le_frozen D X N hstart hXN
+
+-- The finite absolute discrepancy bound is unconditional.
+example (f : ℕ → ℝ) (L M : ℕ) (hLM : L ≤ M) :
+    |(∑ n ∈ Finset.Ioc L M,
+      ArithmeticFunction.vonMangoldt n * f n) -
+      (∑ n ∈ Finset.Ioc L M, f n)| ≤
+      |primeChebyshevDiscrepancy M| * |f M| +
+      |primeChebyshevDiscrepancy L| * |f L| +
+      ∑ n ∈ Finset.Ico L M,
+        |primeChebyshevDiscrepancy n| * |f n - f (n + 1)| :=
+  finitePrimeWeightedError_abs_le f L M hLM
+
+-- The quantitative strong-PNT error constant is an explicit hypothesis.
+example (D : StrongPNTExplicitBound) (X : ℝ)
+    (L M : ℕ) (f : ℕ → ℝ)
+    (hstart : D.start ≤ X) (hXL : X ≤ (L : ℝ))
+    (hLM : L ≤ M) :
+    |(∑ n ∈ Finset.Ioc L M,
+      ArithmeticFunction.vonMangoldt n * f n) -
+      (∑ n ∈ Finset.Ioc L M, f n)| ≤
+      ((D.amplitude * strongPNTDecay D.rate X) * (M : ℝ)) * |f M| +
+      ((D.amplitude * strongPNTDecay D.rate X) * (L : ℝ)) * |f L| +
+      ∑ n ∈ Finset.Ico L M,
+        ((D.amplitude * strongPNTDecay D.rate X) * (n : ℝ)) *
+          |f n - f (n + 1)| :=
+  finitePrimeWeightedError_le_strongPNT D X L M f hstart hXL hLM

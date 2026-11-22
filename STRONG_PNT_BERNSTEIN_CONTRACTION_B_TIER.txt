@@ -220,3 +220,23 @@ uniform cutoff-tail estimate.
 
 No infinite endpoint, weighted logarithmic tail, completed-xi derivative
 bound, Bernstein contraction, or accepted native RH is claimed.
+
+10. FINITE STRONG-PNT WEIGHTED ERROR BOUND
+
+Put B(X)=K*exp(-c sqrt(log X)), with x>=X>=max(1,X0).
+Given L<=M, L>=X, any f:Nat->Real, the exact finite Abel
+discrepancy and triangle inequality give
+  |sum_{L<n<=M} Lambda(n)*f(n) - sum_{L<n<=M} f(n)|
+  <= B(X)*M*|f(M)| + B(X)*L*|f(L)|
+     +sum_{L<=n<M} B(X)*n*|f(n)-f(n+1)|.
+All sums finite; no monotonicity of f required.
+This inequality is an explicit conditional output of the Chebyshev
+strong-PNT bound, which is still unconstructed in pinned Lean.
+
+For f(n)=n^(-3/2)(log n)^k, prove the remaining derivative-variation
+integral comparison with cutoff log X >=2k, then obtain the
+k-th derivative prime tail. The finite integer main term
+sum_{n>X}f(n) also needs a separate comparison to the integral J_k(X).
+
+Neither infinite tail passage nor moment-centered Taylor enclosure nor
+Bernstein contraction is proved by the finite error inequality.

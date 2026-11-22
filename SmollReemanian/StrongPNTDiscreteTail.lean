@@ -114,4 +114,92 @@ theorem primeChebyshevDiscrepancy_le_frozen
       (D.amplitude * strongPNTDecay D.rate X) * (N : ℝ) := by
   exact D.error_le_frozen X (N : ℝ) hstart hXN
 
+/-- An unconditional finite absolute-value bound following from the exact
+Chebyshev discrepancy identity, for any real weight f. -/
+theorem finitePrimeWeightedError_abs_le
+    (f : ℕ → ℝ) (L M : ℕ) (hLM : L ≤ M) :
+    |(∑ n ∈ Finset.Ioc L M,
+       ArithmeticFunction.vonMangoldt n * f n) -
+     (∑ n ∈ Finset.Ioc L M, f n)| ≤
+      |primeChebyshevDiscrepancy M| * |f M| +
+      |primeChebyshevDiscrepancy L| * |f L| +
+      ∑ n ∈ Finset.Ico L M,
+        |primeChebyshevDiscrepancy n| * |f n - f (n + 1)| := by
+  have hsum :
+      |∑ n ∈ Finset.Ico L M,
+          primeChebyshevDiscrepancy n * (f n - f (n + 1))| ≤
+        ∑ n ∈ Finset.Ico L M,
+          |primeChebyshevDiscrepancy n| * |f n - f (n + 1)| := by
+    calc
+      _ ≤ ∑ n ∈ Finset.Ico L M,
+          |primeChebyshevDiscrepancy n * (f n - f (n + 1))| :=
+        Finset.abs_sum_le_sum_abs _ _
+      _ = _ := by simp only [abs_mul]
+  rw [finitePrimeWeightedErrorIoc f L M hLM]
+  calc
+    |primeChebyshevDiscrepancy M * f M -
+      primeChebyshevDiscrepancy L * f L +
+      ∑ n ∈ Finset.Ico L M,
+        primeChebyshevDiscrepancy n * (f n - f (n + 1))| ≤
+        |primeChebyshevDiscrepancy M * f M -
+          primeChebyshevDiscrepancy L * f L| +
+        |∑ n ∈ Finset.Ico L M,
+          primeChebyshevDiscrepancy n * (f n - f (n + 1))| :=
+      abs_add_le _ _
+    _ ≤ (|primeChebyshevDiscrepancy M * f M| +
+          |primeChebyshevDiscrepancy L * f L|) +
+        |∑ n ∈ Finset.Ico L M,
+          primeChebyshevDiscrepancy n * (f n - f (n + 1))| :=
+      add_le_add_right (abs_sub _ _) _
+    _ ≤ |primeChebyshevDiscrepancy M| * |f M| +
+        |primeChebyshevDiscrepancy L| * |f L| +
+        ∑ n ∈ Finset.Ico L M,
+          |primeChebyshevDiscrepancy n| * |f n - f (n + 1)| := by
+      simpa only [abs_mul] using
+        (add_le_add_left hsum
+          (|primeChebyshevDiscrepancy M * f M| +
+            |primeChebyshevDiscrepancy L * f L|))
+
+/-- Quantitative strong-PNT Abel bound at every finite cutoff:
+the PNT estimate is an EXPLICIT semantic premise, not checked finite data. -/
+theorem finitePrimeWeightedError_le_strongPNT
+    (D : StrongPNTExplicitBound) (X : ℝ)
+    (L M : ℕ) (f : ℕ → ℝ)
+    (hstart : D.start ≤ X) (hXL : X ≤ (L : ℝ))
+    (hLM : L ≤ M) :
+    |(∑ n ∈ Finset.Ioc L M,
+       ArithmeticFunction.vonMangoldt n * f n) -
+     (∑ n ∈ Finset.Ioc L M, f n)| ≤
+      ((D.amplitude * strongPNTDecay D.rate X) * (M : ℝ)) * |f M| +
+      ((D.amplitude * strongPNTDecay D.rate X) * (L : ℝ)) * |f L| +
+      ∑ n ∈ Finset.Ico L M,
+        ((D.amplitude * strongPNTDecay D.rate X) * (n : ℝ)) *
+          |f n - f (n + 1)| := by
+  have hR (n : ℕ) (hn : L ≤ n) :
+      |primeChebyshevDiscrepancy n| ≤
+        (D.amplitude * strongPNTDecay D.rate X) * (n : ℝ) := by
+    have hx : X ≤ (n : ℝ) :=
+      hXL.trans (Nat.cast_le.mpr hn)
+    exact primeChebyshevDiscrepancy_le_frozen D X n hstart hx
+  have hM :=
+    mul_le_mul_of_nonneg_right
+      (hR M hLM) (abs_nonneg (f M))
+  have hL :=
+    mul_le_mul_of_nonneg_right
+      (hR L le_rfl) (abs_nonneg (f L))
+  have hsum :
+      (∑ n ∈ Finset.Ico L M,
+         |primeChebyshevDiscrepancy n| * |f n - f (n + 1)|) ≤
+      ∑ n ∈ Finset.Ico L M,
+        ((D.amplitude * strongPNTDecay D.rate X) * (n : ℝ)) *
+          |f n - f (n + 1)| := by
+    apply Finset.sum_le_sum
+    intro n hn
+    have hnL : L ≤ n := (Finset.mem_Ico.mp hn).1
+    exact mul_le_mul_of_nonneg_right
+      (hR n hnL) (abs_nonneg (f n - f (n + 1)))
+  exact (finitePrimeWeightedError_abs_le f L M hLM).trans
+    (add_le_add (add_le_add hM hL) hsum)
+
+
 end SmollReemanian

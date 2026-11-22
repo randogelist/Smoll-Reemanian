@@ -112,3 +112,5 @@ import SmollReemanian
 #print axioms SmollReemanian.finitePrimeCenteredAbelIoc
 #print axioms SmollReemanian.finitePrimeWeightedErrorIoc
 #print axioms SmollReemanian.primeChebyshevDiscrepancy_le_frozen
+#print axioms SmollReemanian.finitePrimeWeightedError_abs_le
+#print axioms SmollReemanian.finitePrimeWeightedError_le_strongPNT
