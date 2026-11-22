@@ -35,7 +35,14 @@ theorem factorial_ratio_eq_choose
     (m n : ℕ) :
     ((m + n).factorial : ℝ) / (m.factorial : ℝ) =
       (n.factorial : ℝ) * (Nat.choose (m + n) n : ℝ) := by
-  rw [Nat.cast_add_choose (K := ℝ)]
+  have hchoose :=
+    Nat.cast_add_choose (K := ℝ) (a := n) (b := m)
+  have hchoose' :
+      (Nat.choose (m + n) n : ℝ) =
+        ((m + n).factorial : ℝ) /
+          ((n.factorial : ℝ) * (m.factorial : ℝ)) := by
+    simpa only [Nat.add_comm] using hchoose
+  rw [hchoose']
   have hm : (m.factorial : ℝ) ≠ 0 := by positivity
   have hn : (n.factorial : ℝ) ≠ 0 := by positivity
   field_simp [hm, hn]
@@ -78,11 +85,14 @@ theorem regularizedPrime_centerTaylor_term_norm_le
             (4 / 3 : ℝ) ^ (m + n)) := hstep
     _ = ((n.factorial : ℝ) * C * (3 / 4 : ℝ) ^ n) *
         ((Nat.choose (m + n) n : ℝ) * (3 / 4 : ℝ) ^ m) := by
-      rw [← factorial_ratio_eq_choose m n]
-      have hm : (m.factorial : ℝ) ≠ 0 := by positivity
-      rw [inv_mul_eq_div, div_eq_mul_inv]
-      field_simp [hm]
-      rw [pow_add]
+      have hratio :
+          (m.factorial : ℝ)⁻¹ * ((m + n).factorial : ℝ) =
+            (n.factorial : ℝ) * (Nat.choose (m + n) n : ℝ) := by
+        simpa only [div_eq_mul_inv, mul_comm] using
+          (factorial_ratio_eq_choose m n)
+      rw [div_eq_mul_inv, inv_pow, inv_div, pow_add]
+      norm_num only [OfNat.ofNat, Nat.cast_ofNat]
+      rw [← mul_assoc, hratio]
       ring
 
 /-- Exact negative-binomial majorant for the center Taylor series. -/
@@ -99,10 +109,11 @@ theorem regularizedPrime_centerTaylor_majorant_hasSum
   have hscaled :=
     hgeom.mul_left
       ((n.factorial : ℝ) * C * (3 / 4 : ℝ) ^ n)
-  convert hscaled using 1 <;> norm_num
-  · ext m
-    ring
-  · ring
+  convert hscaled using 1
+  rw [show Ring.inverse (1 - (3 / 4 : ℝ)) = 4 by norm_num]
+  rw [pow_succ, div_pow]
+  norm_num
+  ring
 
 /-- A single explicit sphere bound yields a closed-form bound on every
 regularized-prime derivative at the critical-center point s = 1/2. -/
