@@ -1,6 +1,7 @@
 import SmollReemanian
 
 set_option autoImplicit false
+noncomputable section
 open scoped BigOperators
 open MeasureTheory
 open SmollReemanian RH_HilbertLimit
