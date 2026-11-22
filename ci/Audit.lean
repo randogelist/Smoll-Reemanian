@@ -138,3 +138,7 @@ import SmollReemanian
 #print axioms SmollReemanian.actualMomentEnergyWindow_of_dualEndpointWindowFit
 #print axioms SmollReemanian.dualEndpointWindowFit_cons
 #print axioms SmollReemanian.nativeRH_of_all_dualEndpointWindowFits
+
+#print axioms SmollReemanian.finiteCanonicalLowerMass_le_one
+#print axioms SmollReemanian.coneResidualBound_le_of_finiteLowerMass
+#print axioms SmollReemanian.coneMomentError_le_of_finiteLowerMass
