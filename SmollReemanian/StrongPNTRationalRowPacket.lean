@@ -158,7 +158,11 @@ theorem actualVariation_le_target_of_check
       linarith
     _ ≤ (C.target : ℝ) := hrat
 
+end
+
 end RationalRowPacket
+
+noncomputable section
 
 /-- The remaining global input is a *cofinal series* of separately
 validated rational packets. Unlike a standalone packet, this is a
@@ -189,5 +193,7 @@ theorem nativeRH_of_cofinalSoundRationalRowPackets
   exact ⟨C.degree, hn,
     (C.actualVariation_le_target_of_check s lower hlower
       hnominal htail hcheck).trans htarget⟩
+
+end
 
 end SmollReemanian
