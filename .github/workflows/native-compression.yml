@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   native-compression:
-    name: Build and test SMOLL3PKG1
+    name: Build and test compact smoll-runner
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
@@ -34,14 +34,23 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Build the native C11 transport
+      - name: Build the stripped native C11 runner
         run: |
           set -euo pipefail
           mkdir -p compression-ci
           cc --version | tee compression-ci/cc-version.txt
           openssl version | tee compression-ci/openssl-version.txt
+          strip --version | head -n 1 | tee compression-ci/strip-version.txt
           make -C compression/native clean all 2>&1 | tee compression-ci/build.log
-          compression/native/bin/smoll3_package describe | tee compression-ci/describe.log
+          cp compression/native/bin/smoll-runner compression-ci/smoll-runner
+          chmod 0755 compression-ci/smoll-runner
+          file compression-ci/smoll-runner | tee compression-ci/binary-file.txt
+          stat -c '%s' compression-ci/smoll-runner | tee compression-ci/binary-size.txt
+          sha256sum compression-ci/smoll-runner | tee compression-ci/binary.sha256
+          test "$(cat compression-ci/binary-size.txt)" -le 131072
+          compression-ci/smoll-runner describe | tee compression-ci/describe.log
+          echo "SMOLL_RUNNER_COMPACT=PASS MAX_BYTES=131072" \
+            | tee compression-ci/compact-result.txt
 
       - name: Exercise pack, verify, unpack, wrapper, and rejection
         run: |
@@ -67,16 +76,16 @@ jobs:
           rh_claim=false
           EOF
 
-          compression/native/bin/smoll3_package \
+          compression-ci/smoll-runner \
             pack compression-ci/input compression-ci/sample.smoll3 \
             | tee compression-ci/pack.log
-          compression/native/bin/smoll3_package \
+          compression-ci/smoll-runner \
             verify compression-ci/sample.smoll3 \
             | tee compression-ci/verify.log
           python3 compression/raw/runner.py \
             verify compression-ci/sample.smoll3 \
             | tee compression-ci/wrapper.log
-          compression/native/bin/smoll3_package \
+          compression-ci/smoll-runner \
             unpack compression-ci/sample.smoll3 compression-ci/unpacked \
             | tee compression-ci/unpack.log
 
@@ -89,7 +98,7 @@ jobs:
 
           cp compression-ci/sample.smoll3 compression-ci/tampered.smoll3
           printf 'X' >> compression-ci/tampered.smoll3
-          if compression/native/bin/smoll3_package \
+          if compression-ci/smoll-runner \
               verify compression-ci/tampered.smoll3 \
               > compression-ci/tamper.log 2>&1; then
             echo "tampered package was incorrectly accepted" >&2
@@ -100,7 +109,7 @@ jobs:
             | tee compression-ci/sample.sha256
           echo "SMOLL3_EXTERNAL_TEST=PASS" | tee compression-ci/result.txt
 
-      - name: Retain native packaging evidence
+      - name: Retain compact runner and packaging evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
