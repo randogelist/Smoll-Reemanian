@@ -4,3 +4,5 @@ import SmollReemanian.FiniteObstruction
 import SmollReemanian.WitnessCaller
 
 import SmollReemanian.CheckerGrammarNoGo
+import SmollReemanian.BernsteinEnergyBounds
+import SmollReemanian.BernsteinUniformEnergyCriterion
