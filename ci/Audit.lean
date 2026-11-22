@@ -55,3 +55,7 @@ import SmollReemanian
 #print axioms SmollReemanian.bernsteinQuadraticEnergy_eq_proxy
 #print axioms SmollReemanian.BERNSTEIN_NTH_MOMENT_ENERGY_IDENTITY
 #print axioms SmollReemanian.BERNSTEIN_NTH_MOMENT_WINDOW_IFF
+
+#print axioms SmollReemanian.bernsteinLeadingCoeff_energy_ten
+#print axioms SmollReemanian.actualDegreeTenMin_nonneg
+#print axioms SmollReemanian.BERNSTEIN_ENERGY_WINDOW_ACTUAL_TEN
