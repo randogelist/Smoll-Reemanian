@@ -37,6 +37,20 @@ class EvidenceParser(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(RuntimeError):
                 verify.parse_axioms(text, ["Example.target"])
 
+    def test_exact_delimiters_with_prefix_related_names(self):
+        # Two declarations with prefix-related names must be separate records.
+        one = "Example.target"
+        two = "Example.target_extra"
+        output = (record(f"'{one}' depends on axioms: [propext]", one)
+                  + record(f"'{two}' does not depend on any axioms", two))
+        self.assertEqual(
+            verify.parse_axioms(output, [one, two]),
+            {one: ["propext"], two: []})
+        # A longer marker must not satisfy a missing shorter target.
+        with self.assertRaises(RuntimeError):
+            verify.parse_axioms(record(f"'{two}' depends on axioms: [propext]", two),
+                                [one])
+
     def test_wrong_declaration_and_duplicate_records_rejected(self):
         invalid = [record("'Other.target' depends on axioms: [propext]"),
                    record("'Example.target' depends on axioms: [propext]\n"
