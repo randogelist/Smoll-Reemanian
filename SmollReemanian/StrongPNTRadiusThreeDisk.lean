@@ -121,4 +121,34 @@ theorem regularizedPrimeLogDerivative_deriv_bound_radiusThree
     Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le
       n (by norm_num : (0 : ℝ) < 3) hdiff hC
 
+/-- Compactness of the stronger radius-three boundary guarantees existence
+of some finite nonnegative contour bound.  The value is non-effective. -/
+theorem exists_regularizedPrimeSphereBoundThree :
+    ∃ C : ℝ, 0 ≤ C ∧ RegularizedPrimeSphereBoundThree C := by
+  let S : Set ℂ := Metric.sphere (3 / 2 : ℂ) (3 : ℝ)
+  have hScompact : IsCompact S := by
+    unfold S
+    exact isCompact_sphere (3 / 2 : ℂ) (3 : ℝ)
+  have hSnonempty : S.Nonempty := by
+    unfold S
+    exact NormedSpace.sphere_nonempty.mpr
+      (by norm_num : (0 : ℝ) ≤ 3)
+  have hcont :
+      ContinuousOn (fun s : ℂ => ‖regularizedPrimeLogDerivative s‖) S := by
+    have hc :
+        ContinuousOn regularizedPrimeLogDerivative
+          (Metric.closedBall (3 / 2 : ℂ) (3 : ℝ)) :=
+      regularizedPrimeLogDerivative_differentiableOn_closedBall_three.continuousOn
+    have hsphere :
+        S ⊆ Metric.closedBall (3 / 2 : ℂ) (3 : ℝ) := by
+      intro s hs
+      exact sphere_subset_closedBall (by simpa [S] using hs)
+    exact continuous_norm.comp_continuousOn (hc.mono hsphere)
+  obtain ⟨x, hxS, hxmax⟩ :=
+    hScompact.exists_isMaxOn hSnonempty hcont
+  refine ⟨‖regularizedPrimeLogDerivative x‖, norm_nonneg _, ?_⟩
+  intro s hs
+  exact hxmax (by simpa [S] using hs)
+
+
 end SmollReemanian
