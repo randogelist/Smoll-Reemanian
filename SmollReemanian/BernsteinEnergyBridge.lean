@@ -64,7 +64,10 @@ theorem BERNSTEIN_ENERGY_ONE_MOMENT_AFFINE
   unfold bernsteinEnergyWindowProxy affineEnergy
   apply Finset.sum_congr rfl
   intro j hj
-  rw [BERNSTEIN_ONE_MOMENT_AFFINE u N j (by omega) t]
+  have hjN : j ≤ N := by
+    have hjlt : j < N + 1 := Finset.mem_range.mp hj
+    omega
+  rw [BERNSTEIN_ONE_MOMENT_AFFINE u N j hjN t]
 
 /-- The actual Nth moment is fixed, not a certificate input. -/
 theorem BERNSTEIN_ENERGY_ACTUAL_MOMENT_PROXY
