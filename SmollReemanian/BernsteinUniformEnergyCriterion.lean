@@ -32,7 +32,8 @@ theorem linear_growth_le_exp_rate (ε : ℝ) (hε : 0 < ε) (n : ℕ) :
   have hlin : ((n : ℝ) + 1) ≤ (1 + ε⁻¹) * (1 + ε * (n : ℝ)) := by
     calc
       _ ≤ ((n : ℝ) + 1) + ε * (n : ℝ) + ε⁻¹ := by linarith
-      _ = (ε⁻¹ * ε) * (n : ℝ) + 1 + ε * (n : ℝ) + ε⁻¹ := by rw [hid]
+      _ = (ε⁻¹ * ε) * (n : ℝ) + 1 + ε * (n : ℝ) + ε⁻¹ := by
+        rw [hid, one_mul]
       _ = (1 + ε⁻¹) * (1 + ε * (n : ℝ)) := by ring
   calc
     _ ≤ (1 + ε⁻¹) * (1 + ε * (n : ℝ)) := hlin
@@ -64,6 +65,8 @@ theorem BERNSTEIN_UNIFORM_ENERGY_IMPLIES_RH
   calc
     actualVariation n ≤ (actualVariation n) ^ 2 := hSq
     _ ≤ ((n : ℝ) + 1) * bernsteinEnergy actualNormalizedMoment n := by
+      change (rowVariation actualNormalizedMoment n) ^ 2 ≤
+        ((n : ℝ) + 1) * bernsteinEnergy actualNormalizedMoment n
       simpa only [Nat.cast_add, Nat.cast_one] using
         BERNSTEIN_VARIATION_SQ_LE_CARD_ENERGY actualNormalizedMoment n
     _ ≤ ((n : ℝ) + 1) * M :=
