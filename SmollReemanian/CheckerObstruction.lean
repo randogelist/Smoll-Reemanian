@@ -8,11 +8,11 @@ import Mathlib.Tactic.Linarith
 The generated local goal contains the atom `nextDefect` with coefficient `-1`.
 Every native premise exposed by the current registry contains that atom with
 coefficient either `0` or `1`, and the arithmetic checker permits only
-nonnegative rational multipliers.  Mapping fixed expressions to `ℚ[X]`, with
+nonnegative rational multipliers. Mapping fixed expressions to `ℚ[X]`, with
 `nextDefect` sent to `X` and every other atom sent to zero, makes this sign
 obstruction kernel-visible.
 
-This module diagnoses the current checker grammar.  It does not rule out an
+This module diagnoses the current checker grammar. It does not rule out an
 amended checker with a separately proved signed current-to-next bridge.
 -/
 
@@ -95,11 +95,11 @@ theorem toFixed_probeConstant (g : GeneratorExpr) {row col : FixedExpr}
   | row => exact hrow
   | col => exact hcol
   | add a b iha ihb =>
-      exact FixedExpr.ProbeConstant.add (iha hrow hcol) (ihb hrow hcol)
+      exact FixedExpr.ProbeConstant.add iha ihb
   | sub a b iha ihb =>
-      exact FixedExpr.ProbeConstant.sub (iha hrow hcol) (ihb hrow hcol)
+      exact FixedExpr.ProbeConstant.sub iha ihb
   | mul a b iha ihb =>
-      exact FixedExpr.ProbeConstant.mul (iha hrow hcol) (ihb hrow hcol)
+      exact FixedExpr.ProbeConstant.mul iha ihb
 
 end GeneratorExpr
 
@@ -231,19 +231,21 @@ theorem PremiseCode.nextDefectCoefficient_nonnegative
 next-defect probe, independently of the chosen finite generator. -/
 theorem generatedLocalGoal_nextDefectCoefficient (g : GeneratorExpr) :
     (generatedLocalGoal g).nextDefectPolynomial.coeff 1 = (-1 : ℚ) := by
-  have hprefix : FixedExpr.ProbeConstant
-      (.add
-        (.mul (.atom .coefficient) (.atom .nextWeightAbs))
-        (.sub (nextFluxSuccExpr g) (nextFluxExpr g))) :=
-    FixedExpr.ProbeConstant.add
+  let prefix : FixedExpr :=
+    .add
+      (.mul (.atom .coefficient) (.atom .nextWeightAbs))
+      (.sub (nextFluxSuccExpr g) (nextFluxExpr g))
+  have hprefix : prefix.ProbeConstant := by
+    exact FixedExpr.ProbeConstant.add
       (FixedExpr.ProbeConstant.mul
         (FixedExpr.ProbeConstant.atom_of_ne (by decide))
         (FixedExpr.ProbeConstant.atom_of_ne (by decide)))
       (FixedExpr.ProbeConstant.sub
         (nextFluxSuccExpr_probeConstant g)
         (nextFluxExpr_probeConstant g))
-  have hzero := FixedExpr.ProbeConstant.coeff_one_eq_zero hprefix
-  unfold generatedLocalGoal
+  have hzero : prefix.nextDefectPolynomial.coeff 1 = 0 :=
+    FixedExpr.ProbeConstant.coeff_one_eq_zero hprefix
+  change (prefix.sub (.atom .nextDefect)).nextDefectPolynomial.coeff 1 = (-1 : ℚ)
   simp only [FixedExpr.nextDefectPolynomial, Polynomial.coeff_sub,
     hzero, Polynomial.coeff_X_one]
   norm_num
@@ -286,18 +288,42 @@ theorem nextDefectPolynomial_sound
       change p.lhs.nextDefectPolynomial * q.lhs.nextDefectPolynomial =
         p.rhs.nextDefectPolynomial * q.rhs.nextDefectPolynomial
       rw [ihp hp, ihq hq]
-  | addComm a b => exact add_comm _ _
-  | addAssoc a b c => exact add_assoc _ _ _
-  | mulComm a b => exact mul_comm _ _
-  | mulAssoc a b c => exact mul_assoc _ _ _
-  | leftDistrib a b c => exact mul_add _ _ _
-  | rightDistrib a b c => exact add_mul _ _ _
-  | addZero a => exact add_zero _
-  | zeroAdd a => exact zero_add _
-  | mulOne a => exact mul_one _
-  | oneMul a => exact one_mul _
-  | mulZero a => exact mul_zero _
-  | zeroMul a => exact zero_mul _
+  | addComm a b =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (add_comm a.nextDefectPolynomial b.nextDefectPolynomial)
+  | addAssoc a b c =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (add_assoc a.nextDefectPolynomial b.nextDefectPolynomial c.nextDefectPolynomial)
+  | mulComm a b =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (mul_comm a.nextDefectPolynomial b.nextDefectPolynomial)
+  | mulAssoc a b c =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (mul_assoc a.nextDefectPolynomial b.nextDefectPolynomial c.nextDefectPolynomial)
+  | leftDistrib a b c =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (mul_add a.nextDefectPolynomial b.nextDefectPolynomial c.nextDefectPolynomial)
+  | rightDistrib a b c =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (add_mul a.nextDefectPolynomial b.nextDefectPolynomial c.nextDefectPolynomial)
+  | addZero a =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (add_zero a.nextDefectPolynomial)
+  | zeroAdd a =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (zero_add a.nextDefectPolynomial)
+  | mulOne a =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (mul_one a.nextDefectPolynomial)
+  | oneMul a =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (one_mul a.nextDefectPolynomial)
+  | mulZero a =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (mul_zero a.nextDefectPolynomial)
+  | zeroMul a =>
+      simpa [lhs, rhs, endpoints, FixedExpr.nextDefectPolynomial] using
+        (zero_mul a.nextDefectPolynomial)
   | constEq q r =>
       have hqr : q = r := by
         simpa only [check, decide_eq_true_eq] using hcheck
@@ -343,14 +369,14 @@ theorem NativeArithmeticCertificate.generatedLocalGoal_not_checked
     C.checkAgainst g (generatedLocalGoal g) ≠ true := by
   intro hcheck
   have h : multipliersNonnegative (C.toArithmetic g).terms = true ∧
-      C.equality.check = true ∧
-      C.equality.lhs = generatedLocalGoal g ∧
-      C.equality.rhs = sumScaled (C.toArithmetic g).terms := by
+      (C.toArithmetic g).equality.check = true ∧
+      (C.toArithmetic g).equality.lhs = generatedLocalGoal g ∧
+      (C.toArithmetic g).equality.rhs = sumScaled (C.toArithmetic g).terms := by
     simpa only [NativeArithmeticCertificate.checkAgainst,
       ArithmeticCertificate.checkAgainst, Bool.and_eq_true,
       decide_eq_true_eq] using hcheck
   rcases h with ⟨hmultCheck, heqCheck, hlhs, hrhs⟩
-  have hpoly := C.equality.nextDefectPolynomial_sound heqCheck
+  have hpoly := (C.toArithmetic g).equality.nextDefectPolynomial_sound heqCheck
   rw [hlhs, hrhs] at hpoly
   have hcoeff := congrArg (fun p : Polynomial ℚ => p.coeff 1) hpoly
   have hmult := multipliersNonnegative_sound
