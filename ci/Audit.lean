@@ -138,3 +138,10 @@ import SmollReemanian
 #print axioms SmollReemanian.actualBernsteinEnergy_le_finiteRowEnergyUpper
 #print axioms SmollReemanian.actualMomentEnergyWindow_of_finiteRowUpper
 #print axioms SmollReemanian.nativeRH_of_all_finiteRowUpper
+
+#print axioms SmollReemanian.bernsteinMomentError_geometric
+#print axioms SmollReemanian.sum_bernsteinMomentError_geometric
+#print axioms SmollReemanian.finiteRowEnergyUpper_geometric
+#print axioms SmollReemanian.coneMomentEnclosure_error_eq_geometric
+#print axioms SmollReemanian.actualBernsteinEnergy_le_geometricFiniteRowEnergyUpper
+#print axioms SmollReemanian.actualMomentEnergyWindow_of_geometricFiniteRowUpper
