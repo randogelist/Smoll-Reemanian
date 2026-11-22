@@ -128,3 +128,4 @@ import SmollReemanian
 #print axioms SmollReemanian.regularizedPrimeLogDerivative_analyticAt_w9Corridor
 #print axioms SmollReemanian.regularizedPrimeLogDerivative_differentiableOn_closedBall_fourThirds
 #print axioms SmollReemanian.regularizedPrimeLogDerivative_deriv_bound_of_sphereBound
+#print axioms SmollReemanian.exists_regularizedPrimeSphereBound
