@@ -56,6 +56,7 @@ theorem canonicalNode_norm_le_coneRe (i : ActualPairIndex) :
       (canonicalNode i).re ^ 2 + (canonicalNode i).im ^ 2 =
         ‖canonicalNode i‖ ^ 2 := by
     rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+    ring
   have hscaledSq :
       (84 * ‖canonicalNode i‖) ^ 2 ≤
         (85 * (canonicalNode i).re) ^ 2 := by
