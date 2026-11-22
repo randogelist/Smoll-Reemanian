@@ -205,6 +205,27 @@ def review() -> tuple[list[dict], list[dict], list[dict]]:
     return eligible, retained, skipped
 
 
+def review_with_ref_race_retry() -> tuple[list[dict], list[dict], list[dict]]:
+    """Retry only when a branch moved between the REST snapshot and git fetch.
+
+    A moving branch is never retired from stale evidence.  Re-running the full
+    review obtains a fresh open-PR/active-CI snapshot and recomputes all
+    ancestry before any archive mutation is attempted.
+    """
+    last_error: SystemExit | None = None
+    for attempt in range(4):
+        try:
+            return review()
+        except SystemExit as exc:
+            if "fetched branch differs from live ref:" not in str(exc):
+                raise
+            last_error = exc
+            if attempt < 3:
+                time.sleep(3)
+    assert last_error is not None
+    raise last_error
+
+
 def archive_with_ref_visibility_retry(eligible: list[dict]) -> dict:
     try:
         return common.archive(eligible)
@@ -232,7 +253,7 @@ def archive_with_ref_visibility_retry(eligible: list[dict]) -> dict:
 def main() -> None:
     if len(sys.argv) != 2 or sys.argv[1] not in ("preflight", "archive"):
         common.reject("usage: archive_successor_subsumed_branches.py preflight|archive")
-    eligible, retained, skipped = review()
+    eligible, retained, skipped = review_with_ref_race_retry()
     common.write_json("successor-subsumed-preflight.json", {
         "eligible": eligible,
         "retained_by_policy": retained,
