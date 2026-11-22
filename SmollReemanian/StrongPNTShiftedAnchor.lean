@@ -35,7 +35,13 @@ theorem centeredXi_hasDerivAt_one :
       HasDerivAt AWPIRH.xi (deriv AWPIRH.xi (3 / 2 : ℂ))
         (3 / 2 : ℂ) :=
     (AWPIRH.xi_differentiable (3 / 2 : ℂ)).hasDerivAt
-  have hcomp := houter.comp (1 : ℂ) hinner
+  have hpoint : (1 / 2 : ℂ) + 1 = 3 / 2 := by ring
+  have houter' :
+      HasDerivAt AWPIRH.xi (deriv AWPIRH.xi (3 / 2 : ℂ))
+        ((1 / 2 : ℂ) + 1) := by
+    rw [hpoint]
+    exact houter
+  have hcomp := houter'.comp (1 : ℂ) hinner
   simpa only [AWPIRH.centeredXi, mul_one] using hcomp
 
 /-- The principal complex square root has derivative `1/2` at one. -/
@@ -48,8 +54,11 @@ theorem complexSqrt_hasDerivAt_one :
 theorem theta_hasDerivAt_one :
     HasDerivAt AWPIRH.theta
       (deriv AWPIRH.xi (3 / 2 : ℂ) / 2) (1 : ℂ) := by
-  have hcomp := centeredXi_hasDerivAt_one.comp (1 : ℂ)
-    complexSqrt_hasDerivAt_one
+  have houter :
+      HasDerivAt AWPIRH.centeredXi
+        (deriv AWPIRH.xi (3 / 2 : ℂ)) (Complex.sqrt (1 : ℂ)) := by
+    simpa using centeredXi_hasDerivAt_one
+  have hcomp := houter.comp (1 : ℂ) complexSqrt_hasDerivAt_one
   simpa only [AWPIRH.theta, div_eq_mul_inv] using hcomp
 
 /-- Exact shifted-anchor identity for the literal actual logarithmic derivative. -/
