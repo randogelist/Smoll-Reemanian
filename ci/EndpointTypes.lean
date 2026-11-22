@@ -319,3 +319,8 @@ example (C : ℝ) (hC : RegularizedPrimeSphereBound C) (n : ℕ) :
     ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
       n.factorial * C / (4 / 3 : ℝ) ^ n :=
   regularizedPrimeLogDerivative_deriv_bound_of_sphereBound C hC n
+
+-- Compactness gives existence of some finite sphere bound; no explicit value.
+example :
+    ∃ C : ℝ, 0 ≤ C ∧ RegularizedPrimeSphereBound C :=
+  exists_regularizedPrimeSphereBound
