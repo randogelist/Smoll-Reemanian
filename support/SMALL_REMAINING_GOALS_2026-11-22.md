@@ -6,8 +6,8 @@ The repository now has one compact external runner and a small, explicit mathema
 
 1. **Single compact binary — merged.** PR #10 placed one stripped C11 executable, `smoll-runner`, on `main`. It retains digest verification, pack/verify/unpack, byte-exact Lean-source reconstruction, and tamper rejection. The binary certifies transport integrity only.
 2. **Compact theorem facade — merged.** PR #14 integrated the verified dual-endpoint, on-line-mass, square-coordinate, and theta-coordinate endpoints with exact-type regression and transitive-axiom auditing.
-3. **Two minimal candidates retained.** PR #15 contains the radius-three analytic source plus its compact facade/audit integration. PR #18 contains the finite-mass and rational cofinal interfaces. Their theorem sources passed earlier source-matched external runs, but their current integration heads have not executed: GitHub assigned no runner (`runner_id = 0`), recorded no steps, and produced no job-log blob.
-4. **Fail-closed branch retirement.** Superseded or duplicate PRs #8, #11, #12, #13, and #19 were closed without merging. Failed research heads are not merged merely to reduce the branch count. PRs #15 and #18 remain candidates until an authorized external exact-head replay is available.
+3. **Two minimal candidates retained.** PR #20 contains the radius-three analytic source plus its compact facade/audit integration. PR #18 contains the finite-mass and rational cofinal interfaces. Their theorem sources passed earlier source-matched external runs, but their current integration heads have not executed: GitHub assigned no runner (`runner_id = 0`), recorded no steps, and produced no job-log blob.
+4. **Fail-closed branch retirement.** Superseded or duplicate PRs #8, #11, #12, #13, #15, and #19 were closed without merging. Failed research heads are not merged merely to reduce the branch count. PRs #18 and #20 remain candidates until an authorized external exact-head replay is available.
 
 ## Three remaining mathematical endpoints
 
