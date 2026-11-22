@@ -110,3 +110,14 @@ import SmollReemanian
 #print axioms SmollReemanian.coneMomentEnclosure
 #print axioms SmollReemanian.coneMomentEnclosure_error
 #print axioms SmollReemanian.nativeRH_of_conePrefix_telescoping
+
+#print axioms SmollReemanian.StrongPNTConeSchedule.residual_nonneg
+#print axioms SmollReemanian.StrongPNTConeSchedule.error_nonneg
+#print axioms SmollReemanian.StrongPNTConeSchedule.encloses_actual_moment
+#print axioms SmollReemanian.StrongPNTConeSchedule.lower_le_actualMoment
+#print axioms SmollReemanian.StrongPNTConeSchedule.actualMoment_le_upper
+#print axioms SmollReemanian.StrongPNTConeSchedule.toMomentEnclosure
+#print axioms SmollReemanian.StrongPNTConeSchedule.lower_eq_enclosure_lower
+#print axioms SmollReemanian.StrongPNTConeSchedule.upper_eq_enclosure_upper
+#print axioms SmollReemanian.StrongPNTConeSchedule.nativeRH_of_telescoping
+#print axioms SmollReemanian.StrongPNTConeSchedule.nativeRH_of_allWindowFits
