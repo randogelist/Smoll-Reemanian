@@ -220,3 +220,20 @@ uniform cutoff-tail estimate.
 
 No infinite endpoint, weighted logarithmic tail, completed-xi derivative
 bound, Bernstein contraction, or accepted native RH is claimed.
+
+11. MATCHED PINNED ALL-ORDERS L-SERIES DERIVATIVE ACCESS
+
+Mathlib.NumberTheory.LSeries.Deriv at pinned Mathlib db584cd6 provides
+  LSeries_iteratedDeriv k :
+    abscissaOfAbsConv f < re s ->
+    iteratedDeriv k (LSeries f) s
+     = (-1)^k * LSeries (logMul^[k] f) s.
+
+Mathlib.NumberTheory.LSeries.Dirichlet proves for the literal von-Mangoldt
+coefficients that LSeriesSummable f s for Re s>1. Choose Re s=5/4,
+obtain abscissaOfAbsConv f <=5/4 <3/2, then instantiate the all-orders
+derivative theorem at s=3/2.
+
+This provides exact log-weighted prime Dirichlet derivatives. The
+completed-xi/gamma logarithmic derivative conversion and center
+Taylor remainder are distinct and remain OPEN; no closure inference.

@@ -17,3 +17,4 @@ import SmollReemanian.StrongPNTShiftedTaylor
 import SmollReemanian.StrongPNTTaylorContracts
 import SmollReemanian.StrongPNTPrimeAbelEnvelope
 import SmollReemanian.StrongPNTDiscreteTail
+import SmollReemanian.StrongPNTPrimeDerivatives

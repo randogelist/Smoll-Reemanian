@@ -258,3 +258,17 @@ example (D : StrongPNTExplicitBound) (X : ℝ) (N : ℕ)
     |primeChebyshevDiscrepancy N| ≤
       (D.amplitude * strongPNTDecay D.rate X) * (N : ℝ) :=
   primeChebyshevDiscrepancy_le_frozen D X N hstart hXN
+
+-- The literal von-Mangoldt L-series is absolutely convergent near s=3/2.
+example :
+    LSeries.abscissaOfAbsConv actualVonMangoldtComplex <
+      ((3 / 2 : ℂ).re) :=
+  actualVonMangoldt_abscissa_lt_threeHalves
+
+-- The all-orders logarithmically weighted prime series, no RH premise.
+example (k : ℕ) :
+    iteratedDeriv k (LSeries actualVonMangoldtComplex) (3 / 2 : ℂ) =
+      (-1 : ℂ) ^ k *
+        LSeries ((LSeries.logMul^[k]) actualVonMangoldtComplex)
+          (3 / 2 : ℂ) :=
+  actualVonMangoldt_LSeries_iteratedDeriv_threeHalves k

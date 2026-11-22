@@ -112,3 +112,5 @@ import SmollReemanian
 #print axioms SmollReemanian.finitePrimeCenteredAbelIoc
 #print axioms SmollReemanian.finitePrimeWeightedErrorIoc
 #print axioms SmollReemanian.primeChebyshevDiscrepancy_le_frozen
+#print axioms SmollReemanian.actualVonMangoldt_abscissa_lt_threeHalves
+#print axioms SmollReemanian.actualVonMangoldt_LSeries_iteratedDeriv_threeHalves
