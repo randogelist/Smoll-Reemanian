@@ -172,3 +172,13 @@ example :
 #check SmollReemanian.nativeRH_of_actualFlux
 #check SmollReemanian.finiteSeedAccepted
 #check SmollReemanian.legacyZeroPacketRejected
+
+-- Support-only exact contracts for the unchanged forward-checker grammar.
+example (W : W9Certificate.Forward.ForwardWitness) : W.check = false :=
+  W9Certificate.Forward.ForwardWitness.check_false W
+
+example : ¬ ∃ W : W9Certificate.Forward.ForwardWitness, W.check = true :=
+  W9Certificate.Forward.no_accepted_forwardWitness
+
+#check W9Certificate.Forward.ForwardWitness.check_false
+#check W9Certificate.Forward.no_accepted_forwardWitness

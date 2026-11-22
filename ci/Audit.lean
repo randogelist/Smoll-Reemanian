@@ -39,3 +39,6 @@ import SmollReemanian
 #print axioms SmollReemanian.nativeRH_of_actualFlux
 #print axioms SmollReemanian.finiteSeedAccepted
 #print axioms SmollReemanian.legacyZeroPacketRejected
+
+#print axioms W9Certificate.Forward.ForwardWitness.check_false
+#print axioms W9Certificate.Forward.no_accepted_forwardWitness
