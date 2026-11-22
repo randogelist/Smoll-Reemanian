@@ -1,7 +1,9 @@
 SMOLL-REEMANIAN — THREE-STAGE NATIVE-C BINARY PACKAGING
-STATUS=B_TIER_ARCHITECTURE_WITH_EXTERNAL_CI_REQUIRED
+STATUS=B_TIER_SEMANTICS_WITH_EXTERNALLY_VERIFIED_NATIVE_TRANSPORT
 DATE=2026-11-22
-BASE_COMMIT=3626964194d35dff04a798e595d86385dbfcded8
+BASE_MAIN_COMMIT=a7f9c2a89cb1c7a84b75699aee335d3fd3230a71
+INITIAL_COMPRESSION_COMMIT=1f7c395548ad3738688201521f8fc61e1bf6aad4
+MAIN_SYNC_COMMIT=ea2c2088eb2f666c6ffff12281d91c5a67385dbf
 BRANCH=codex/main-three-stage-native-c-compression
 PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
 LOCAL_TARGET=LOSSLESS_THREE_STAGE_CERTIFICATE_TRANSPORT
@@ -71,10 +73,26 @@ NATIVE_C_TRUST_BOUNDARY
     - that packets exist at every precision;
     - the Riemann Hypothesis.
 
+EXTERNAL_NATIVE_EVIDENCE
+  VERIFIED_TRANSPORT_COMMIT=1f7c395548ad3738688201521f8fc61e1bf6aad4
+  VERIFIED_RUN=45011862461
+  VERIFIED_ARTIFACT_ID=14749584926
+  COMPILER=Ubuntu_cc_13_3_0_C11_Wall_Wextra_Werror_pedantic
+  HASH_PROVIDER=OpenSSL_3_0_13_EVP_SHA256
+  PACK=PASS
+  VERIFY=PASS
+  EXEC_ONLY_WRAPPER=PASS
+  UNPACK_BYTE_IDENTITY=PASS
+  TRAILING_BYTE_REJECTION=PASS
+  SAMPLE_PACKAGE_SHA256=39d97796c2e204af8140cc91dfc232433f801e282024fb6f91884b66e013a342
+  NOTE=Every_subsequent_branch_head_requires_its_own_matching_external_run
+
 CURRENT_ENDPOINT
-  A branch-local C11 transport, protocol document, thin launcher, and external
-  GitHub Actions test are prepared. No A-tier status is assigned until the
-  matching external native-C workflow succeeds at the exact branch head.
+  The branch contains the current main finite shifted-Taylor layer together
+  with a native C11 transport, protocol document, thin launcher, and external
+  GitHub Actions test. The software transport has a successful external run;
+  the three mathematical payload schemas and their semantic producer receipts
+  remain B-tier and intentionally unresolved.
 
 NEXT_SCOPED_ENDPOINT
   Freeze canonical byte schemas for the three payloads, then bind producer
