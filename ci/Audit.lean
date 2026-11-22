@@ -151,3 +151,9 @@ import SmollReemanian
 #print axioms SmollReemanian.actualVariation_le_nominal_plus_binomial_error
 #print axioms SmollReemanian.actualVariation_le_cone_nominal_plus_geometric
 #print axioms SmollReemanian.nativeRH_of_cofinalGeometricSpectralSqueeze
+
+#print axioms SmollReemanian.finiteCanonicalLowerMass_le_one
+#print axioms SmollReemanian.coneMomentError_le_of_finiteLowerMass
+#print axioms SmollReemanian.coneBernsteinTotalError_le_finiteMassMajorant
+#print axioms SmollReemanian.actualVariation_le_finiteMassNominalRowUpper
+#print axioms SmollReemanian.nativeRH_of_cofinalFiniteMassSpectralSqueeze
