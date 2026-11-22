@@ -270,3 +270,21 @@ At s=3/2 and theta coordinate z=1,
 This is the exact handoff from the prime-side regularization to the
 literal HVR moment-generating logarithmic derivative. It is not a
 quantitative all-order enclosure or Bernstein contraction.
+
+14. THETA-COORDINATE PRIME BRIDGE
+
+For z in the principal sqrt slit plane, set s(z)=1/2+sqrt(z).  On the
+W9 low-height right-half-plane corridor the exact candidate identity is
+  actualLogDerivative(z)
+   = [z^(-1/2)/2] *
+      [1/s(z) + logDeriv Gamma_R(s(z)) - regularizedPrimeLogDerivative(s(z))].
+
+This is the correct local coordinate bridge between the prime-side
+regularized zeta object and the literal theta logarithmic derivative used
+by actual moments.  The remaining obstruction is quantitative:
+derive a uniform enclosure for Taylor coefficients / remainder strong enough
+to fit the Bernstein moment windows.  Classical strong-PNT gives explicit
+finite prime discrepancy bounds but, by itself, does not yet supply that
+center-reaching coefficient contraction.
+
+No RH admission is claimed.

@@ -307,3 +307,21 @@ example :
           logDeriv Complex.Gammaℝ (3 / 2 : ℂ) -
           regularizedPrimeLogDerivative (3 / 2 : ℂ)) :=
   actualLogDerivative_one_eq_archimedean_sub_regularized
+
+-- Regularized prime continuation is analytic on the W9 corridor.
+example {s : ℂ} (hre : 0 < s.re)
+    (him : |s.im| ≤ (13 / 2 : ℝ)) :
+    AnalyticAt ℂ regularizedPrimeLogDerivative s :=
+  regularizedPrimeLogDerivative_analyticAt_corridor hre him
+
+-- Exact theta-coordinate prime decomposition with explicit square-root Jacobian.
+example {z : ℂ} (hz : z ∈ Complex.slitPlane)
+    (hre : 0 < ((1 / 2 : ℂ) + Complex.sqrt z).re)
+    (him : |((1 / 2 : ℂ) + Complex.sqrt z).im| ≤ (13 / 2 : ℝ)) :
+    actualLogDerivative z =
+      (z ^ (-1 / 2 : ℂ) / 2) *
+        (1 / ((1 / 2 : ℂ) + Complex.sqrt z) +
+          logDeriv Complex.Gammaℝ ((1 / 2 : ℂ) + Complex.sqrt z) -
+          regularizedPrimeLogDerivative
+            ((1 / 2 : ℂ) + Complex.sqrt z)) :=
+  actualLogDerivative_eq_primeCoordinate hz hre him

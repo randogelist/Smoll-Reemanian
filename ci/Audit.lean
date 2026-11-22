@@ -125,3 +125,6 @@ import SmollReemanian
 #print axioms SmollReemanian.xi_eq_zetaOne_factor_eventually
 #print axioms SmollReemanian.xiLogDerivative_eq_archimedean_sub_regularized
 #print axioms SmollReemanian.actualLogDerivative_one_eq_archimedean_sub_regularized
+#print axioms SmollReemanian.regularizedPrimeLogDerivative_analyticAt_corridor
+#print axioms SmollReemanian.actualLogDerivative_eq_primeCoordinate
+#print axioms SmollReemanian.actualLogDerivative_one_primeCoordinate
