@@ -32,14 +32,16 @@ theorem actualVonMangoldt_abscissa_lt_threeHalves :
     LSeries.abscissaOfAbsConv actualVonMangoldtComplex <
       ((3 / 2 : ℂ).re) := by
   have hsum : LSeriesSummable actualVonMangoldtComplex (5 / 4 : ℂ) := by
-    simpa only [actualVonMangoldtComplex] using
-      (ArithmeticFunction.LSeriesSummable_vonMangoldt
-        (s := (5 / 4 : ℂ)) (by norm_num))
+    change LSeriesSummable
+      (fun n : ℕ => (ArithmeticFunction.vonMangoldt n : ℂ))
+      (5 / 4 : ℂ)
+    exact ArithmeticFunction.LSeriesSummable_vonMangoldt
+      (s := (5 / 4 : ℂ)) (by norm_num)
   have hbound :
       LSeries.abscissaOfAbsConv actualVonMangoldtComplex ≤
         ((5 / 4 : ℂ).re) := hsum.abscissaOfAbsConv_le
   have hstrict : ((5 / 4 : ℂ).re) < ((3 / 2 : ℂ).re) := by norm_num
-  exact hbound.trans_lt hstrict
+  exact hbound.trans_lt (EReal.coe_lt_coe_iff.mpr hstrict)
 
 /-- All derivative orders at the exact prime-side center, with no analytic
 remainder or prime-tail assumption hidden in the theorem. -/
