@@ -86,8 +86,8 @@ theorem coneResidualBound_le_massRadius
     coneResidualBound s ≤ (C.massRadius : ℝ) := by
   have hcast : (C.massRadius : ℝ) =
       (85 / 84 : ℝ) * (1 - (C.massLower : ℝ)) := by
-    unfold massRadius
-    norm_cast
+    simp only [massRadius, Rat.cast_mul, Rat.cast_sub, Rat.cast_one]
+    norm_num
   unfold coneResidualBound coneResidualReal
   rw [hcast]
   apply mul_le_mul_of_nonneg_left ?_ (by norm_num)
