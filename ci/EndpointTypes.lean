@@ -199,3 +199,23 @@ example (s : Finset ℕ) (a c : ℕ → ℝ) (t cap : ℝ)
 #check SmollReemanian.BERNSTEIN_ENERGY_MIN_NONNEG
 #check SmollReemanian.BERNSTEIN_ENERGY_WINDOW_IFF
 #check SmollReemanian.bernsteinEnergyWindowProxy
+
+-- New exact one-free-moment finite bridge; no RH hypothesis or analytic cap.
+example (u : ℕ → ℝ) (N j : ℕ) (hj : j ≤ N) (t : ℝ) :
+    RH_HilbertLimit.bernsteinWeight
+        (fun k => if k = N then t else u k) N j =
+      nextBernsteinBaseline u N j + bernsteinLeadingCoeff N j * t :=
+  bernsteinWeight_overwriteNth u N j hj t
+
+example (u : ℕ → ℝ) (N : ℕ) (t : ℝ) :
+    bernsteinQuadraticEnergy (fun k => if k = N then t else u k) N =
+      bernsteinEnergyWindowProxy u N t :=
+  bernsteinQuadraticEnergy_overwriteNth u N t
+
+example (N : ℕ) :
+    0 < coeffEnergy (Finset.range (N + 1)) (bernsteinLeadingCoeff N) :=
+  bernsteinLeadingCoeff_energy_pos N
+
+#check SmollReemanian.bernsteinQuadraticEnergy_eq_proxy
+#check SmollReemanian.BERNSTEIN_NTH_MOMENT_ENERGY_IDENTITY
+#check SmollReemanian.BERNSTEIN_NTH_MOMENT_WINDOW_IFF
