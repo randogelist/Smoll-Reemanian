@@ -40,7 +40,7 @@ private theorem finite_abs_sum_le_sum_abs
       calc
         |f k + ∑ r ∈ s, f r| ≤ |f k| + |∑ r ∈ s, f r| :=
           abs_add_le _ _
-        _ ≤ |f k| + ∑ r ∈ s, |f r| := add_le_add_left ih _
+        _ ≤ |f k| + ∑ r ∈ s, |f r| := add_le_add_right ih _
 
 /-- The Bernstein transform is linear in its ordinary moment input. -/
 theorem bernsteinWeight_sub_eq
