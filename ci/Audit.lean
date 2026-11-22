@@ -142,3 +142,7 @@ import SmollReemanian
 #print axioms SmollReemanian.finiteCanonicalLowerMass_le_one
 #print axioms SmollReemanian.coneResidualBound_le_of_finiteLowerMass
 #print axioms SmollReemanian.coneMomentError_le_of_finiteLowerMass
+
+#print axioms SmollReemanian.canonicalNode_re_pos_of_w9
+#print axioms SmollReemanian.canonicalNode_all_real_of_cofinalOnLineMass
+#print axioms SmollReemanian.nativeRH_of_cofinalOnLineCanonicalMass
