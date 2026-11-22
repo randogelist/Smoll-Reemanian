@@ -24,6 +24,26 @@ open scoped Topology
 
 namespace SmollReemanian
 
+/-- Local self-contained corridor analyticity for the regularized prime object. -/
+theorem regularizedPrimeLogDerivative_analyticAt_centerCorridor
+    {s : ℂ} (hre : 0 < s.re)
+    (him : |s.im| ≤ (13 / 2 : ℝ)) :
+    AnalyticAt ℂ regularizedPrimeLogDerivative s := by
+  have hzeta1 : riemannZeta₁ s ≠ 0 :=
+    riemannZetaOne_ne_zero_of_re_pos_of_abs_im_le hre him
+  have hzeta1Analytic : AnalyticAt ℂ riemannZeta₁ s := by
+    have hglobal : AnalyticOnNhd ℂ riemannZeta₁ Set.univ :=
+      differentiable_riemannZeta₁.differentiableOn.analyticOnNhd isOpen_univ
+    exact hglobal s (by simp)
+  have hquot :
+      AnalyticAt ℂ
+        (fun w : ℂ => deriv riemannZeta₁ w / riemannZeta₁ w) s :=
+    hzeta1Analytic.deriv.div hzeta1Analytic hzeta1
+  unfold regularizedPrimeLogDerivative
+  apply AnalyticAt.congr hquot.neg
+  filter_upwards with w
+  rfl
+
 /-- The radius-5/4 disk around 3/2 is contained in the W9-certified corridor,
 hence the regularized prime logarithmic derivative is analytic there. -/
 theorem regularizedPrimeLogDerivative_analyticOnNhd_ball_threeHalves :
@@ -51,7 +71,7 @@ theorem regularizedPrimeLogDerivative_analyticOnNhd_ball_threeHalves :
     linarith
   have him : |s.im| ≤ (13 / 2 : ℝ) := by
     exact le_of_lt (himAbs.trans (by norm_num))
-  exact regularizedPrimeLogDerivative_analyticAt_corridor hre him
+  exact regularizedPrimeLogDerivative_analyticAt_centerCorridor hre him
 
 /-- All iterated derivatives remain differentiable throughout the transport
 disk. -/
@@ -60,9 +80,9 @@ theorem regularizedPrimeLogDerivative_iteratedDeriv_differentiableOn_ball
     DifferentiableOn ℂ
       (iteratedDeriv n regularizedPrimeLogDerivative)
       (Metric.ball (3 / 2 : ℂ) (5 / 4 : ℝ)) := by
-  exact
-    (regularizedPrimeLogDerivative_analyticOnNhd_ball_threeHalves
-      .iterated_deriv n).differentiableOn
+  have h :=
+    regularizedPrimeLogDerivative_analyticOnNhd_ball_threeHalves
+  exact (h.iterated_deriv n).differentiableOn
 
 /-- Exact Taylor transport, retaining Mathlib's native scalar-action form. -/
 theorem regularizedPrimeLogDerivative_centerTaylor_hasSum_raw
