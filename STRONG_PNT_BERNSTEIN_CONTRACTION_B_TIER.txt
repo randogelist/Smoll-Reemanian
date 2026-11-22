@@ -253,3 +253,20 @@ This is exactly the zero-free analytic corridor needed to cross the former
 zeta pole along the real path between 3/2 and 1/2. Remaining work:
 log-derivative identity, quantitative Taylor/Cauchy bounds, theta-square
 coordinate transport, and Bernstein contraction.
+
+16. EXACT XI LOG-DERIVATIVE INTEGRATION CANDIDATE
+
+Combine the pole-free factor
+  xi(s)=(s/2)*Gamma_R(s)*zeta1(s)
+with
+  Preg(s)=-logDeriv zeta1(s).
+On the W9 corridor Re(s)>0, |Im(s)|<=13/2 all factors are nonzero, hence
+  logDeriv xi(s)=1/s+logDeriv Gamma_R(s)-Preg(s).
+
+At s=3/2 and theta coordinate z=1,
+  actualLogDerivative(1)
+    = 1/2 * [1/(3/2)+logDeriv Gamma_R(3/2)-Preg(3/2)].
+
+This is the exact handoff from the prime-side regularization to the
+literal HVR moment-generating logarithmic derivative. It is not a
+quantitative all-order enclosure or Bernstein contraction.

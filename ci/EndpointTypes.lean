@@ -284,3 +284,26 @@ example {s : ℂ} (hre : 0 < s.re)
     (him : |s.im| ≤ (13 / 2 : ℝ)) :
     riemannZeta₁ s ≠ 0 :=
   riemannZetaOne_ne_zero_of_re_pos_of_abs_im_le hre him
+
+-- Exact pole-removed prime continuation on Re(s)>1.
+example {s : ℂ} (hs : 1 < s.re) :
+    LSeries actualVonMangoldtComplex s - 1 / (s - 1) =
+      regularizedPrimeLogDerivative s :=
+  primePoleSubtraction_eq_regularized hs
+
+-- Exact xi log-derivative decomposition on the W9 zero-free corridor.
+example {s : ℂ} (hre : 0 < s.re)
+    (him : |s.im| ≤ (13 / 2 : ℝ)) :
+    logDeriv AWPIRH.xi s =
+      1 / s + logDeriv Complex.Gammaℝ s -
+        regularizedPrimeLogDerivative s :=
+  xiLogDerivative_eq_archimedean_sub_regularized hre him
+
+-- Literal theta shifted-anchor decomposition.
+example :
+    actualLogDerivative 1 =
+      (1 / 2 : ℂ) *
+        (1 / (3 / 2 : ℂ) +
+          logDeriv Complex.Gammaℝ (3 / 2 : ℂ) -
+          regularizedPrimeLogDerivative (3 / 2 : ℂ)) :=
+  actualLogDerivative_one_eq_archimedean_sub_regularized

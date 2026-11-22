@@ -19,3 +19,5 @@ import SmollReemanian.StrongPNTPrimeAbelEnvelope
 import SmollReemanian.StrongPNTDiscreteTail
 import SmollReemanian.StrongPNTPrimeDerivatives
 import SmollReemanian.StrongPNTXiZetaOneFactor
+import SmollReemanian.StrongPNTZetaOneContinuation
+import SmollReemanian.StrongPNTXiLogDerivative
