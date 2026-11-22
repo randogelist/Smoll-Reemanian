@@ -4,3 +4,5 @@ import SmollReemanian.FiniteObstruction
 import SmollReemanian.WitnessCaller
 
 import SmollReemanian.BernsteinEnergyWindow
+
+import SmollReemanian.BernsteinMomentBridge
