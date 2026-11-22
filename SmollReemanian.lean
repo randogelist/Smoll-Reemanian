@@ -11,3 +11,4 @@ import SmollReemanian.BernsteinMomentBridge
 import SmollReemanian.ActualMomentEnergyWindow
 import SmollReemanian.StrongPNTWindowHarness
 import SmollReemanian.StrongPNTShiftedAnchor
+import SmollReemanian.StrongPNTShiftedZeroFree
