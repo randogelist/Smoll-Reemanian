@@ -19,3 +19,5 @@ import SmollReemanian.StrongPNTDualEnvelopes
 import SmollReemanian.StrongPNTFiniteRowPresieve
 
 import SmollReemanian.StrongPNTGeometricBinomial
+
+import SmollReemanian.StrongPNTDirectSpectralRow
