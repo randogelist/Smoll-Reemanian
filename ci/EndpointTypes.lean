@@ -301,3 +301,13 @@ example (D : StrongPNTMomentEnclosure)
       finiteRowEnergyUpper D.approximation D.error N ≤ 1) :
     _root_.RiemannHypothesis :=
   nativeRH_of_all_finiteRowUpper D hfits
+
+-- Exact cofinal squeezing criterion: no uniform successor is assumed.
+example (u : ℕ → ℝ) (hu : u 0 = 1)
+    (h : CofinalNearOne (rowVariation u)) :
+    ∀ n : ℕ, rowVariation u n = 1 :=
+  all_rowVariation_one_of_cofinalNearOne u hu h
+
+example (h : CofinalNearOne actualVariation) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinal_actualVariation_near_one h
