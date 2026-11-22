@@ -172,3 +172,30 @@ example :
 #check SmollReemanian.nativeRH_of_actualFlux
 #check SmollReemanian.finiteSeedAccepted
 #check SmollReemanian.legacyZeroPacketRejected
+
+-- B-tier finite quadratic Bernstein energy: independent exact-type contracts.
+-- These are unconditional algebraic identities for arbitrary real arrays.
+example (s : Finset ℕ) (a c : ℕ → ℝ) (t : ℝ)
+    (hC : 0 < coeffEnergy s c) :
+    affineEnergy s a c t =
+      (baseEnergy s a - crossEnergy s a c ^ 2 / coeffEnergy s c) +
+      coeffEnergy s c * (t + crossEnergy s a c / coeffEnergy s c) ^ 2 :=
+  BERNSTEIN_ENERGY_WINDOW_GENERAL s a c t hC
+
+example (s : Finset ℕ) (a c : ℕ → ℝ)
+    (hC : 0 < coeffEnergy s c) :
+    0 ≤ baseEnergy s a - crossEnergy s a c ^ 2 / coeffEnergy s c :=
+  BERNSTEIN_ENERGY_MIN_NONNEG s a c hC
+
+example (s : Finset ℕ) (a c : ℕ → ℝ) (t cap : ℝ)
+    (hC : 0 < coeffEnergy s c) :
+    affineEnergy s a c t ≤ cap ↔
+      coeffEnergy s c * (t + crossEnergy s a c / coeffEnergy s c) ^ 2 ≤
+        cap - (baseEnergy s a - crossEnergy s a c ^ 2 / coeffEnergy s c) :=
+  BERNSTEIN_ENERGY_WINDOW_IFF s a c t cap hC
+
+#check SmollReemanian.affineEnergy_expand
+#check SmollReemanian.BERNSTEIN_ENERGY_WINDOW_GENERAL
+#check SmollReemanian.BERNSTEIN_ENERGY_MIN_NONNEG
+#check SmollReemanian.BERNSTEIN_ENERGY_WINDOW_IFF
+#check SmollReemanian.bernsteinEnergyWindowProxy
