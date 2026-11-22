@@ -50,6 +50,9 @@ assumption, candidate, or witness.
 #print axioms SmollReemanian.StrongTheorems.Spectral.dualEnvelopesDoNotCross
 #print axioms SmollReemanian.StrongTheorems.Spectral.dualEnvelope
 #print axioms SmollReemanian.StrongTheorems.Spectral.dualEnvelopeFitsGiveRH
+#print axioms SmollReemanian.StrongTheorems.Spectral.dualEndpointFitGivesEnergyWindow
+#print axioms SmollReemanian.StrongTheorems.Spectral.allDualEndpointFitsGiveRH
+#print axioms SmollReemanian.StrongTheorems.Spectral.cofinalOnLineMassGivesRH
 #print axioms SmollReemanian.StrongTheorems.Packets.rowPacketCheckArithmetic
 #print axioms SmollReemanian.StrongTheorems.Packets.rowPacketNominalVariation
 #print axioms SmollReemanian.StrongTheorems.Packets.rowPacketVariation
@@ -64,3 +67,5 @@ assumption, candidate, or witness.
 #print axioms SmollReemanian.StrongTheorems.Analytic.inverseZeroScaleBound
 #print axioms SmollReemanian.StrongTheorems.Analytic.cauchyDerivativeEnvelope
 #print axioms SmollReemanian.StrongTheorems.Analytic.exactCenterTaylorTransport
+#print axioms SmollReemanian.StrongTheorems.Analytic.squareCoordinateLogDerivative
+#print axioms SmollReemanian.StrongTheorems.Analytic.thetaPrimeCoordinateAtOne

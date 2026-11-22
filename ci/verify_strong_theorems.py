@@ -72,6 +72,9 @@ EXPECTED_TARGETS = [
         "dualEnvelopesDoNotCross",
         "dualEnvelope",
         "dualEnvelopeFitsGiveRH",
+        "dualEndpointFitGivesEnergyWindow",
+        "allDualEndpointFitsGiveRH",
+        "cofinalOnLineMassGivesRH",
     )
 ] + [
     f"SmollReemanian.StrongTheorems.Packets.{name}"
@@ -94,12 +97,18 @@ EXPECTED_TARGETS = [
         "inverseZeroScaleBound",
         "cauchyDerivativeEnvelope",
         "exactCenterTaylorTransport",
+        "squareCoordinateLogDerivative",
+        "thetaPrimeCoordinateAtOne",
     )
 ]
 MODULES = [
     "SmollReemanian.StrongPNTZeroScaleHeight",
     "SmollReemanian.StrongPNTCauchyEnvelope",
     "SmollReemanian.StrongPNTRegularizedCenterTransport",
+    "SmollReemanian.StrongPNTDualWindowFit",
+    "SmollReemanian.StrongPNTOnLineMassSaturation",
+    "SmollReemanian.StrongPNTSquareLogDerivativeBridge",
+    "SmollReemanian.StrongPNTThetaPrimeCoordinate",
     "SmollReemanian.StrongTheoremsFinite",
     "SmollReemanian.StrongTheoremsEnergy",
     "SmollReemanian.StrongTheoremsSpectral",
@@ -108,6 +117,7 @@ MODULES = [
     "SmollReemanian.StrongTheorems",
     "SmollReemanian.StrongTheoremsTypes",
     "SmollReemanian.StrongTheoremsAnalyticTypes",
+    "SmollReemanian.StrongTheoremsRemainingTypes",
     "SmollReemanian.StrongTheoremsAudit",
 ]
 
@@ -209,6 +219,9 @@ def main() -> None:
         ),
         "analytic_exact_types_source_sha256": digest(
             ROOT / "SmollReemanian/StrongTheoremsAnalyticTypes.lean"
+        ),
+        "remaining_exact_types_source_sha256": digest(
+            ROOT / "SmollReemanian/StrongTheoremsRemainingTypes.lean"
         ),
         "RH_PROVED": False,
         "WITNESS_ADMISSION": "OPEN",
