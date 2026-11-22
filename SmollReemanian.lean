@@ -22,3 +22,4 @@ import SmollReemanian.StrongPNTXiZetaOneFactor
 import SmollReemanian.StrongPNTZetaOneContinuation
 import SmollReemanian.StrongPNTXiLogDerivative
 import SmollReemanian.StrongPNTCauchyEnvelope
+import SmollReemanian.StrongPNTTaylorMajorant

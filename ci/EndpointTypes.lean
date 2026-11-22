@@ -319,3 +319,14 @@ example (C : ℝ) (hC : RegularizedPrimeSphereBound C) (n : ℕ) :
     ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
       n.factorial * C / (4 / 3 : ℝ) ^ n :=
   regularizedPrimeLogDerivative_deriv_bound_of_sphereBound C hC n
+
+-- Cauchy sphere data bounds each exact shifted Taylor term.
+example (C : ℝ) (hC : RegularizedPrimeSphereBound C)
+    (n m : ℕ) :
+    ‖regularizedPrimeCenterTaylorTerm n m‖ ≤
+      regularizedPrimeTaylorMajorant C n m :=
+  regularizedPrimeCenterTaylorTerm_norm_le_majorant C hC n m
+
+example (C : ℝ) (hC : RegularizedPrimeSphereBound C) :
+    0 ≤ C :=
+  regularizedPrimeSphereBound_nonneg C hC

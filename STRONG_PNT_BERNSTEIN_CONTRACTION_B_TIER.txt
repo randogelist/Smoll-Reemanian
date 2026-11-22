@@ -291,3 +291,24 @@ with explicit finite C, preferably from classical strong-PNT plus
 archimedean/zeta estimates.
 
 No sphere bound is constructed here; no Bernstein contraction or RH claim.
+
+18. EFFECTIVE TAYLOR COEFFICIENT MAJORANT
+
+For derivative order n and Taylor index m, define
+  T(n,m)=(-1)^m/m! * D^(m+n) regularizedPrime(3/2).
+An explicit sphere bound C on radius R=4/3 gives
+  ||T(n,m)|| <= A_C(n,m)
+where
+  A_C(n,m)
+   = (m!)^(-1) * (m+n)! * C / (4/3)^(m+n).
+
+The ratio is exactly
+  A_C(n,m+1)/A_C(n,m)
+   = (3/4)*(m+n+1)/(m+1)
+when C>0.  Hence for m>=4n the ratio is <=15/16.
+This yields the intended explicit tail estimate
+  sum_{m>=M} A_C(n,m) <= 16*A_C(n,M)
+for M>=4n, once the ratio and shifted geometric-series lemmas are
+formalized.
+
+No numerical C is constructed here.
