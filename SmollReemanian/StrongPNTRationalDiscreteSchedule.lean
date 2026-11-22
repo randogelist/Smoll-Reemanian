@@ -72,7 +72,10 @@ theorem cofinal_actualVariation_of_discreteSoundRationalMassPackets
   have hactual := C.actualVariation_le_target_of_check
     s hMass hNominal hcheck
   refine ⟨C.base.degree, hnC, ?_⟩
-  exact hactual.trans (htarget.trans (add_le_add_left hsmall 1))
+  calc
+    actualVariation C.base.degree ≤ (C.base.target : ℝ) := hactual
+    _ ≤ 1 + (1 : ℝ) / k := htarget
+    _ ≤ 1 + ε := by linarith
 
 /-- One sound accepted finite packet at each integer precision level
 would close the literal RiemannHypothesis proposition by the existing
