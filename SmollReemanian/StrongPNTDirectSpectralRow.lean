@@ -46,7 +46,9 @@ theorem bernsteinWeight_rePower_eq_spectralTerm_re
           (-1 : ℂ) ^ r * (Nat.choose (N - j) r : ℂ) * z ^ r := by
         apply Finset.sum_congr rfl
         intro r hr
-        simp only [one_pow, mul_one, neg_pow]
+        have hz : -z = (-1 : ℂ) * z := by ring
+        rw [hz, mul_pow]
+        simp only [one_pow, mul_one]
         ring
   have hcomplex :
       spectralTerm N j z =
@@ -59,10 +61,14 @@ theorem bernsteinWeight_rePower_eq_spectralTerm_re
     intro r hr
     rw [show j + r + 1 = (j + 1) + r by omega, pow_add]
     ring
+  have hneg (r : ℕ) :
+      (-1 : ℂ) ^ r = (((-1 : ℝ) ^ r) : ℂ) := by
+    simpa using (Complex.ofReal_pow (-1 : ℝ) r).symm
+  simp_rw [hneg] at hcomplex
   have hreal := congrArg Complex.re hcomplex
-  simp only [Complex.re_sum, Complex.mul_re, Complex.ofReal_natCast,
-    Complex.ofReal_neg, Complex.ofReal_one, Complex.ofReal_pow,
-    Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero] at hreal
+  simp only [Complex.re_sum, Complex.mul_re, Complex.ofReal_re,
+    Complex.ofReal_im, mul_zero, sub_zero, zero_mul,
+    Finset.sum_const_zero] at hreal
   unfold bernsteinWeight
   rw [Finset.mul_sum]
   simpa [mul_assoc, mul_comm, mul_left_comm] using hreal.symm
