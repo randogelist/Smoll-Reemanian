@@ -1,6 +1,5 @@
 import SmollReemanian.StrongPNTSpectralEnclosure
 import W9Certificate.Actual
-import Mathlib.Tactic.Nlinarith
 
 /-!
 # Automatic spectral tail bounds from the W9 cone
