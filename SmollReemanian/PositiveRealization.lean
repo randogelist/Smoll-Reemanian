@@ -42,13 +42,13 @@ instance : IsProbabilityMeasure R.measure := R.probability
 
 /-- Probability normalization fixes moment zero only. -/
 theorem moment_zero : u 0 = 1 := by
-  simpa using (R.moment 0).symm
+  simpa using (PositiveRealization.moment R 0).symm
 
 /-- Every power is integrable because its norm is at most one almost everywhere. -/
 theorem integrable_pow (n : ℕ) : Integrable (fun x : ℝ => x ^ n) R.measure := by
   apply (integrable_const (1 : ℝ)).mono'
   · exact (continuous_id.pow n).aestronglyMeasurable
-  · filter_upwards [R.unitInterval] with x hx
+  · filter_upwards [PositiveRealization.unitInterval R] with x hx
     rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hx.1 n)]
     have hbound : ∀ k : ℕ, x ^ k ≤ 1 := by
       intro k
@@ -66,9 +66,9 @@ theorem integrable_polynomial (p : Polynomial ℝ) :
     Integrable (fun x : ℝ => Polynomial.eval x p) R.measure := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
-      simpa only [Polynomial.eval_add] using hp.add hq
+      simpa only [Polynomial.eval_add, Pi.add_apply] using hp.add hq
   | monomial n c =>
-      simpa only [Polynomial.eval_monomial] using (R.integrable_pow n).const_mul c
+      simpa only [Polynomial.eval_monomial] using (integrable_pow R n).const_mul c
 
 /-- All-order ordinary moment calibration extends to every polynomial. -/
 theorem integral_polynomial (p : Polynomial ℝ) :
@@ -76,34 +76,34 @@ theorem integral_polynomial (p : Polynomial ℝ) :
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
       simp only [Polynomial.eval_add,
-        integral_add (R.integrable_polynomial p) (R.integrable_polynomial q),
+        integral_add (integrable_polynomial R p) (integrable_polynomial R q),
         map_add, hp, hq]
   | monomial n c =>
       simp only [Polynomial.eval_monomial, integral_const_mul,
-        R.moment, momentFunctional_monomial]
+        PositiveRealization.moment R, momentFunctional_monomial]
 
 /-- The calibrated functional is nonnegative on polynomials nonnegative on `[0,1]`. -/
 theorem momentFunctional_nonneg_of_nonneg (p : Polynomial ℝ)
     (hp : ∀ x : ℝ, x ∈ Set.Icc (0 : ℝ) 1 → 0 ≤ Polynomial.eval x p) :
     0 ≤ momentFunctional u p := by
-  rw [← R.integral_polynomial p]
+  rw [← integral_polynomial R p]
   apply integral_nonneg_of_ae
-  filter_upwards [R.unitInterval] with x hx
+  filter_upwards [PositiveRealization.unitInterval R] with x hx
   exact hp x hx
 
 /-- The Bernstein weights are the integrals of their nonnegative basis polynomials. -/
 theorem bernstein_integral (N j : ℕ) :
     (∫ x, (N.choose j : ℝ) * x ^ j * (1 - x) ^ (N - j) ∂R.measure) =
       bernsteinWeight u N j := by
-  have h := R.integral_polynomial (bernsteinPolynomial ℝ N j)
+  have h := integral_polynomial R (bernsteinPolynomial ℝ N j)
   rw [momentFunctional_bernsteinPolynomial] at h
   simpa [bernsteinPolynomial] using h
 
 /-- A single positive realization supplies every Bernstein row sign. -/
 theorem bernsteinWeight_nonneg (N j : ℕ) : 0 ≤ bernsteinWeight u N j := by
-  rw [← R.bernstein_integral N j]
+  rw [← bernstein_integral R N j]
   apply integral_nonneg_of_ae
-  filter_upwards [R.unitInterval] with x hx
+  filter_upwards [PositiveRealization.unitInterval R] with x hx
   exact mul_nonneg
     (mul_nonneg (Nat.cast_nonneg (N.choose j)) (pow_nonneg hx.1 j))
     (pow_nonneg (sub_nonneg.mpr hx.2) (N - j))
@@ -114,8 +114,8 @@ theorem cancellationDefect_eq_zero (n j : ℕ) (hj : j ≤ n) :
   have hjR : (j : ℝ) ≤ n := by exact_mod_cast hj
   have ha : 0 ≤ (n : ℝ) + 1 - j := by linarith
   have hb : 0 ≤ (j : ℝ) + 1 := by positivity
-  have hleft := R.bernsteinWeight_nonneg (n + 1) j
-  have hright := R.bernsteinWeight_nonneg (n + 1) (j + 1)
+  have hleft := bernsteinWeight_nonneg R (n + 1) j
+  have hright := bernsteinWeight_nonneg R (n + 1) (j + 1)
   unfold cancellationDefect
   rw [abs_of_nonneg hleft, abs_of_nonneg hright,
     abs_of_nonneg (add_nonneg (mul_nonneg ha hleft) (mul_nonneg hb hright))]
@@ -133,9 +133,9 @@ theorem mean_square_le_second : (u 1) ^ 2 ≤ u 2 := by
       ring
     rw [heq]
     exact sq_nonneg _
-  have h := R.momentFunctional_nonneg_of_nonneg p hp
+  have h := momentFunctional_nonneg_of_nonneg R p hp
   simp only [p, map_add, momentFunctional_monomial] at h
-  rw [R.moment_zero] at h
+  rw [moment_zero R] at h
   nlinarith
 
 end PositiveRealization
@@ -146,14 +146,14 @@ abbrev ActualPositiveRealization := PositiveRealization actualNormalizedMoment
 /-- Actual row positivity follows from the explicit realization premise. -/
 theorem actualWeight_nonneg_of_realization (R : ActualPositiveRealization) (N j : ℕ) :
     0 ≤ actualWeight N j :=
-  R.bernsteinWeight_nonneg N j
+  PositiveRealization.bernsteinWeight_nonneg R N j
 
 /-- A positive actual realization gives the zero-budget, zero-flux inequality at every row. -/
 theorem actual_fluxGood_zero_of_realization (R : ActualPositiveRealization) (n : ℕ) :
     W9Certificate.Forward.FluxGood 0 (fun _ _ => 0) n := by
   constructor
   · intro j hj
-    rw [R.cancellationDefect_eq_zero n j hj]
+    rw [PositiveRealization.cancellationDefect_eq_zero R n j hj]
     simp
   · simp
 
