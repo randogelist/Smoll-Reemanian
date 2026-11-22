@@ -31,6 +31,8 @@ import SmollReemanian.StrongPNTTaylorContracts
 import SmollReemanian.StrongPNTPrimeAbelEnvelope
 import SmollReemanian.StrongPNTDiscreteTail
 import SmollReemanian.StrongPNTPrimeDerivatives
+import SmollReemanian.StrongPNTPoleSubtraction
 import SmollReemanian.StrongPNTXiZetaOneFactor
 import SmollReemanian.StrongPNTZetaOneContinuation
+import SmollReemanian.StrongPNTRegularizedPrimeDerivatives
 import SmollReemanian.StrongPNTXiLogDerivative
