@@ -87,14 +87,27 @@ EXPECTED_TARGETS = [
         "discretePacketsGiveCofinalVariation",
         "discretePacketsGiveRH",
     )
+] + [
+    f"SmollReemanian.StrongTheorems.Analytic.{name}"
+    for name in (
+        "zeroScaleOutsideW9Radius",
+        "inverseZeroScaleBound",
+        "cauchyDerivativeEnvelope",
+        "exactCenterTaylorTransport",
+    )
 ]
 MODULES = [
+    "SmollReemanian.StrongPNTZeroScaleHeight",
+    "SmollReemanian.StrongPNTCauchyEnvelope",
+    "SmollReemanian.StrongPNTRegularizedCenterTransport",
     "SmollReemanian.StrongTheoremsFinite",
     "SmollReemanian.StrongTheoremsEnergy",
     "SmollReemanian.StrongTheoremsSpectral",
     "SmollReemanian.StrongTheoremsPackets",
+    "SmollReemanian.StrongTheoremsAnalytic",
     "SmollReemanian.StrongTheorems",
     "SmollReemanian.StrongTheoremsTypes",
+    "SmollReemanian.StrongTheoremsAnalyticTypes",
     "SmollReemanian.StrongTheoremsAudit",
 ]
 
@@ -193,6 +206,9 @@ def main() -> None:
         "audit_source_sha256": digest(source),
         "exact_types_source_sha256": digest(
             ROOT / "SmollReemanian/StrongTheoremsTypes.lean"
+        ),
+        "analytic_exact_types_source_sha256": digest(
+            ROOT / "SmollReemanian/StrongTheoremsAnalyticTypes.lean"
         ),
         "RH_PROVED": False,
         "WITNESS_ADMISSION": "OPEN",
