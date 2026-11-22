@@ -17,6 +17,7 @@ import SmollReemanian.StrongPNTConeSchedule
 import SmollReemanian.StrongPNTDualEnvelopes
 import SmollReemanian.StrongPNTFiniteRowPresieve
 import SmollReemanian.StrongPNTGeometricBinomial
+import SmollReemanian.StrongPNTDirectSpectralRow
 import SmollReemanian.StrongPNTFiniteMassBound
 import SmollReemanian.StrongPNTMassGeometric
 import SmollReemanian.StrongPNTRationalRowPacket
