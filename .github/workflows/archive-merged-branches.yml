@@ -1,4 +1,4 @@
-name: Archive merged Smoll branch tips with SHA-pinned tags
+name: Archive merged and superseded Smoll branch tips with SHA-pinned tags
 
 on:
   push:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   archive:
-    name: Archive 14 verified ancestors, then lease-delete their branch refs
+    name: Tag and retire 14 main ancestors plus 3 verified successor ancestors
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -44,6 +44,22 @@ jobs:
             | tee maintenance-results/archive-status.txt
           grep -E '^SMOLL_ARCHIVE_REFS=PASS' maintenance-results/archive-status.txt
 
+      - name: Revalidate three superseded research branches and retained successors
+        run: |
+          set -euo pipefail
+          mkdir -p maintenance-results/superseded
+          python3 maintenance/archive-2026-11-22/archive_superseded_branches.py preflight \
+            | tee maintenance-results/superseded/preflight-status.txt
+          grep -E '^SMOLL_SUPERSEDED_PREFLIGHT=PASS' \
+            maintenance-results/superseded/preflight-status.txt
+
+      - name: Archive three superseded tips only with verified retained successors
+        run: |
+          set -euo pipefail
+          python3 maintenance/archive-2026-11-22/archive_superseded_branches.py archive \
+            | tee maintenance-results/superseded/archive-status.txt
+          grep -E '^SMOLL_SUPERSEDED_ARCHIVE=PASS' \
+            maintenance-results/superseded/archive-status.txt
       - name: Publish branch cleanup evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

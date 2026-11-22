@@ -1,0 +1,26 @@
+{
+  "schema": "SMOLL_SUPERSEDED_BRANCHES_V1",
+  "repo": "randogelist/Smoll-Reemanian",
+  "archive_tag_prefix": "archive/2026-11-22/heads",
+  "basis": "Each exact old tip is an ancestor of the exact retained successor; successor branch remains live. They may contain unique work relative to main.",
+  "candidates": [
+    {
+      "name": "codex/bernstein-energy-audit-support",
+      "sha": "5b1858b25a414ed4401abf74311a53bd5b010a32",
+      "retained_successor": "codex/bernstein-moment-window-bridge",
+      "successor_sha": "d46c53b7640c870396068c0dbcbcacd4abc541d8"
+    },
+    {
+      "name": "codex/strong-pnt-geometric-cofinal",
+      "sha": "9f0943c66e362dccb90a50525f862fcdb939b4a4",
+      "retained_successor": "codex/strong-pnt-finite-mass-cofinal",
+      "successor_sha": "66a53ada2d7c89ff3e0ee71fdf160885c6e01e5d"
+    },
+    {
+      "name": "codex/strong-pnt-dual-envelope",
+      "sha": "c4ca795c4327cae55e3abeb964e7b920f827e970",
+      "retained_successor": "codex/strong-pnt-on-line-mass-saturation",
+      "successor_sha": "9e43a67ef6031bf9ecbebd08e3efedd891507b39"
+    }
+  ]
+}
