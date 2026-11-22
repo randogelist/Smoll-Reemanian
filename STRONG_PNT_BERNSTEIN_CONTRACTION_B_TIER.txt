@@ -270,3 +270,25 @@ At s=3/2 and theta coordinate z=1,
 This is the exact handoff from the prime-side regularization to the
 literal HVR moment-generating logarithmic derivative. It is not a
 quantitative all-order enclosure or Bernstein contraction.
+
+15. EXACT REGULARIZED-PRIME TRANSPORT TO THE CRITICAL CENTER
+
+The W9 zero-free corridor contains the disk
+  B(3/2,5/4) subset {Re(s)>0, |Im(s)|<=13/2},
+and 1/2 lies in that disk.
+
+Hence, for every n>=0,
+  D^n regularizedPrime(1/2)
+   = sum_{m>=0} (-1)^m/m! *
+       D^(m+n) regularizedPrime(3/2).
+
+This closes the NONQUANTITATIVE analytic-continuation edge.  The still-open
+certificate problem is effective truncation: produce a terminating bound on
+the Taylor tail, derived from finite prime data + classical strong-PNT +
+W9/xi growth data, tight enough to fit the Bernstein moment windows.
+
+FIRST_DERIVATION_OBSTRUCTION:
+  BLOCKED_EDGE=EXACT_CENTER_TAYLOR_TO_FINITE_CERTIFIED_REMAINDER
+  CAUSE=ANALYTICITY_GIVES_CONVERGENCE_BUT_NO_EXPLICIT_UNIFORM_TAIL_CONSTANT
+  UNRESOLVED_REQUIREMENT=EFFECTIVE_LARGE_DISK_BOUND_OR_EQUIVALENT_KERNEL_CONTRACTION
+No RH admission follows from exact HasSum alone.

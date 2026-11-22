@@ -307,3 +307,20 @@ example :
           logDeriv Complex.Gammaℝ (3 / 2 : ℂ) -
           regularizedPrimeLogDerivative (3 / 2 : ℂ)) :=
   actualLogDerivative_one_eq_archimedean_sub_regularized
+
+-- W9 zero-free data gives an exact prime-continuation disk crossing s=1.
+example :
+    AnalyticOnNhd ℂ regularizedPrimeLogDerivative
+      (Metric.ball (3 / 2 : ℂ) (5 / 4 : ℝ)) :=
+  regularizedPrimeLogDerivative_analyticOnNhd_ball_threeHalves
+
+-- Every center derivative is the exact Taylor sum of shifted prime derivatives.
+example (n : ℕ) :
+    HasSum
+      (fun m : ℕ =>
+        (m.factorial : ℂ)⁻¹ *
+          ((-1 : ℂ) ^ m *
+            iteratedDeriv (m + n)
+              regularizedPrimeLogDerivative (3 / 2 : ℂ)))
+      (iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)) :=
+  regularizedPrimeLogDerivative_centerTaylor_hasSum n
