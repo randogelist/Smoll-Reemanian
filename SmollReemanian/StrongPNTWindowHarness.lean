@@ -66,7 +66,6 @@ theorem actualMomentEnergyWindow_of_strongPNTWindowFit
     ActualMomentEnergyWindow N := by
   have hcoeff : 0 ≤ actualMomentWindowCoeff N := by
     exact (bernsteinLeadingCoeff_energy_pos N).le
-  have herr : 0 ≤ D.error N := D.error_nonneg N
   have htriangle :
       |actualNormalizedMoment N + actualMomentWindowCenter N| ≤
         |D.approximation N + actualMomentWindowCenter N| + D.error N := by
@@ -78,10 +77,10 @@ theorem actualMomentEnergyWindow_of_strongPNTWindowFit
               ring
       _ ≤ |actualNormalizedMoment N - D.approximation N| +
             |D.approximation N + actualMomentWindowCenter N| :=
-          abs_add _ _
+          abs_add_le _ _
       _ ≤ D.error N +
             |D.approximation N + actualMomentWindowCenter N| :=
-          add_le_add_right (D.encloses_actual_moment N) _
+          add_le_add (D.encloses_actual_moment N) (le_refl _)
       _ = |D.approximation N + actualMomentWindowCenter N| + D.error N := by
           ring
   have hsquare :
