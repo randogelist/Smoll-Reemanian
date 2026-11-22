@@ -326,3 +326,19 @@ example (s : Finset ActualPairIndex) (N : ℕ)
         (coneMomentEnclosure s).approximation (coneResidualBound s) N ≤ 1) :
     ActualMomentEnergyWindow N :=
   actualMomentEnergyWindow_of_geometricFiniteRowUpper s N hfit
+
+-- Exact cofinal conditional endpoint: the actual row is bounded by a
+-- finite nominal canonical zero prefix and the geometric error budget.
+example (s : Finset ActualPairIndex) (N : ℕ) :
+    actualVariation N ≤
+      rowVariation (coneMomentEnclosure s).approximation N +
+        coneResidualBound s * (1 + 2 * coneResidualBound s) ^ N :=
+  actualVariation_le_cone_nominal_plus_geometric s N
+
+example (h : CofinalNearOne actualVariation) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinal_actualVariation_near_one h
+
+example (h : CofinalGeometricSpectralSqueeze) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinalGeometricSpectralSqueeze h
