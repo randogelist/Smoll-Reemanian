@@ -1,0 +1,70 @@
+name: Archive merged Smoll branch tips with SHA-pinned tags
+
+on:
+  push:
+    branches:
+      - maintenance/archive-merged-20261122
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: archive-merged-smoll-20261122
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    name: Archive 14 verified ancestors, then lease-delete their branch refs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout exact maintenance revision with authenticated git
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Revalidate all fourteen branch tips without mutating refs
+        run: |
+          set -euo pipefail
+          python3 maintenance/archive-2026-11-22/archive_merged_branches.py preflight \
+            | tee maintenance-results/preflight-status.txt
+          grep -E '^SMOLL_ARCHIVE_PREFLIGHT=PASS' maintenance-results/preflight-status.txt
+
+      - name: Create all archival tags and lease-delete only the confirmed branches
+        run: |
+          set -euo pipefail
+          python3 maintenance/archive-2026-11-22/archive_merged_branches.py archive \
+            | tee maintenance-results/archive-status.txt
+          grep -E '^SMOLL_ARCHIVE_REFS=PASS' maintenance-results/archive-status.txt
+
+      - name: Publish branch cleanup evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smoll-archived-merged-branches-${{ github.sha }}-${{ github.run_attempt }}
+          path: maintenance-results/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Summarize archive state
+        if: always()
+        run: |
+          {
+            echo '## Smoll-Reemanian branch retirement'
+            echo
+            echo 'No mathematical files, Lean sources, or default-branch refs changed.'
+            echo 'Each retired branch tip is preserved at an exact-SHA archive tag.'
+            echo 'Deletions require a current main-ancestor check and force-with-lease.'
+            echo
+            if test -f maintenance-results/archive-status.txt; then
+              echo '```text'
+              tail -n 20 maintenance-results/archive-status.txt
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

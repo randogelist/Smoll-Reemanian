@@ -1,0 +1,66 @@
+{
+  "schema": "SMOLL_ARCHIVAL_CANDIDATES_V1",
+  "repo": "randogelist/Smoll-Reemanian",
+  "archive_tag_prefix": "archive/2026-11-22/heads",
+  "audit_date": "2026-11-22",
+  "basis": "Each branch is 0 commits ahead of main and is confirmed ancestor of main by GitHub compare.",
+  "expected_main_at_audit": "5f6c06d590889f36d26729b73a2003eab624340e",
+  "candidates": [
+    {
+      "name": "codex/main-runner-hardening",
+      "sha": "8ffc265c5d7f3d8ab37df2aa311fc8c9ec438f39"
+    },
+    {
+      "name": "codex/checker-grammar-no-go-ci",
+      "sha": "01b92058f18df9ee5b6335aaec14c34a0ccafaaf"
+    },
+    {
+      "name": "codex/energy-window-main-integration",
+      "sha": "52bbdbc6106e6ac74d4eaf7772d11c0c9995ba85"
+    },
+    {
+      "name": "codex/strong-pnt-abel-tail-caller",
+      "sha": "8f8cd487292ebe84ea27540a6cd2eb0a3c7e13ee"
+    },
+    {
+      "name": "codex/strong-pnt-bernstein-contraction",
+      "sha": "f362fbdbf723662bc703500fc2b27ea9c90fa1d5"
+    },
+    {
+      "name": "codex/strong-pnt-cone-schedule",
+      "sha": "985207c769104304ab51d1511ab39357e00a26dc"
+    },
+    {
+      "name": "codex/strong-pnt-finite-row-presieve",
+      "sha": "e0199bcb89a8b3ace45afdb1e2fed8992bea9146"
+    },
+    {
+      "name": "codex/strong-pnt-geometric-binomial",
+      "sha": "05bbb46a3736fd5adbeb5541daf4d0d7dc6cf25e"
+    },
+    {
+      "name": "codex/strong-pnt-mass-geometric",
+      "sha": "d46a58ff8d01ae156502f29425e9fbbf2575f4ad"
+    },
+    {
+      "name": "codex/strong-pnt-prime-series-derivatives",
+      "sha": "683553dc24f295133ec8296950c7eae5e158fe05"
+    },
+    {
+      "name": "codex/strong-pnt-rational-discrete-schedule",
+      "sha": "5815909abd12d62a45d46a63e1f6a94b46e17aaf"
+    },
+    {
+      "name": "codex/strong-pnt-rational-mass-check",
+      "sha": "ff9feb3fa7ab71c8239a882142c3e0006a6849f3"
+    },
+    {
+      "name": "codex/strong-pnt-xi-logderivative",
+      "sha": "c0bacd0b1329052b29941fdbfe5f90460f4d5698"
+    },
+    {
+      "name": "codex/strong-pnt-xi-zeta1-factor",
+      "sha": "50b1244d5de977869e5c8dc69cf38aa9e3f04d5c"
+    }
+  ]
+}
