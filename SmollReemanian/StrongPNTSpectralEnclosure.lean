@@ -31,9 +31,11 @@ open RH_HilbertLimit
 
 abbrev ActualPairIndex := AngularMaster.ActualPairIndex
 
-/-- Canonical indices omitted by a finite spectral set. -/
+/-- Canonical indices omitted by a finite spectral set.  The definition is
+literally Mathlib's complement subtype, so its finite-sum split applies without
+an additional equivalence transport. -/
 abbrev SpectralOutside (s : Finset ActualPairIndex) : Type :=
-  {i : ActualPairIndex // i ∉ s}
+  ↥((s : Set ActualPairIndex)ᶜ)
 
 /-- A finite canonical-node set together with uniform geometric tail data.
 The fields are semantic source obligations; the later raw certificate will
