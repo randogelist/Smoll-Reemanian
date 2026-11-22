@@ -49,7 +49,6 @@ theorem xi_eq_s_div_two_mul_gammaR_mul_zetaOne_of_re_pos
       riemannZeta_eq_inv_sub_mul h1]
     have hsub : s - 1 ≠ 0 := sub_ne_zero.mpr h1
     field_simp [hsub]
-    ring
 
 /-- W9 forces the entire pole-removed zeta factor to be nonzero in the
 low-height right-half-plane strip. -/
