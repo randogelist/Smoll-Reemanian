@@ -99,4 +99,37 @@ theorem regularizedPrimeLogDerivative_deriv_bound_of_sphereBound
     Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le
       n (by norm_num : (0 : ℝ) < 4 / 3) hdiff hC
 
+/-- Compactness of the certified boundary sphere guarantees existence of
+some finite nonnegative sphere bound.  This theorem is intentionally
+non-effective: it does not compute or finitely certify the constant. -/
+theorem exists_regularizedPrimeSphereBound :
+    ∃ C : ℝ, 0 ≤ C ∧ RegularizedPrimeSphereBound C := by
+  let S : Set ℂ := Metric.sphere (3 / 2 : ℂ) (4 / 3 : ℝ)
+  have hScompact : IsCompact S := by
+    simpa [S] using
+      (Metric.isCompact_sphere (3 / 2 : ℂ) (4 / 3 : ℝ))
+  have hSnonempty : S.Nonempty := by
+    simpa [S] using
+      (NormedSpace.sphere_nonempty.mpr
+        (by norm_num : (0 : ℝ) ≤ 4 / 3))
+  have hcont :
+      ContinuousOn (fun s : ℂ => ‖regularizedPrimeLogDerivative s‖) S := by
+    have hd :=
+      regularizedPrimeLogDerivative_differentiableOn_closedBall_fourThirds
+    have hc :
+        ContinuousOn regularizedPrimeLogDerivative
+          (Metric.closedBall (3 / 2 : ℂ) (4 / 3 : ℝ)) :=
+      hd.continuousOn
+    have hsphere :
+        S ⊆ Metric.closedBall (3 / 2 : ℂ) (4 / 3 : ℝ) := by
+      intro s hs
+      exact Metric.sphere_subset_closedBall (by simpa [S] using hs)
+    exact continuous_norm.comp_continuousOn (hc.mono hsphere)
+  obtain ⟨x, hxS, hxmax⟩ :=
+    hScompact.exists_isMaxOn hSnonempty hcont
+  refine ⟨‖regularizedPrimeLogDerivative x‖, norm_nonneg _, ?_⟩
+  intro s hs
+  exact hxmax (by simpa [S] using hs)
+
+
 end SmollReemanian
