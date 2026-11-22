@@ -292,3 +292,22 @@ FIRST_DERIVATION_OBSTRUCTION:
   CAUSE=ANALYTICITY_GIVES_CONVERGENCE_BUT_NO_EXPLICIT_UNIFORM_TAIL_CONSTANT
   UNRESOLVED_REQUIREMENT=EFFECTIVE_LARGE_DISK_BOUND_OR_EQUIVALENT_KERNEL_CONTRACTION
 No RH admission follows from exact HasSum alone.
+
+17. CLOSED-FORM CONSEQUENCE OF A UNIFORM CAUCHY SPHERE BOUND
+
+For the n-th center derivative the Taylor/Cauchy term has the exact
+negative-binomial majorant
+  n! * C * (3/4)^n * choose(m+n,n) * (3/4)^m.
+Using
+  sum_m choose(m+n,n) r^m = (1-r)^(-(n+1))
+at r=3/4 gives
+  ||D^n regularizedPrime(1/2)|| <= 4*n!*C*3^n.
+
+This exposes a limitation of a degree-independent sphere bound:
+after dividing by n!, the resulting center coefficient still grows like 3^n.
+Whether the normalization by actualKappa and the archimedean/theta coordinate
+can absorb this is a separate quantitative question. A sharper certificate
+may need degree-dependent contour radii or kernel-specific contraction,
+not just a uniform C.
+
+The sphere-bound construction itself remains OPEN.

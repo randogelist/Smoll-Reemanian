@@ -22,3 +22,5 @@ import SmollReemanian.StrongPNTXiZetaOneFactor
 import SmollReemanian.StrongPNTZetaOneContinuation
 import SmollReemanian.StrongPNTXiLogDerivative
 import SmollReemanian.StrongPNTRegularizedCenterTransport
+import SmollReemanian.StrongPNTCauchyEnvelope
+import SmollReemanian.StrongPNTCauchyCenterBound

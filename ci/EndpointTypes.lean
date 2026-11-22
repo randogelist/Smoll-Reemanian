@@ -324,3 +324,10 @@ example (n : ℕ) :
               regularizedPrimeLogDerivative (3 / 2 : ℂ)))
       (iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)) :=
   regularizedPrimeLogDerivative_centerTaylor_hasSum n
+
+-- One explicit sphere constant controls all center derivatives.
+example (C : ℝ) (hC0 : 0 ≤ C)
+    (hC : RegularizedPrimeSphereBound C) (n : ℕ) :
+    ‖iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)‖ ≤
+      4 * (n.factorial : ℝ) * C * 3 ^ n :=
+  regularizedPrime_center_deriv_bound_of_sphereBound C hC0 hC n
