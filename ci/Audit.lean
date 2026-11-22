@@ -74,3 +74,9 @@ import SmollReemanian
 #print axioms SmollReemanian.nativeRH_of_strongPNTBernsteinContraction
 #print axioms SmollReemanian.nativeRH_of_strongPNTAllWindowFits
 #print axioms SmollReemanian.actualMomentEnergyWindow_ten_of_strongPNTWindowFit
+
+#print axioms SmollReemanian.centeredXi_hasDerivAt_one
+#print axioms SmollReemanian.complexSqrt_hasDerivAt_one
+#print axioms SmollReemanian.theta_hasDerivAt_one
+#print axioms SmollReemanian.actualLogDerivative_one_eq_xiLogDerivative
+#print axioms SmollReemanian.vonMangoldt_logDerivative_threeHalves
