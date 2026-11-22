@@ -244,11 +244,13 @@ private theorem bad_nextFlux (g : GeneratorExpr) :
     (nextFluxExpr g).evalUnder (badValuation g) = g.evalReal 9 0 := by
   simp [nextFluxExpr, anchoredGeneratorAt, GeneratorExpr.toFixed_evalUnder,
     indexRow, indexCol, FixedExpr.evalUnder, badValuation]
+  norm_num
 
 private theorem bad_nextFluxSucc (g : GeneratorExpr) :
     (nextFluxSuccExpr g).evalUnder (badValuation g) = g.evalReal 9 1 := by
   simp [nextFluxSuccExpr, anchoredGeneratorAt, GeneratorExpr.toFixed_evalUnder,
     indexRow, indexCol, FixedExpr.evalUnder, badValuation]
+  norm_num
 
 /-- Every listed native premise is nonnegative under the abstract valuation. -/
 private theorem bad_premises_nonneg (g : GeneratorExpr) (c : PremiseCode) :
