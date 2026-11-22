@@ -272,3 +272,15 @@ example (k : ℕ) :
         LSeries ((LSeries.logMul^[k]) actualVonMangoldtComplex)
           (3 / 2 : ℂ) :=
   actualVonMangoldt_LSeries_iteratedDeriv_threeHalves k
+
+-- Pole-free xi factorization on the open right half-plane.
+example {s : ℂ} (hs : 0 < s.re) :
+    AWPIRH.xi s =
+      (s / 2) * Complex.Gammaℝ s * riemannZeta₁ s :=
+  xi_eq_s_div_two_mul_gammaR_mul_zetaOne_of_re_pos hs
+
+-- W9 zero-free strip for the regularized zeta factor.
+example {s : ℂ} (hre : 0 < s.re)
+    (him : |s.im| ≤ (13 / 2 : ℝ)) :
+    riemannZeta₁ s ≠ 0 :=
+  riemannZetaOne_ne_zero_of_re_pos_of_abs_im_le hre him

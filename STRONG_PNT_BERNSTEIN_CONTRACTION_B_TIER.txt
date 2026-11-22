@@ -237,3 +237,19 @@ derivative theorem at s=3/2.
 This provides exact log-weighted prime Dirichlet derivatives. The
 completed-xi/gamma logarithmic derivative conversion and center
 Taylor remainder are distinct and remain OPEN; no closure inference.
+
+15. POLE-FREE XI / ZETA-ONE FACTORIZATION CANDIDATE
+
+Pinned Mathlib's entire riemannZeta₁ satisfies zeta(s)=(s-1)^(-1)zeta1(s)
+away from s=1 and zeta1(1)=1.  Algebraically this yields on Re(s)>0
+(including s=1 by direct regularized evaluation)
+  xi(s) = (s/2) * Gamma_R(s) * zeta1(s).
+
+W9 proves every actual xi zero has |Im s|>13/2. Therefore on
+  Re(s)>0 and |Im s|<=13/2
+one has zeta1(s) != 0.
+
+This is exactly the zero-free analytic corridor needed to cross the former
+zeta pole along the real path between 3/2 and 1/2. Remaining work:
+log-derivative identity, quantitative Taylor/Cauchy bounds, theta-square
+coordinate transport, and Bernstein contraction.
