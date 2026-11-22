@@ -8,12 +8,12 @@ All exact tips are tagged before any force-with-lease branch deletion.
 """
 from __future__ import annotations
 
-import json
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 
 import archive_merged_branches as common
@@ -189,6 +189,30 @@ def review() -> tuple[str, list[dict], list[dict]]:
     return main_sha, eligible, skipped
 
 
+def archive_with_ref_visibility_retry(eligible: list[dict]) -> dict:
+    try:
+        return common.archive(eligible)
+    except SystemExit as exc:
+        if "deleted branch still resolves:" not in str(exc):
+            raise
+        # Git's authenticated delete can complete before the REST ref endpoint
+        # reflects the 404. Reconcile exact tags and live refs after propagation.
+        time.sleep(5)
+        reconciled = []
+        for entry in eligible:
+            tag_ref = common.remote_ref("tags", entry["tag"])
+            if tag_ref is None or tag_ref["object"]["sha"] != entry["sha"]:
+                common.reject("missing exact archive after deletion retry: " + entry["name"])
+            live_ref = common.remote_ref("heads", entry["name"])
+            if live_ref is None:
+                reconciled.append({**entry, "status": "already_archived"})
+            elif live_ref["object"]["sha"] == entry["sha"]:
+                reconciled.append({**entry, "status": "eligible"})
+            else:
+                common.reject("branch moved during deletion retry: " + entry["name"])
+        return common.archive(reconciled)
+
+
 def main() -> None:
     if len(sys.argv) != 2 or sys.argv[1] not in ("preflight", "archive"):
         common.reject("usage: archive_content_subsumed_branches.py preflight|archive")
@@ -201,12 +225,15 @@ def main() -> None:
     print("SMOLL_CONTENT_SWEEP_PREFLIGHT=PASS|ELIGIBLE=%d|SKIPPED=%d" %
           (len(eligible), len(skipped)), flush=True)
     if sys.argv[1] == "archive":
-        result = common.archive(eligible)
+        result = archive_with_ref_visibility_retry(eligible)
         common.write_json("content-subsumed-results.json", result)
-        if len(result["deleted_branches"]) != len(eligible):
+        completed = (len(result["deleted_branches"]) +
+                     len(result["already_archived"]))
+        if completed != len(eligible):
             common.reject("incomplete content-subsumed branch retirement")
-        print("SMOLL_CONTENT_SWEEP_ARCHIVE=PASS|RETIRED=%d" %
-              len(result["deleted_branches"]), flush=True)
+        print("SMOLL_CONTENT_SWEEP_ARCHIVE=PASS|RETIRED=%d|RECONCILED=%d" %
+              (len(result["deleted_branches"]),
+               len(result["already_archived"])), flush=True)
 
 
 if __name__ == "__main__":
