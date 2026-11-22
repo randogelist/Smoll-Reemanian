@@ -31,6 +31,10 @@ open RH_HilbertLimit
 
 abbrev ActualPairIndex := AngularMaster.ActualPairIndex
 
+/-- Canonical indices omitted by a finite spectral prefix. -/
+abbrev SpectralOutside (s : Finset ActualPairIndex) : Type :=
+  {i : ActualPairIndex // i ∉ s}
+
 /-- A finite canonical-node prefix together with uniform geometric tail data.
 The fields are semantic source obligations; the later raw certificate will
 encode the prefix and rational bounds separately. -/
@@ -41,11 +45,9 @@ structure StrongPNTSpectralTailData where
   radius_nonneg : 0 ≤ radius
   mass_nonneg : 0 ≤ mass
   outside_norm_le :
-    ∀ i : ↥((prefix : Set ActualPairIndex)ᶜ),
-      ‖canonicalNode i.1‖ ≤ radius
+    ∀ i : SpectralOutside prefix, ‖canonicalNode i.1‖ ≤ radius
   outside_mass_le :
-    (∑' i : ↥((prefix : Set ActualPairIndex)ᶜ),
-      ‖canonicalNode i.1‖) ≤ mass
+    (∑' i : SpectralOutside prefix, ‖canonicalNode i.1‖) ≤ mass
 
 namespace StrongPNTSpectralTailData
 
@@ -55,12 +57,11 @@ def approximation (D : StrongPNTSpectralTailData) (N : ℕ) : ℝ :=
 
 /-- Complex omitted canonical power sum. -/
 def tail (D : StrongPNTSpectralTailData) (N : ℕ) : ℂ :=
-  ∑' i : ↥((D.prefix : Set ActualPairIndex)ᶜ),
-    canonicalNode i.1 ^ (N + 1)
+  ∑' i : SpectralOutside D.prefix, canonicalNode i.1 ^ (N + 1)
 
 /-- The omitted canonical power series is summable at every order. -/
 theorem tail_summable (D : StrongPNTSpectralTailData) (N : ℕ) :
-    Summable (fun i : ↥((D.prefix : Set ActualPairIndex)ᶜ) =>
+    Summable (fun i : SpectralOutside D.prefix =>
       canonicalNode i.1 ^ (N + 1)) := by
   exact (canonicalPowerSums N).summable.subtype _
 
@@ -70,11 +71,12 @@ theorem prefix_add_tail_eq_actualMoment
     (D : StrongPNTSpectralTailData) (N : ℕ) :
     (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)) + D.tail N =
       (actualNormalizedMoment N : ℂ) := by
-  have hsum := (canonicalPowerSums N).summable
   calc
     (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)) + D.tail N =
         ∑' i : ActualPairIndex, canonicalNode i ^ (N + 1) := by
-      simpa only [tail] using hsum.sum_add_tsum_compl D.prefix
+      simpa only [tail, SpectralOutside, Set.mem_compl_iff, Finset.mem_coe] using
+        (sum_add_tsum_compl D.prefix
+          (fun i : ActualPairIndex => canonicalNode i ^ (N + 1)))
     _ = (actualNormalizedMoment N : ℂ) :=
       (canonicalPowerSums N).tsum_eq
 
@@ -91,7 +93,7 @@ theorem actualMoment_sub_approximation_eq_tail_re
 /-- Pointwise geometric domination of every omitted power. -/
 theorem tail_term_norm_le
     (D : StrongPNTSpectralTailData) (N : ℕ)
-    (i : ↥((D.prefix : Set ActualPairIndex)ᶜ)) :
+    (i : SpectralOutside D.prefix) :
     ‖canonicalNode i.1 ^ (N + 1)‖ ≤
       D.radius ^ N * ‖canonicalNode i.1‖ := by
   have hpow : ‖canonicalNode i.1‖ ^ N ≤ D.radius ^ N :=
@@ -103,7 +105,7 @@ theorem tail_term_norm_le
 theorem tail_norm_le
     (D : StrongPNTSpectralTailData) (N : ℕ) :
     ‖D.tail N‖ ≤ D.mass * D.radius ^ N := by
-  let I : Type := ↥((D.prefix : Set ActualPairIndex)ᶜ)
+  let I : Type := SpectralOutside D.prefix
   have hleft : Summable (fun i : I =>
       ‖canonicalNode i.1 ^ (N + 1)‖) :=
     (D.tail_summable N).norm
