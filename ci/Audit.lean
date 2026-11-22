@@ -150,3 +150,8 @@ import SmollReemanian
 #print axioms SmollReemanian.coneResidualBound_le_finiteMassGeometricRadius
 #print axioms SmollReemanian.coneGeometricRowError_le_finiteMassMajorant
 #print axioms SmollReemanian.coneBernsteinTotalError_le_finiteMassMajorant
+
+#print axioms SmollReemanian.RationalRowPacket.check_arithmetic
+#print axioms SmollReemanian.RationalRowPacket.nominalVariation_le_rowUpper
+#print axioms SmollReemanian.RationalRowPacket.actualVariation_le_target_of_check
+#print axioms SmollReemanian.nativeRH_of_cofinalSoundRationalRowPackets
