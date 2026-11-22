@@ -6,7 +6,7 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 # Strong-PNT spectral-prefix enclosure
 
 The actual normalized moments are the exact canonical power sums.  Consequently,
-a finite certified prefix of canonical zero nodes plus two tail bounds gives a
+a finite certified set of canonical zero nodes plus two tail bounds gives a
 uniform geometric enclosure of every actual moment:
 
 * every omitted node has norm at most `radius`;
@@ -14,7 +14,7 @@ uniform geometric enclosure of every actual moment:
 
 The resulting error is `mass * radius ^ N` at moment order `N`.  This module
 constructs the existing `StrongPNTMomentEnclosure` interface from those data.
-It does not construct the finite zero prefix or prove the quantitative
+It does not construct the finite zero set or prove the quantitative
 Strong-PNT/zero-counting tail bounds; those remain explicit fields of the input.
 
 No local Lean or Lake execution was performed.  External CI is the compiler
@@ -31,52 +31,52 @@ open RH_HilbertLimit
 
 abbrev ActualPairIndex := AngularMaster.ActualPairIndex
 
-/-- Canonical indices omitted by a finite spectral prefix. -/
+/-- Canonical indices omitted by a finite spectral set. -/
 abbrev SpectralOutside (s : Finset ActualPairIndex) : Type :=
   {i : ActualPairIndex // i ∉ s}
 
-/-- A finite canonical-node prefix together with uniform geometric tail data.
+/-- A finite canonical-node set together with uniform geometric tail data.
 The fields are semantic source obligations; the later raw certificate will
-encode the prefix and rational bounds separately. -/
+encode the finite set and rational bounds separately. -/
 structure StrongPNTSpectralTailData where
-  prefix : Finset ActualPairIndex
+  included : Finset ActualPairIndex
   radius : ℝ
   mass : ℝ
   radius_nonneg : 0 ≤ radius
   mass_nonneg : 0 ≤ mass
   outside_norm_le :
-    ∀ i : SpectralOutside prefix, ‖canonicalNode i.1‖ ≤ radius
+    ∀ i : SpectralOutside included, ‖canonicalNode i.1‖ ≤ radius
   outside_mass_le :
-    (∑' i : SpectralOutside prefix, ‖canonicalNode i.1‖) ≤ mass
+    (∑' i : SpectralOutside included, ‖canonicalNode i.1‖) ≤ mass
 
 namespace StrongPNTSpectralTailData
 
 /-- Real part of the finite canonical power sum. -/
 def approximation (D : StrongPNTSpectralTailData) (N : ℕ) : ℝ :=
-  (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)).re
+  (∑ i ∈ D.included, canonicalNode i ^ (N + 1)).re
 
 /-- Complex omitted canonical power sum. -/
 def tail (D : StrongPNTSpectralTailData) (N : ℕ) : ℂ :=
-  ∑' i : SpectralOutside D.prefix, canonicalNode i.1 ^ (N + 1)
+  ∑' i : SpectralOutside D.included, canonicalNode i.1 ^ (N + 1)
 
 /-- The omitted canonical power series is summable at every order. -/
 theorem tail_summable (D : StrongPNTSpectralTailData) (N : ℕ) :
-    Summable (fun i : SpectralOutside D.prefix =>
+    Summable (fun i : SpectralOutside D.included =>
       canonicalNode i.1 ^ (N + 1)) := by
   exact (canonicalPowerSums N).summable.subtype _
 
-/-- The finite prefix plus the omitted tail is the literal actual normalized
+/-- The finite set plus the omitted tail is the literal actual normalized
 moment, viewed in the complex numbers. -/
-theorem prefix_add_tail_eq_actualMoment
+theorem included_add_tail_eq_actualMoment
     (D : StrongPNTSpectralTailData) (N : ℕ) :
-    (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)) + D.tail N =
+    (∑ i ∈ D.included, canonicalNode i ^ (N + 1)) + D.tail N =
       (actualNormalizedMoment N : ℂ) := by
+  have hsum := (canonicalPowerSums N).summable
   calc
-    (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)) + D.tail N =
+    (∑ i ∈ D.included, canonicalNode i ^ (N + 1)) + D.tail N =
         ∑' i : ActualPairIndex, canonicalNode i ^ (N + 1) := by
-      simpa only [tail, SpectralOutside, Set.mem_compl_iff, Finset.mem_coe] using
-        (sum_add_tsum_compl D.prefix
-          (fun i : ActualPairIndex => canonicalNode i ^ (N + 1)))
+      simpa [tail, SpectralOutside] using
+        (hsum.sum_add_tsum_compl (s := D.included))
     _ = (actualNormalizedMoment N : ℂ) :=
       (canonicalPowerSums N).tsum_eq
 
@@ -84,16 +84,16 @@ theorem prefix_add_tail_eq_actualMoment
 theorem actualMoment_sub_approximation_eq_tail_re
     (D : StrongPNTSpectralTailData) (N : ℕ) :
     actualNormalizedMoment N - D.approximation N = (D.tail N).re := by
-  have h := congrArg Complex.re (D.prefix_add_tail_eq_actualMoment N)
+  have h := congrArg Complex.re (D.included_add_tail_eq_actualMoment N)
   simp only [Complex.add_re, Complex.ofReal_re] at h
   change actualNormalizedMoment N -
-      (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)).re = (D.tail N).re
+      (∑ i ∈ D.included, canonicalNode i ^ (N + 1)).re = (D.tail N).re
   linarith
 
 /-- Pointwise geometric domination of every omitted power. -/
 theorem tail_term_norm_le
     (D : StrongPNTSpectralTailData) (N : ℕ)
-    (i : SpectralOutside D.prefix) :
+    (i : SpectralOutside D.included) :
     ‖canonicalNode i.1 ^ (N + 1)‖ ≤
       D.radius ^ N * ‖canonicalNode i.1‖ := by
   have hpow : ‖canonicalNode i.1‖ ^ N ≤ D.radius ^ N :=
@@ -105,7 +105,7 @@ theorem tail_term_norm_le
 theorem tail_norm_le
     (D : StrongPNTSpectralTailData) (N : ℕ) :
     ‖D.tail N‖ ≤ D.mass * D.radius ^ N := by
-  let I : Type := SpectralOutside D.prefix
+  let I : Type := SpectralOutside D.included
   have hleft : Summable (fun i : I =>
       ‖canonicalNode i.1 ^ (N + 1)‖) :=
     (D.tail_summable N).norm
@@ -129,7 +129,7 @@ theorem tail_norm_le
         (pow_nonneg D.radius_nonneg N)
     _ = D.mass * D.radius ^ N := by ring
 
-/-- The finite spectral prefix encloses the literal actual moment with a
+/-- The finite spectral set encloses the literal actual moment with a
 geometric error radius. -/
 theorem encloses_actual_moment
     (D : StrongPNTSpectralTailData) (N : ℕ) :
@@ -139,7 +139,7 @@ theorem encloses_actual_moment
   exact (Complex.abs_re_le_norm (D.tail N)).trans (D.tail_norm_le N)
 
 /-- Canonical construction of the semantic Strong-PNT enclosure from a finite
-spectral prefix and geometric tail bounds. -/
+spectral set and geometric tail bounds. -/
 def toMomentEnclosure (D : StrongPNTSpectralTailData) :
     StrongPNTMomentEnclosure where
   approximation := D.approximation
