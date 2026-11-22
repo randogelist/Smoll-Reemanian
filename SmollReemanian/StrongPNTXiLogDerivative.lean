@@ -54,7 +54,7 @@ theorem xi_eq_zetaOne_factor_eventually
     AWPIRH.xi =ᶠ[𝓝 s]
       (fun z : ℂ => (z / 2) * Complex.Gammaℝ z * riemannZeta₁ z) := by
   have hU : {z : ℂ | 0 < z.re} ∈ 𝓝 s :=
-    (isOpen_lt continuous_const continuous_re).mem_nhds hre
+    (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hre
   filter_upwards [hU] with z hz
   exact xi_eq_s_div_two_mul_gammaR_mul_zetaOne_of_re_pos hz
 
