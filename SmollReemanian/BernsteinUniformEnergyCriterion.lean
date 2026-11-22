@@ -1,5 +1,6 @@
 import SmollReemanian.BernsteinEnergyBounds
-import Mathlib.Tactic.Nlinarith
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -56,8 +57,10 @@ theorem BERNSTEIN_UNIFORM_ENERGY_IMPLIES_RH
   have hOne : 1 ≤ actualVariation n :=
     one_le_rowVariation actualNormalizedMoment
       actualNormalizedMoment_zero_unconditional n
+  have hV0 : 0 ≤ actualVariation n := rowVariation_nonneg actualNormalizedMoment n
   have hSq : actualVariation n ≤ (actualVariation n) ^ 2 := by
-    nlinarith
+    simpa only [pow_two, mul_one] using
+      (mul_le_mul_of_nonneg_left hOne hV0)
   calc
     actualVariation n ≤ (actualVariation n) ^ 2 := hSq
     _ ≤ ((n : ℝ) + 1) * bernsteinEnergy actualNormalizedMoment n := by
