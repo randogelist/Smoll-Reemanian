@@ -303,16 +303,18 @@ def parse_axioms(text, targets):
     for target in targets:
         start = f"AXIOM_BEGIN|{target}"
         end = f"AXIOM_END|{target}"
-        # Match a complete marker, not a prefix of a longer declaration name.
-        # Example: "coneMomentEnclosure" must not match "coneMomentEnclosure_error".
-        begin_matches = list(re.finditer(re.escape(start) + r"(?=\\r?\\n|$)", text))
-        end_matches = list(re.finditer(re.escape(end) + r"(?=\\r?\\n|$)", text))
-        if len(begin_matches) != 1 or len(end_matches) != 1:
+        # Delimiters must match whole output lines.  The old substring count
+        # wrongly identified declaration-name prefixes as duplicate markers,
+        # e.g. coneMomentEnclosure and coneMomentEnclosure_error.
+        lines = text.splitlines()
+        starts = [i for i, line in enumerate(lines) if line.strip() == start]
+        ends = [i for i, line in enumerate(lines) if line.strip() == end]
+        if len(starts) != 1 or len(ends) != 1:
             fail(f"Missing/duplicated axiom delimiters: {target}")
-        start_index, end_index = begin_matches[0].end(), end_matches[0].start()
+        start_index, end_index = starts[0], ends[0]
         if end_index <= start_index:
             fail(f"Reversed axiom delimiters: {target}")
-        block = text[start_index:end_index]
+        block = "\n".join(lines[start_index + 1:end_index])
         quoted = re.escape(target)
         matches = re.findall(r"'" + quoted + r"'\s+depends on axioms:\s*\[([^\]]*)\]", block, re.S)
         empty = re.findall(r"'" + quoted + r"'\s+does not depend on any axioms", block)
