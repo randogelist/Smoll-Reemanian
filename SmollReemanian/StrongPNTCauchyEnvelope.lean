@@ -106,12 +106,12 @@ theorem exists_regularizedPrimeSphereBound :
     ∃ C : ℝ, 0 ≤ C ∧ RegularizedPrimeSphereBound C := by
   let S : Set ℂ := Metric.sphere (3 / 2 : ℂ) (4 / 3 : ℝ)
   have hScompact : IsCompact S := by
-    simpa [S] using
-      (Metric.isCompact_sphere (3 / 2 : ℂ) (4 / 3 : ℝ))
+    unfold S
+    exact isCompact_sphere (3 / 2 : ℂ) (4 / 3 : ℝ)
   have hSnonempty : S.Nonempty := by
-    simpa [S] using
-      (NormedSpace.sphere_nonempty.mpr
-        (by norm_num : (0 : ℝ) ≤ 4 / 3))
+    unfold S
+    exact NormedSpace.sphere_nonempty.mpr
+      (by norm_num : (0 : ℝ) ≤ 4 / 3)
   have hcont :
       ContinuousOn (fun s : ℂ => ‖regularizedPrimeLogDerivative s‖) S := by
     have hd :=
