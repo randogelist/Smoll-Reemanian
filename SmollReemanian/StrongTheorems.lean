@@ -10,6 +10,7 @@ import SmollReemanian.StrongTheoremsFinite
 import SmollReemanian.StrongTheoremsEnergy
 import SmollReemanian.StrongTheoremsSpectral
 import SmollReemanian.StrongTheoremsPackets
+import SmollReemanian.StrongTheoremsAnalytic
 
 /-!
 # Stable strong-theorem entrypoints for the native three-stage cutout
