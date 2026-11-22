@@ -138,3 +138,6 @@ import SmollReemanian
 #print axioms SmollReemanian.actualBernsteinEnergy_le_finiteRowEnergyUpper
 #print axioms SmollReemanian.actualMomentEnergyWindow_of_finiteRowUpper
 #print axioms SmollReemanian.nativeRH_of_all_finiteRowUpper
+
+#print axioms SmollReemanian.all_rowVariation_one_of_cofinalNearOne
+#print axioms SmollReemanian.nativeRH_of_cofinal_actualVariation_near_one
