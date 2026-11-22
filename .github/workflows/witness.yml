@@ -127,8 +127,15 @@ jobs:
           set -euo pipefail
           python3 ci/verify.py support 2>&1 | tee ci-results/support.log
 
-      - name: Save project objects only after the support audit passes
-        if: ${{ github.event_name == 'push' && steps.support.outcome == 'success' && steps.proof-cache.outputs.cache-hit != 'true' }}
+      - name: Enforce exact strong-theorem types and transitive axioms
+        id: strong-theorems
+        run: |
+          set -euo pipefail
+          python3 ci/verify_strong_theorems.py 2>&1 \
+            | tee ci-results/strong-theorems.log
+
+      - name: Save project objects only after all support audits pass
+        if: ${{ github.event_name == 'push' && steps.support.outcome == 'success' && steps.strong-theorems.outcome == 'success' && steps.proof-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: .smoll-cache
