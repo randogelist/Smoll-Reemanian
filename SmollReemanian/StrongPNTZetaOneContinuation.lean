@@ -93,9 +93,9 @@ theorem regularizedPrimeLogDerivative_analyticAt_one :
         (1 : ℂ) :=
     hzeta1.deriv.div hzeta1 (by simp)
   unfold regularizedPrimeLogDerivative
-  change AnalyticAt ℂ
-    (fun s : ℂ => -(deriv riemannZeta₁ s / riemannZeta₁ s)) (1 : ℂ)
-  simpa only [Pi.neg_apply] using hquot.neg
+  apply AnalyticAt.congr hquot.neg
+  filter_upwards with s
+  rfl
 
 /-- Exact value of the pole-removed prime logarithmic derivative at s=1. -/
 theorem regularizedPrimeLogDerivative_one :
