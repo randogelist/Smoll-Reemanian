@@ -237,3 +237,19 @@ derivative theorem at s=3/2.
 This provides exact log-weighted prime Dirichlet derivatives. The
 completed-xi/gamma logarithmic derivative conversion and center
 Taylor remainder are distinct and remain OPEN; no closure inference.
+
+13. POLE-SUBTRACTED PRIME DERIVATIVE CANDIDATE
+
+Define
+  P(s)=L_Lambda(s)-1/(s-1).
+At the shifted anchor s=3/2 the exact principal-part derivatives are
+  D^k[1/(s-1)]_(3/2)
+   =(-1)^k*k!*(1/2)^(-1-k).
+Using the externally verified all-order L-series derivative theorem gives
+  P^(k)(3/2)
+   =(-1)^k L_(log^k Lambda)(3/2)
+     -(-1)^k*k!*(1/2)^(-1-k).
+
+This is still an anchor identity only. The analytic extension of P across
+s=1 and the exact completed-xi/Gamma logarithmic derivative identity remain
+separate obligations. No Bernstein contraction or RH conclusion.

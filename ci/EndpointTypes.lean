@@ -272,3 +272,20 @@ example (k : ℕ) :
         LSeries ((LSeries.logMul^[k]) actualVonMangoldtComplex)
           (3 / 2 : ℂ) :=
   actualVonMangoldt_LSeries_iteratedDeriv_threeHalves k
+
+-- Exact all-order principal-part derivatives at the shifted prime anchor.
+example (k : ℕ) :
+    iteratedDeriv k (fun s : ℂ => 1 / (s - 1)) (3 / 2 : ℂ) =
+      (-1 : ℂ) ^ k * (k.factorial : ℂ) *
+        ((1 / 2 : ℂ) ^ (-1 - (k : ℤ))) :=
+  iteratedDeriv_one_div_sub_one_threeHalves k
+
+-- Exact all-order pole-subtracted prime derivatives, no RH premise.
+example (k : ℕ) :
+    iteratedDeriv k poleSubtractedPrimeLogDerivative (3 / 2 : ℂ) =
+      (-1 : ℂ) ^ k *
+          LSeries ((LSeries.logMul^[k]) actualVonMangoldtComplex)
+            (3 / 2 : ℂ) -
+        ((-1 : ℂ) ^ k * (k.factorial : ℂ) *
+          ((1 / 2 : ℂ) ^ (-1 - (k : ℤ)))) :=
+  poleSubtractedPrimeLogDerivative_iteratedDeriv_threeHalves k
