@@ -221,11 +221,11 @@ example : StrongPNTTailPacket.unitReserve.check = true :=
 example : StrongPNTTailPacket.rejectedZeroDenominator.check = false :=
   StrongPNTTailPacket.rejectedZeroDenominator_check
 
--- Finite spectral prefix plus geometric Strong-PNT tail.
+-- Finite spectral set plus geometric Strong-PNT tail.
 example (D : StrongPNTSpectralTailData) (N : ℕ) :
-    (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)) + D.tail N =
+    (∑ i ∈ D.included, canonicalNode i ^ (N + 1)) + D.tail N =
       (actualNormalizedMoment N : ℂ) :=
-  D.prefix_add_tail_eq_actualMoment N
+  D.included_add_tail_eq_actualMoment N
 
 example (D : StrongPNTSpectralTailData) (N : ℕ) :
     actualNormalizedMoment N - D.approximation N = (D.tail N).re :=
