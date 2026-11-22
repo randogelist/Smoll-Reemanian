@@ -391,3 +391,11 @@ example (C : RationalMassPacket) (s : Finset ActualPairIndex)
     (hcheck : C.check = true) :
     actualVariation C.base.degree ≤ (C.base.target : ℝ) :=
   C.actualVariation_le_target_of_check s hMass hNominal hcheck
+
+-- Exact finite rational check and intentionally conditional global endpoint.
+example : arithmeticZeroPacket.check = true :=
+  arithmeticZeroPacket_check
+
+example (h : CofinalSoundRationalMassPackets) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_cofinalSoundRationalMassPackets h
