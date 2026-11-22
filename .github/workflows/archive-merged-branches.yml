@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   archive:
-    name: Tag and retire audited or exactly content-subsumed branches
+    name: Tag and retire audited, successor-subsumed, or content-subsumed branches
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -61,6 +61,23 @@ jobs:
           grep -E '^SMOLL_SUPERSEDED_ARCHIVE=PASS' \
             maintenance-results/superseded/archive-status.txt
 
+      - name: Revalidate live branches retained by exact successor ancestry
+        run: |
+          set -euo pipefail
+          mkdir -p maintenance-results/successor-subsumed
+          python3 maintenance/archive-2026-11-22/archive_successor_subsumed_branches.py preflight \
+            | tee maintenance-results/successor-subsumed/preflight-status.txt
+          grep -E '^SMOLL_SUCCESSOR_SWEEP_PREFLIGHT=PASS' \
+            maintenance-results/successor-subsumed/preflight-status.txt
+
+      - name: Archive exact successor-subsumed branch tips
+        run: |
+          set -euo pipefail
+          python3 maintenance/archive-2026-11-22/archive_successor_subsumed_branches.py archive \
+            | tee maintenance-results/successor-subsumed/archive-status.txt
+          grep -E '^SMOLL_SUCCESSOR_SWEEP_ARCHIVE=PASS' \
+            maintenance-results/successor-subsumed/archive-status.txt
+
       - name: Revalidate remaining codex branches for exact main content subsumption
         run: |
           set -euo pipefail
@@ -96,11 +113,13 @@ jobs:
             echo 'No mathematical files, Lean sources, or default-branch refs changed.'
             echo 'Each retired branch tip is preserved at an exact-SHA archive tag.'
             echo 'Deletions require no open PR, no active CI, and force-with-lease.'
-            echo 'Nonancestor tips additionally require exact changed-tree entries on main.'
+            echo 'Successor retirement requires duplicate or exact ancestor containment.'
+            echo 'Nonancestor main retirement requires exact changed-tree entries on main.'
             echo
             for status in \
               maintenance-results/archive-status.txt \
               maintenance-results/superseded/archive-status.txt \
+              maintenance-results/successor-subsumed/archive-status.txt \
               maintenance-results/content-subsumed/archive-status.txt; do
               if test -f "$status"; then
                 echo '```text'
