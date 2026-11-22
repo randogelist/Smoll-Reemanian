@@ -1,5 +1,12 @@
 SMOLL-REEMANIAN — TWELVE CONTEXTUAL ENDPOINT GROUPS
-Status at initial source preparation: no new compiler verification.
+External main verification: PASS_STANDARD_ONLY.
+Verified commit: e601c56cd7c7938cd3b5646babdf1f0387abffa6
+Verified run: 44969453151
+Evidence artifact: 14733211892
+Source inventory: 113 Lean modules = 108 vendored foundation + 5 project/root.
+Foundation audit: PASS, 108 reused, RH_PROVED=false.
+Support audit: PASS, 113 reused, RH_PROVED=false.
+Candidate gate: WITNESS_ADMISSION=OPEN, RH_PROVED=false.
 
 01 PositiveRealization: general probability measure concentrated on [0,1],
    explicitly calibrated to every ordinary moment.
@@ -17,6 +24,12 @@ Status at initial source preparation: no new compiler verification.
 12 Its negative variance excludes positive realization; finite-prefix positivity
    alone does not imply all-order positive realization.
 
+EXACT-TYPE STATUS
+  Every endpoint group above is instantiated in ci/EndpointTypes.lean.
+  Realization, flux-step, checker-acceptance, and witness premises remain visible.
+  Fresh transitive axiom records permit only propext, Classical.choice,
+  and Quot.sound.
+
 EXISTING CALLER INTERFACES
   W9Certificate.w9_accepted
   W9Certificate.cancellation_eq_zero
@@ -28,6 +41,11 @@ NEW CALLER INTERFACES
   SmollReemanian.CheckedWitness.nativeRH
   SmollReemanian.nativeRH_of_actualFlux
   SmollReemanian.nativeRH_of_positiveRealization
+
+AUTHENTICATED RUNNER IDENTITY
+  Lean 4.33.0 commit d8b18978322de05a8f3dba51ef03cf5461676c17
+  elan archive SHA-256 f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b
+  Lean binary SHA-256 e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550
 
 OPEN INPUT
   No actual PositiveRealization inhabitant, uniformly admitted actual flux,
