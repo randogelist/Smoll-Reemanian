@@ -182,3 +182,68 @@ example : ¬ ∃ W : W9Certificate.Forward.ForwardWitness, W.check = true :=
 
 #check W9Certificate.Forward.ForwardWitness.check_false
 #check W9Certificate.Forward.no_accepted_forwardWitness
+
+-- Exact semantic Strong-PNT handoff.
+example (D : StrongPNTMomentEnclosure) (N : ℕ)
+    (hfit : StrongPNTWindowFit D N) :
+    ActualMomentEnergyWindow N :=
+  actualMomentEnergyWindow_of_strongPNTWindowFit D N hfit
+
+example (D : StrongPNTMomentEnclosure)
+    (hcontract : StrongPNTBernsteinContraction D) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_strongPNTBernsteinContraction D hcontract
+
+-- Quantitative telescoping margin input.
+example (D : StrongPNTMomentEnclosure) (N : ℕ) :
+    StrongPNTWindowFit D N ↔ 0 ≤ strongPNTFitMargin D N :=
+  strongPNTWindowFit_iff_margin_nonneg D N
+
+example (D : StrongPNTMomentEnclosure) (start : ℕ) (A : ℝ)
+    (hcontract : StrongPNTTelescopingContraction D start A) :
+    ∀ N : ℕ, start ≤ N →
+      strongPNTReserve A N ≤ strongPNTFitMargin D N :=
+  strongPNTFitMargin_lower_bound_of_telescoping D start A hcontract
+
+example (D : StrongPNTMomentEnclosure) (A : ℝ)
+    (hcontract : StrongPNTTelescopingContraction D 10 A) :
+    _root_.RiemannHypothesis :=
+  nativeRH_of_strongPNTTelescopingFromTen D A hcontract
+
+example (C : StrongPNTTailPacket) (D : StrongPNTMomentEnclosure)
+    (hcheck : C.check = true) (hsound : C.Sound D) :
+    _root_.RiemannHypothesis :=
+  C.nativeRH_of_checkedTailPacket D hcheck hsound
+
+example : StrongPNTTailPacket.unitReserve.check = true :=
+  StrongPNTTailPacket.unitReserve_check
+
+example : StrongPNTTailPacket.rejectedZeroDenominator.check = false :=
+  StrongPNTTailPacket.rejectedZeroDenominator_check
+
+-- Finite spectral prefix plus geometric Strong-PNT tail.
+example (D : StrongPNTSpectralTailData) (N : ℕ) :
+    (∑ i ∈ D.prefix, canonicalNode i ^ (N + 1)) + D.tail N =
+      (actualNormalizedMoment N : ℂ) :=
+  D.prefix_add_tail_eq_actualMoment N
+
+example (D : StrongPNTSpectralTailData) (N : ℕ) :
+    actualNormalizedMoment N - D.approximation N = (D.tail N).re :=
+  D.actualMoment_sub_approximation_eq_tail_re N
+
+example (D : StrongPNTSpectralTailData) (N : ℕ) :
+    ‖D.tail N‖ ≤ D.mass * D.radius ^ N :=
+  D.tail_norm_le N
+
+example (D : StrongPNTSpectralTailData) (N : ℕ) :
+    |actualNormalizedMoment N - D.approximation N| ≤
+      D.mass * D.radius ^ N :=
+  D.encloses_actual_moment N
+
+example (D : StrongPNTSpectralTailData) : StrongPNTMomentEnclosure :=
+  D.toMomentEnclosure
+
+example (D : StrongPNTSpectralTailData) (A : ℝ)
+    (hcontract : StrongPNTTelescopingContraction D.toMomentEnclosure 10 A) :
+    _root_.RiemannHypothesis :=
+  D.nativeRH_of_spectralTail_telescoping A hcontract
