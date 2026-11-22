@@ -67,13 +67,20 @@ theorem hypergeomNine_negative_square :
         Polynomial.monomial 0 (16 / 81 : ℝ) := by
     have hc1 : Polynomial.C (-8 / 9 : ℝ) =
         -(2 : Polynomial ℝ) * Polynomial.C (4 / 9 : ℝ) := by
-      rw [show (-8 / 9 : ℝ) = -2 * (4 / 9 : ℝ) by norm_num]
-      simp
+      calc
+        Polynomial.C (-8 / 9 : ℝ) =
+            Polynomial.C ((-2 : ℝ) * (4 / 9 : ℝ)) := by
+              congr 1
+              norm_num
+        _ = Polynomial.C (-2 : ℝ) * Polynomial.C (4 / 9 : ℝ) :=
+          Polynomial.C_mul
+        _ = -(2 : Polynomial ℝ) * Polynomial.C (4 / 9 : ℝ) := by
+          rw [Polynomial.C_neg, Polynomial.C_eq_natCast]
     have hc2 : Polynomial.C (16 / 81 : ℝ) =
         Polynomial.C (4 / 9 : ℝ) ^ 2 := by
       rw [show (16 / 81 : ℝ) = (4 / 9 : ℝ) ^ 2 by norm_num]
       simp
-    simp only [← Polynomial.C_mul_X_pow_eq_monomial, map_one, Polynomial.C_ofNat]
+    simp only [← Polynomial.C_mul_X_pow_eq_monomial, map_one]
     rw [hc1, hc2]
     ring
   rw [hpoly]
