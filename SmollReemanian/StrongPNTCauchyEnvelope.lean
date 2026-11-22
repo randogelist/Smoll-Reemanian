@@ -44,7 +44,9 @@ theorem regularizedPrimeLogDerivative_analyticAt_w9Corridor
         (fun w : ℂ => deriv riemannZeta₁ w / riemannZeta₁ w) s :=
     hzeta1Analytic.deriv.div hzeta1Analytic hzeta1
   unfold regularizedPrimeLogDerivative
-  simpa only [logDeriv_apply] using hquot.neg
+  apply AnalyticAt.congr hquot.neg
+  filter_upwards with w
+  rfl
 
 /-- The entire closed Cauchy disk is contained in the W9 corridor. -/
 theorem regularizedPrimeLogDerivative_differentiableOn_closedBall_fourThirds :
@@ -72,9 +74,9 @@ theorem regularizedPrimeLogDerivative_differentiableOn_closedBall_fourThirds :
     linarith
   have him : |s.im| ≤ (13 / 2 : ℝ) :=
     himAbs.trans (by norm_num)
-  exact
-    (regularizedPrimeLogDerivative_analyticAt_w9Corridor hre him)
-      .differentiableAt.differentiableWithinAt
+  have hanalytic :=
+    regularizedPrimeLogDerivative_analyticAt_w9Corridor hre him
+  exact hanalytic.differentiableAt.differentiableWithinAt
 
 /-- Numerical boundary input still missing from the arithmetic side. -/
 def RegularizedPrimeSphereBound (C : ℝ) : Prop :=
@@ -87,11 +89,12 @@ theorem regularizedPrimeLogDerivative_deriv_bound_of_sphereBound
     (C : ℝ) (hC : RegularizedPrimeSphereBound C) (n : ℕ) :
     ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
       n.factorial * C / (4 / 3 : ℝ) ^ n := by
+  have hdiffClosed :=
+    regularizedPrimeLogDerivative_differentiableOn_closedBall_fourThirds
   have hdiff :
       DiffContOnCl ℂ regularizedPrimeLogDerivative
         (Metric.ball (3 / 2 : ℂ) (4 / 3 : ℝ)) :=
-    regularizedPrimeLogDerivative_differentiableOn_closedBall_fourThirds
-      .diffContOnCl_ball (by exact subset_rfl)
+    DifferentiableOn.diffContOnCl_ball hdiffClosed (by exact subset_rfl)
   exact
     Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le
       n (by norm_num : (0 : ℝ) < 4 / 3) hdiff hC
