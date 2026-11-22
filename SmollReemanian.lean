@@ -26,3 +26,5 @@ import SmollReemanian.StrongPNTMassGeometric
 import SmollReemanian.StrongPNTRationalRowPacket
 
 import SmollReemanian.StrongPNTRationalMassPacket
+
+import SmollReemanian.StrongPNTRationalCofinal
