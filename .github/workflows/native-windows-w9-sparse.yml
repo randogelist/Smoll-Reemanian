@@ -1,0 +1,80 @@
+name: Native Windows W9 sparse verification
+
+on:
+  push:
+    branches:
+      - codex/w9-sparse-variation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-windows-w9-sparse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Compile and audit W9 sparse variation
+    runs-on: [self-hosted, Windows, X64, native-windows]
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "8"
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Resolve the pinned Lean toolchain
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $toolchain = (Get-Content lean-toolchain -Raw).Trim()
+          Write-Host "Pinned toolchain: $toolchain"
+          Get-Command elan -ErrorAction Stop | Format-List
+          elan toolchain install $toolchain
+          elan override set $toolchain
+          lake env lean --version
+
+      - name: Restore official Mathlib objects
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          lake exe cache get
+
+      - name: Compile the exact candidate module
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          lake build SmollReemanian.W9SparseVariation
+
+      - name: Audit exact endpoint types and axioms
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          @'
+          import SmollReemanian.W9SparseVariation
+
+          #check SmollReemanian.subexponential_of_quarticVariationEnvelope
+          #check SmollReemanian.nativeRH_of_actual_quarticVariationEnvelope
+          #check SmollReemanian.actualVariation_le_w9SparseVariationUpper
+          #check SmollReemanian.quarticVariationEnvelope_of_w9SparseVariationSchedule
+          #check SmollReemanian.nativeRH_of_w9SparseVariationSchedule
+
+          #print axioms SmollReemanian.subexponential_of_quarticVariationEnvelope
+          #print axioms SmollReemanian.nativeRH_of_actual_quarticVariationEnvelope
+          #print axioms SmollReemanian.actualVariation_le_w9SparseVariationUpper
+          #print axioms SmollReemanian.quarticVariationEnvelope_of_w9SparseVariationSchedule
+          #print axioms SmollReemanian.nativeRH_of_w9SparseVariationSchedule
+          '@ | Set-Content -Encoding utf8 ci/W9SparseVariationNativeAudit.lean
+          lake env lean ci/W9SparseVariationNativeAudit.lean 2>&1 | Tee-Object -FilePath w9-sparse-native-audit.log
+
+      - name: Retain native audit log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9-sparse-native-${{ github.sha }}-${{ github.run_attempt }}
+          path: w9-sparse-native-audit.log
+          if-no-files-found: ignore
+          retention-days: 30
