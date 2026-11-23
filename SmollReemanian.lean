@@ -23,6 +23,7 @@ import SmollReemanian.StrongPNTMassGeometric
 import SmollReemanian.StrongPNTRationalRowPacket
 import SmollReemanian.StrongPNTRationalMassPacket
 import SmollReemanian.StrongPNTRationalDiscreteSchedule
+import SmollReemanian.StrongPNTRationalRateSchedule
 
 import SmollReemanian.StrongPNTShiftedAnchor
 import SmollReemanian.StrongPNTShiftedZeroFree
