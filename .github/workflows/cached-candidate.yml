@@ -1,0 +1,145 @@
+name: Cached candidate-only Lean admission
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoll-cached-candidate-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  candidate:
+    name: Reuse sealed support and test only the candidate
+    runs-on: [self-hosted, Linux, X64, smoll-container-pool, cached-lean-candidate]
+    timeout-minutes: 45
+    env:
+      SMOLL_EXTERNAL_CI: "1"
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out the exact candidate revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Require an explicit candidate
+        run: |
+          set -euo pipefail
+          test -f candidates/Accepted.lean
+          if grep -Eq '\b(sorry|admit|axiom)\b' candidates/Accepted.lean; then
+            echo "Candidate contains a forbidden placeholder token." >&2
+            exit 1
+          fi
+
+      - name: Validate sources and derive the exact base identity
+        id: sources
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          test -x "$HOME/.elan/bin/lean"
+          mkdir -p ci-results
+          python3 ci/verify.py sources 2>&1 | tee ci-results/source-check.log
+          python3 -m unittest discover -s ci -p 'test_*.py' -v \
+            2>&1 | tee ci-results/evidence-parser-tests.log
+
+      - name: Materialize the sealed cache as a private writable overlay
+        env:
+          SOURCE_KEY: ${{ steps.sources.outputs.source_key }}
+          FOUNDATION_KEY: ${{ steps.sources.outputs.foundation_key }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          base="$HOME/smoll-cached-base"
+          test -f "$base/manifest.json"
+          test -d "$base/.lake/packages"
+          test -f "$base/.smoll-cache/receipt.json"
+          python3 - "$base/manifest.json" <<'PY'
+          import hashlib, json, os, pathlib, sys
+          root = pathlib.Path.cwd()
+          manifest = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          def sha(path):
+              return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+          lean = pathlib.Path(os.popen('lean --print-prefix').read().strip()) / 'bin/lean'
+          expected = {
+              'status': 'PASS',
+              'source_key': os.environ['SOURCE_KEY'],
+              'foundation_key': os.environ['FOUNDATION_KEY'],
+              'toolchain_sha256': sha(root / 'lean-toolchain'),
+              'manifest_sha256': sha(root / 'lake-manifest.json'),
+              'compiler_sha256': sha(lean)
+          }
+          mismatch = {k: (manifest.get(k), v) for k, v in expected.items()
+                      if manifest.get(k) != v}
+          if mismatch:
+              raise SystemExit(f'Cached base identity mismatch: {mismatch}')
+          print(f"SMOLL_CACHED_BASE_IDENTITY=PASS|BASE_SHA={manifest['source_sha']}")
+          PY
+          rm -rf .lake .smoll-cache
+          mkdir -p .lake
+          ln -s "$base/.lake/packages" .lake/packages
+          cp -a "$base/.smoll-cache" .smoll-cache
+          chmod -R u+w .smoll-cache
+          find .smoll-cache/lib/lean -type f -exec chmod 0444 {} +
+          find .smoll-cache/lib/lean -type d -exec chmod 0555 {} +
+          python3 ci/verify.py dependencies 2>&1 | tee ci-results/dependency-pins.log
+
+      - name: Re-admit support from cache with zero support compilation
+        id: support
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 ci/verify.py support 2>&1 | tee ci-results/support.log
+          grep -E '^SUPPORT_PASS\|COMPILED=0\|REUSED=[1-9][0-9]*\|RH_PROVED=false$' \
+            ci-results/support.log
+
+      - name: Freshly enforce the exact strong-theorem register
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 ci/verify_strong_theorems.py 2>&1 \
+            | tee ci-results/strong-theorems.log
+
+      - name: Unlock only the candidate output namespace
+        run: |
+          set -euo pipefail
+          chmod u+w .smoll-cache/lib/lean
+          mkdir -p .smoll-cache/lib/lean/candidates
+          chmod 0755 .smoll-cache/lib/lean/candidates
+
+      - name: Compile and audit only the supplied candidate
+        id: candidate
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 ci/verify.py candidate 2>&1 | tee ci-results/candidate.log
+          grep -F 'WITNESS_ADMISSION=ACCEPTED|NATIVE_RH_PROVED=true' \
+            ci-results/candidate.log
+
+      - name: Report the exact admitted scope
+        if: always()
+        env:
+          SMOLL_CANDIDATE_OUTCOME: ${{ steps.candidate.outcome }}
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 ci/verify.py summary
+
+      - name: Retain candidate-only evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smoll-cached-candidate-${{ github.sha }}-${{ github.run_attempt }}-${{ runner.name }}
+          path: |
+            ci-results/
+            .smoll-cache/receipt.json
+            .smoll-cache/logs/
+            .smoll-cache/lib/lean/candidates/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
