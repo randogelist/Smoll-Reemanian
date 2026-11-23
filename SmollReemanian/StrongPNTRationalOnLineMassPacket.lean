@@ -1,4 +1,5 @@
 import SmollReemanian.StrongPNTDiscreteOnLineMass
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -9,7 +10,11 @@ A packet contains only one rational lower bound for finite on-line canonical
 mass.  At precision `k`, its Boolean checker verifies
 
     0 <= massLower <= 1
-    1 - 1 / k <= massLower.
+    k - 1 <= k * massLower.
+
+For positive `k`, the last comparison is exactly
+`1 - 1 / k <= massLower`.  The cross-multiplied checker avoids any division in
+its finite arithmetic payload.
 
 The checker contains no node, function, proposition, proof field, RH premise,
 or infinite schedule.  Its soundness theorem separately requires a finite set
@@ -39,13 +44,13 @@ structure RationalOnLineMassPacket where
 
 namespace RationalOnLineMassPacket
 
-/-- Terminating rational arithmetic only. -/
+/-- Terminating division-free rational arithmetic only. -/
 def checkAt (C : RationalOnLineMassPacket) (k : ℕ) : Bool :=
   decide
     (0 < k ∧
       0 ≤ C.massLower ∧
       C.massLower ≤ 1 ∧
-      1 - 1 / (k : ℚ) ≤ C.massLower)
+      (k : ℚ) - 1 ≤ (k : ℚ) * C.massLower)
 
 /-- Extract the exact rational inequalities checked at one precision. -/
 theorem checkAt_numeric
@@ -54,7 +59,7 @@ theorem checkAt_numeric
     0 < k ∧
       0 ≤ C.massLower ∧
       C.massLower ≤ 1 ∧
-      1 - 1 / (k : ℚ) ≤ C.massLower := by
+      (k : ℚ) - 1 ≤ (k : ℚ) * C.massLower := by
   exact of_decide_eq_true hcheck
 
 /-- Visible semantic receipt tying the single rational number to actual
@@ -74,12 +79,23 @@ theorem target_of_check
     (∀ i ∈ s, (canonicalNode i).im = 0) ∧
       1 - (1 : ℝ) / k ≤ ∑ i ∈ s, (canonicalNode i).re := by
   have hnum := C.checkAt_numeric k hcheck
-  have hkq : (k : ℚ) ≠ 0 := by
-    exact_mod_cast (ne_of_gt hnum.1)
-  have hcast :
-      (1 : ℝ) - (1 : ℝ) / (k : ℝ) ≤ (C.massLower : ℝ) := by
-    exact_mod_cast hnum.2.2.2
-  exact ⟨hsound.1, hcast.trans hsound.2⟩
+  have hkR : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hnum.1
+  have hscaled :
+      (k : ℝ) - 1 ≤ (k : ℝ) * (C.massLower : ℝ) := by
+    have hcast :
+        (((((k : ℚ) - 1) : ℚ) : ℝ)) ≤
+          (((((k : ℚ) * C.massLower) : ℚ) : ℝ)) :=
+      (Rat.cast_le (K := ℝ)).2 hnum.2.2.2
+    simpa using hcast
+  have hleft :
+      1 - (1 : ℝ) / (k : ℝ) =
+        ((k : ℝ) - 1) / (k : ℝ) := by
+    field_simp [ne_of_gt hkR]
+  have htarget :
+      1 - (1 : ℝ) / (k : ℝ) ≤ (C.massLower : ℝ) := by
+    rw [hleft]
+    exact (div_le_iff₀ hkR).2 hscaled
+  exact ⟨hsound.1, htarget.trans hsound.2⟩
 
 end RationalOnLineMassPacket
 
