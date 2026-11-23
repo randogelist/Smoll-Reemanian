@@ -1,0 +1,167 @@
+! B_TIER — W9 FINITE-HEIGHT RATE LIFT
+DATE=2026-11-23
+REPOSITORY=randogelist/Smoll-Reemanian
+BRANCH=codex/w9-cofinal-rate-all-k
+PROJECT_GOAL=RIEMANN_HYPOTHESIS_FINAL_GOAL_PRESERVED
+LOCAL_TARGET=FINITE_HEIGHT_ZERO_CERTIFICATE_TO_COFINAL_W9_RATE
+LOCAL_LEAN_EXECUTION=FORBIDDEN_AND_NOT_PERFORMED
+STATUS=EXACT_MATHEMATICAL_CHAIN_DERIVED; LEAN_ADAPTER_PREPARED_EXTERNAL_VERIFICATION_PENDING
+
+0. DEFINITIONS
+
+Let q_i be the actual canonical normalized inverse-square nodes and let
+
+  R_* := sup_i (|q_i| + |1-q_i|)
+
+be the canonical spectral radius. The existing constructed endpoint proves
+
+  R_* = 1  <->  native RiemannHypothesis.
+
+For H > 1/2 define
+
+  PartialRH(H) :=
+    every actual xi zero s with |Im s| <= H satisfies Re s = 1/2.
+
+1. MIXED LOW/HIGH ZERO GEOMETRY
+
+Write s = 1/2 + w and a = -w^2, so q is a positive real multiple of a^{-1}.
+The critical strip gives |Re w| < 1/2.
+
+LOW CASE: |Im s| <= H.
+PartialRH(H) gives Re w = 0. Therefore a and q are positive real, so q lies
+on the real unit segment and has ellipse radius one.
+
+HIGH CASE: H < |Im s|.
+Then
+
+  2 H |Re w| < H < |Im w|.
+
+Squaring yields the exact angular bound
+
+  Re(q) / |q| >= (4 H^2 - 1) / (4 H^2 + 1).
+
+Equivalently,
+
+  (4 H^2 - 1) |Im(q)| <= 4 H Re(q).
+
+The low real nodes satisfy the same cone trivially. Thus every canonical node
+satisfies one uniform H-dependent cone.
+
+2. COMPLEMENT CONE AND ELLIPSE RATE
+
+Exact complex mass one, sum_i q_i = 1, transfers the same cone to 1-q_i:
+
+  (4 H^2 - 1) |Im(q_i)|
+    <= 4 H (1 - Re(q_i)).
+
+Since
+
+  (4 H^2 - 1)^2 + (4 H)^2 = (4 H^2 + 1)^2,
+
+we obtain
+
+  |q_i| <= c_H Re(q_i),
+  |1-q_i| <= c_H (1-Re(q_i)),
+
+where
+
+  c_H := (4 H^2 + 1) / (4 H^2 - 1).
+
+Hence
+
+  ellipseRadius(q_i) <= c_H
+
+for every i, and therefore
+
+  R_* <= c_H.
+
+3. INTEGER RATE LEVELS
+
+For an integer k >= 1, set H=k. Then
+
+  c_k = 1 + 2/(4 k^2 - 1) <= 1 + 1/k,
+
+because 2k <= 4k^2 - 1.
+
+Thus
+
+  PartialRH(k) -> R_* <= 1 + 1/k.
+
+If PartialRH(k) is certified for every positive integer k, then
+
+  1 <= R_* <= 1 + 1/k
+
+for every k, so R_*=1 and native RH follows.
+
+4. W9 IS THE FIRST HEIGHT INSTANCE
+
+The existing W9 height theorem gives no actual xi zero below H=13/2.
+Therefore PartialRH(13/2) is vacuous and
+
+  c_(13/2) = (170)/(168) = 85/84.
+
+This recovers the existing all-order W9 envelope as the H=13/2 member of the
+moving-height family. It also closes every integer rate level k <= 84.
+
+5. PUBLISHED FINITE-HEIGHT BLOCK
+
+Platt--Trudgian rigorously verified RH through
+
+  H_PT = 3000175332800.
+
+At B-tier this supplies
+
+  R_* <= c_(H_PT)
+
+and therefore every integer rate level
+
+  1 <= k <= floor((4 H_PT^2 - 1)/2)
+
+is closed, namely
+
+  k <= 18,002,104,055,083,181,511,679,999.
+
+This literature statement is retained as an explicit premise. The currently
+located Lean source is a theorem_wanted rather than a source-matched proof, so
+this finite block is not A-tier evidence.
+
+6. SIMPLEST RAW PRODUCER TARGET
+
+For each positive integer k, the smallest outer packet stores one rational
+height H and checks only
+
+  1 <= H,
+  2k <= 4H^2 - 1.
+
+Its semantic receipt is
+
+  every actual xi zero with |Im s| <= H is critical.
+
+A future proof-free inner checker should contain:
+
+  * a finite list of disjoint critical-line zero intervals up to height H;
+  * interval-arithmetic sign/zero isolation receipts for those intervals;
+  * a Turing/Backlund count receipt proving that the list exhausts all actual
+    multiplicity-bearing zeros up to height H.
+
+The semantic adapter then proves PartialRH(H), and the moving W9 theorem
+produces the rate 1+1/k. No Bernstein rows, moments, normalization scalar,
+spectral mass lower bound, or all-order local-flux witness is needed.
+
+7. FIRST DERIVATION OBSTRUCTION
+
+FIRST_DERIVATION_OBSTRUCTION:
+  BLOCKED_EDGE=RAW_FINITE_ZERO_LIST_TO_PARTIAL_RH_AT_ARBITRARY_HEIGHT
+  CAUSE=THE_REPOSITORY_HAS_EXACT ZERO-COUNT/TURING INTERFACES BUT NO
+        TERMINATING HARDY-Z INTERVAL CHECKER PLUS EXHAUSTIVENESS ADAPTER
+  UNRESOLVED_REQUIREMENT=BUILD_A_PROOF-FREE FINITE ZERO-INTERVAL PACKET WHOSE
+        CHECKED ISOLATIONS AND TURING COUNT SOUNDLY IMPLY PartialRH(H)
+
+8. STATUS
+
+MOVING_HEIGHT_W9_CHAIN=B_TIER_CLOSED
+W9_RECOVERY_AT_H_13_OVER_2=CLOSED_MATHEMATICALLY
+W9_RATE_LEVELS_1_THROUGH_84=CLOSED_MATHEMATICALLY
+PUBLISHED_H_3000175332800_RATE_BLOCK=B_TIER_ONLY
+ALL_K_FINITE_HEIGHT_SCHEDULE=OPEN
+NATIVE_RH_PROVED=FALSE
