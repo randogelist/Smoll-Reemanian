@@ -94,7 +94,8 @@ theorem target_of_check
   have htarget :
       1 - (1 : ℝ) / (k : ℝ) ≤ (C.massLower : ℝ) := by
     rw [hleft]
-    exact (div_le_iff₀ hkR).2 hscaled
+    apply (div_le_iff₀ hkR).2
+    simpa only [mul_comm] using hscaled
   exact ⟨hsound.1, htarget.trans hsound.2⟩
 
 end RationalOnLineMassPacket
