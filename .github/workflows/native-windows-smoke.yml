@@ -6,11 +6,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: smoll-native-windows-pilot-${{ github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   pilot:
-    name: Verify runner and build native C layers
+    name: Full native source-cutout verification
     runs-on: [self-hosted, Windows, X64, native-windows]
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Check out exact revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -28,42 +32,128 @@ jobs:
           Write-Host "Workspace: $env:GITHUB_WORKSPACE"
           if ($env:RUNNER_OS -ne "Windows") { throw "Expected Windows runner." }
 
-      - name: Activate MSVC and compile a native C smoke program
-        shell: powershell
-        run: |
-          $ErrorActionPreference = "Stop"
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-          if ([string]::IsNullOrWhiteSpace($vs)) { throw "Visual Studio C++ x64 build tools were not found." }
-          $vcvars = Join-Path $vs "VC\Auxiliary\Build\vcvars64.bat"
-          if (-not (Test-Path $vcvars)) { throw "vcvars64.bat was not found: $vcvars" }
-          $source = Join-Path $env:RUNNER_TEMP "smoll-msvc-smoke.c"
-          $exe = Join-Path $env:RUNNER_TEMP "smoll-msvc-smoke.exe"
-          Set-Content -LiteralPath $source -Encoding Ascii -Value '#include <stdio.h>', 'int main(void) { puts("SMOLL_MSVC_NATIVE=PASS"); return 0; }'
-          $command = "call `"$vcvars`" >nul && where cl && where nmake && cl /nologo /W4 /TC `"$source`" /Fe:`"$exe`" && `"$exe`""
-          & $env:ComSpec /d /s /c $command
-          if ($LASTEXITCODE -ne 0) { throw "MSVC native smoke compilation failed with exit code $LASTEXITCODE." }
-
-      - name: Build both exact native C layers through local WSL
+      - name: Build and execute the full native source-cutout chain through WSL
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
           $wsl = "$env:SystemRoot\System32\wsl.exe"
           if (-not (Test-Path $wsl)) { throw "wsl.exe was not found." }
-          & $wsl --status
-          if ($LASTEXITCODE -ne 0) { throw "WSL is not available to the runner." }
-          $workspace = (& $wsl -e wslpath -a -u $env:GITHUB_WORKSPACE).Trim()
-          if ([string]::IsNullOrWhiteSpace($workspace)) { throw "Could not map GITHUB_WORKSPACE into WSL." }
-          Write-Host "WSL workspace: $workspace"
-          $script = "set -euo pipefail; cd -- '$workspace'; rm -rf compression-ci; mkdir -p compression-ci; uname -a | tee compression-ci/wsl-uname.txt; cc --version | head -n 1 | tee compression-ci/cc-version.txt; make --version | head -n 1 | tee compression-ci/make-version.txt; openssl version | tee compression-ci/openssl-version.txt; test -f /usr/include/openssl/evp.h; make -C compression/cutout/native clean all 2>&1 | tee compression-ci/cutout-build.log; make -C compression/native clean all 2>&1 | tee compression-ci/package-build.log; test -x compression/cutout/native/bin/smoll_lean_cutout; test -x compression/native/bin/smoll-runner; echo SMOLL_WSL_NATIVE_BUILD=PASS | tee compression-ci/result.txt"
-          & $wsl -e bash -lc $script
-          if ($LASTEXITCODE -ne 0) { throw "The exact native C layer build failed in WSL with exit code $LASTEXITCODE." }
 
-      - name: Retain pilot evidence
+          $workspace = (& $wsl -d Debian -e wslpath -a -u $env:GITHUB_WORKSPACE).Trim()
+          if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($workspace)) {
+            throw "Could not map GITHUB_WORKSPACE into Debian WSL."
+          }
+
+          $scriptPath = Join-Path $env:RUNNER_TEMP "smoll-native-cutout-pilot.sh"
+          $script = @'
+          set -euo pipefail
+          workspace="$1"
+          cd -- "$workspace"
+
+          rm -rf compression-ci
+          mkdir -p compression-ci
+
+          uname -a | tee compression-ci/wsl-uname.txt
+          cc --version | head -n 1 | tee compression-ci/cc-version.txt
+          make --version | head -n 1 | tee compression-ci/make-version.txt
+          openssl version | tee compression-ci/openssl-version.txt
+          test -f /usr/include/openssl/evp.h
+
+          make -C compression/cutout/native clean all \
+            2>&1 | tee compression-ci/cutout-build.log
+          make -C compression/native clean all \
+            2>&1 | tee compression-ci/package-build.log
+
+          compression/cutout/native/bin/smoll_lean_cutout \
+            build . compression-ci/lean-stages \
+            | tee compression-ci/cutout-create.log
+          compression/cutout/native/bin/smoll_lean_cutout \
+            verify compression-ci/lean-stages \
+            | tee compression-ci/cutout-verify.log
+
+          compression/native/bin/smoll-runner \
+            pack compression-ci/lean-stages compression-ci/lean-cutout.smoll3 \
+            | tee compression-ci/package-create.log
+          compression/native/bin/smoll-runner \
+            verify compression-ci/lean-cutout.smoll3 \
+            | tee compression-ci/package-verify.log
+          compression/native/bin/smoll-runner \
+            unpack compression-ci/lean-cutout.smoll3 compression-ci/recovered-stages \
+            | tee compression-ci/package-unpack.log
+          compression/cutout/native/bin/smoll_lean_cutout \
+            verify compression-ci/recovered-stages \
+            | tee compression-ci/recovered-verify.log
+          compression/cutout/native/bin/smoll_lean_cutout \
+            unpack compression-ci/recovered-stages compression-ci/reconstructed \
+            | tee compression-ci/source-unpack.log
+
+          {
+            printf '%s\n' OriginTrace.lean SmollReemanian.lean
+            find AWPIRH AngularMaster RH_HilbertLimit RiemannHypothesis \
+              W9Certificate SmollReemanian ci candidates \
+              -type f -name '*.lean' -print
+          } | LC_ALL=C sort -u > compression-ci/original-paths.txt
+
+          find compression-ci/reconstructed -type f -name '*.lean' -print \
+            | sed 's#^compression-ci/reconstructed/##' \
+            | LC_ALL=C sort -u > compression-ci/reconstructed-paths.txt
+
+          diff -u compression-ci/original-paths.txt \
+            compression-ci/reconstructed-paths.txt \
+            | tee compression-ci/path-diff.txt
+
+          while IFS= read -r path; do
+            cmp "$path" "compression-ci/reconstructed/$path"
+          done < compression-ci/original-paths.txt
+
+          wc -l compression-ci/original-paths.txt \
+            | tee compression-ci/source-count.txt
+
+          cp -a compression-ci/recovered-stages compression-ci/tampered-stages
+          printf 'X' >> compression-ci/tampered-stages/stage1.spectral-prefix
+          if compression/cutout/native/bin/smoll_lean_cutout \
+              verify compression-ci/tampered-stages \
+              > compression-ci/internal-tamper.log 2>&1; then
+            echo "altered source stage was incorrectly accepted" >&2
+            exit 1
+          fi
+          grep -F "SMOLL_LEAN_CUTOUT_REJECTED" \
+            compression-ci/internal-tamper.log
+
+          cp compression-ci/lean-cutout.smoll3 compression-ci/tampered.smoll3
+          printf 'X' >> compression-ci/tampered.smoll3
+          if compression/native/bin/smoll-runner \
+              verify compression-ci/tampered.smoll3 \
+              > compression-ci/outer-tamper.log 2>&1; then
+            echo "altered outer package was incorrectly accepted" >&2
+            exit 1
+          fi
+          grep -F "SMOLL3_REJECTED" compression-ci/outer-tamper.log
+
+          sha256sum compression-ci/lean-cutout.smoll3 \
+            | tee compression-ci/lean-cutout.sha256
+          echo "SMOLL_NATIVE_LEAN_CUTOUT_WINDOWS_WSL=PASS" \
+            | tee compression-ci/result.txt
+          '@
+
+          $utf8 = New-Object System.Text.UTF8Encoding($false)
+          [System.IO.File]::WriteAllText($scriptPath, ($script -replace "`r`n", "`n"), $utf8)
+          $wslScript = (& $wsl -d Debian -e wslpath -a -u $scriptPath).Trim()
+          if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($wslScript)) {
+            throw "Could not map the pilot script into Debian WSL."
+          }
+
+          Write-Host "WSL workspace: $workspace"
+          & $wsl -d Debian -e bash $wslScript $workspace
+          if ($LASTEXITCODE -ne 0) {
+            throw "Full native source-cutout verification failed with exit code $LASTEXITCODE."
+          }
+
+      - name: Retain full source-cutout evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: smoll-native-windows-pilot-${{ github.sha }}-${{ github.run_attempt }}
+          name: smoll-native-windows-cutout-${{ github.sha }}-${{ github.run_attempt }}
           path: compression-ci/
-          if-no-files-found: warn
-          retention-days: 30
+          if-no-files-found: error
+          retention-days: 90
