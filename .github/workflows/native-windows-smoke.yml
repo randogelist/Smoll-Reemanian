@@ -1,4 +1,4 @@
-name: Native Windows self-hosted smoke test
+name: Native Windows self-hosted pilot
 
 on:
   workflow_dispatch:
@@ -7,12 +7,17 @@ permissions:
   contents: read
 
 jobs:
-  smoke:
-    name: Verify native Windows runner
+  pilot:
+    name: Verify runner, checkout, and native toolchain
     runs-on: [self-hosted, Windows, X64, native-windows]
     timeout-minutes: 10
     steps:
-      - name: Print and verify runner identity
+      - name: Check out exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Verify runner identity
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
@@ -20,5 +25,19 @@ jobs:
           Write-Host "OS: $env:RUNNER_OS"
           Write-Host "Architecture: $env:RUNNER_ARCH"
           Write-Host "Computer: $env:COMPUTERNAME"
+          Write-Host "Workspace: $env:GITHUB_WORKSPACE"
           if ($env:RUNNER_OS -ne "Windows") { throw "Expected Windows runner." }
-          if ($env:RUNNER_NAME -ne "DESKTOP-I1MS4I5-smoll") { throw "Unexpected runner: $env:RUNNER_NAME" }
+
+      - name: Probe available native build tools
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tools = @("git","python","py","cl","clang","gcc","cc","make","mingw32-make","nmake","cmake","openssl","bash")
+          foreach ($tool in $tools) {
+            $command = Get-Command $tool -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($null -eq $command) { Write-Host "MISSING $tool" } else { Write-Host "FOUND $tool -> $($command.Source)" }
+          }
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          if (Test-Path $vswhere) { Write-Host "FOUND vswhere -> $vswhere"; & $vswhere -latest -products * -property installationPath } else { Write-Host "MISSING vswhere" }
+          Write-Host "Repository checkout contents:"
+          Get-ChildItem -LiteralPath $env:GITHUB_WORKSPACE | Select-Object -First 20 Name,Mode
