@@ -1,0 +1,59 @@
+name: Native Windows W9 rate adapter
+
+on:
+  push:
+    branches:
+      - codex/w9-cofinal-rate-all-k
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoll-native-windows-rate-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  rate-adapter:
+    name: Compile W9 cofinal rational rate adapter
+    runs-on: [self-hosted, Windows, X64, native-windows]
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Verify native runner and pinned toolchain
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ($env:RUNNER_OS -ne "Windows") { throw "Expected Windows runner." }
+          if ($env:RUNNER_NAME -ne "DESKTOP-I1MS4I5-smoll") { throw "Unexpected runner: $env:RUNNER_NAME" }
+          $elanBin = Join-Path $env:USERPROFILE ".elan\bin"
+          $env:Path = "$elanBin;$env:Path"
+          if (-not (Get-Command elan -ErrorAction SilentlyContinue)) { throw "elan is not installed on the native runner." }
+          $toolchain = (Get-Content lean-toolchain -Raw).Trim()
+          elan toolchain install $toolchain
+          elan default $toolchain
+          lean --version
+          lake --version
+
+      - name: Materialize pinned dependencies
+        run: |
+          $ErrorActionPreference = "Stop"
+          $elanBin = Join-Path $env:USERPROFILE ".elan\bin"
+          $env:Path = "$elanBin;$env:Path"
+          lake env lean --version
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+
+      - name: Compile the rate adapter and root import
+        run: |
+          $ErrorActionPreference = "Stop"
+          $elanBin = Join-Path $env:USERPROFILE ".elan\bin"
+          $env:Path = "$elanBin;$env:Path"
+          lake build SmollReemanian.StrongPNTRationalRateSchedule
+          lake build SmollReemanian
