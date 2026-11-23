@@ -37,5 +37,15 @@ example (n : ℕ) :
       (iteratedDeriv n regularizedPrimeLogDerivative (1 / 2 : ℂ)) :=
   Analytic.exactCenterTaylorTransport n
 
+example {s : ℂ}
+    (hs : s ∈ Metric.closedBall (3 / 2 : ℂ) (3 : ℝ)) :
+    riemannZeta₁ s ≠ 0 :=
+  Analytic.zetaOneZeroFreeOnRadiusThree hs
+
+example (C : ℝ) (hC : RegularizedPrimeSphereBoundThree C) (n : ℕ) :
+    ‖iteratedDeriv n regularizedPrimeLogDerivative (3 / 2 : ℂ)‖ ≤
+      n.factorial * C / (3 : ℝ) ^ n :=
+  Analytic.radiusThreeCauchyDerivativeEnvelope C hC n
+
 end StrongTheorems
 end SmollReemanian
