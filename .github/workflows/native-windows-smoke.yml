@@ -1,0 +1,24 @@
+name: Native Windows self-hosted smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Verify native Windows runner
+    runs-on: [self-hosted, Windows, X64, native-windows]
+    timeout-minutes: 10
+    steps:
+      - name: Print and verify runner identity
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          Write-Host "Runner: $env:RUNNER_NAME"
+          Write-Host "OS: $env:RUNNER_OS"
+          Write-Host "Architecture: $env:RUNNER_ARCH"
+          Write-Host "Computer: $env:COMPUTERNAME"
+          if ($env:RUNNER_OS -ne "Windows") { throw "Expected Windows runner." }
+          if ($env:RUNNER_NAME -ne "DESKTOP-I1MS4I5-smoll") { throw "Unexpected runner: $env:RUNNER_NAME" }
