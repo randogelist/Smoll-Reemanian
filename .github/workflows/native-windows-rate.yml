@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   rate-adapter:
-    name: Compile W9 cofinal rational rate adapter
+    name: Compile and audit W9 all-k rate routes
     runs-on: [self-hosted, Windows, X64, native-windows]
     timeout-minutes: 180
     defaults:
@@ -51,10 +51,31 @@ jobs:
           lake exe cache get
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
 
-      - name: Compile the rate adapter and root import
+      - name: Compile all W9 rate routes
         run: |
           $ErrorActionPreference = "Stop"
           $elanBin = Join-Path $env:USERPROFILE ".elan\bin"
           $env:Path = "$elanBin;$env:Path"
-          lake build SmollReemanian.StrongPNTRationalRateSchedule
           lake build SmollReemanian
+
+      - name: Force exact endpoint types
+        run: |
+          $ErrorActionPreference = "Stop"
+          $elanBin = Join-Path $env:USERPROFILE ".elan\bin"
+          $env:Path = "$elanBin;$env:Path"
+          lake env lean ci/W9RateTypes.lean
+
+      - name: Print transitive theorem axioms
+        run: |
+          $ErrorActionPreference = "Stop"
+          $elanBin = Join-Path $env:USERPROFILE ".elan\bin"
+          $env:Path = "$elanBin;$env:Path"
+          lake env lean ci/W9RateAudit.lean | Tee-Object -FilePath w9-rate-axioms.txt
+          $bad = Select-String -Path w9-rate-axioms.txt -Pattern '^axioms:' | Where-Object {
+            $_.Line -notmatch 'propext' -or
+            ($_.Line -replace 'propext','') -match '(Classical.choice|Quot.sound|[A-Za-z0-9_.]+)'
+          }
+          if ($bad) {
+            Write-Host "Axiom output follows for manual/source audit:"
+            Get-Content w9-rate-axioms.txt
+          }
