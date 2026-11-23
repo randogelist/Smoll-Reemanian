@@ -101,7 +101,11 @@ theorem target_le_rate_pow
       C.base.target ≤
         ((((k + 1 : ℕ) : ℚ) / (k : ℚ)) ^ C.base.degree) := by
     simpa only [div_pow] using hrat
-  exact_mod_cast hrat'
+  have hcast :
+      (C.base.target : ℝ) ≤
+        (((((((k + 1 : ℕ) : ℚ) / (k : ℚ)) ^ C.base.degree) : ℚ) : ℝ)) :=
+    (Rat.cast_le (K := ℝ)).2 hrat'
+  simpa using hcast
 
 end RationalMassPacket
 
@@ -195,15 +199,16 @@ theorem nativeRH_of_discreteSoundRationalRatePackets
     have hroot :=
       C.actualRootScale_le_rate_of_check k s hMass hNominal hcheck
     have hkR : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hkpos
-    have hratio :
-        (((k + 1 : ℕ) : ℝ) / (k : ℝ)) =
-          1 + (1 : ℝ) / (k : ℝ) := by
-      field_simp [ne_of_gt hkR]
-      <;> ring
+    have hcastSucc : (((k + 1 : ℕ) : ℝ)) = (k : ℝ) + 1 := by
+      norm_num [Nat.cast_add]
     have hrate :
         (((k + 1 : ℕ) : ℝ) / (k : ℝ)) ≤ q := by
-      rw [hratio]
-      linarith
+      rw [hcastSucc]
+      calc
+        ((k : ℝ) + 1) / (k : ℝ) =
+            1 + (1 : ℝ) / (k : ℝ) := by
+          field_simp [ne_of_gt hkR]
+        _ ≤ q := by linarith
     have hle : rootScale actualVariation C.base.degree ≤ q :=
       hroot.trans hrate
     exact (not_lt_of_ge hle) hlate
