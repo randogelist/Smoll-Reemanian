@@ -8,9 +8,9 @@ permissions:
 
 jobs:
   pilot:
-    name: Verify runner, checkout, and native toolchain
+    name: Verify runner and build native C layers
     runs-on: [self-hosted, Windows, X64, native-windows]
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out exact revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -28,20 +28,6 @@ jobs:
           Write-Host "Workspace: $env:GITHUB_WORKSPACE"
           if ($env:RUNNER_OS -ne "Windows") { throw "Expected Windows runner." }
 
-      - name: Probe available native build tools
-        shell: powershell
-        run: |
-          $ErrorActionPreference = "Stop"
-          $tools = @("git","python","py","cl","clang","gcc","cc","make","mingw32-make","nmake","cmake","openssl","bash")
-          foreach ($tool in $tools) {
-            $command = Get-Command $tool -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($null -eq $command) { Write-Host "MISSING $tool" } else { Write-Host "FOUND $tool -> $($command.Source)" }
-          }
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          if (Test-Path $vswhere) { Write-Host "FOUND vswhere -> $vswhere"; & $vswhere -latest -products * -property installationPath } else { Write-Host "MISSING vswhere" }
-          Write-Host "Repository checkout contents:"
-          Get-ChildItem -LiteralPath $env:GITHUB_WORKSPACE | Select-Object -First 20 Name,Mode
-
       - name: Activate MSVC and compile a native C smoke program
         shell: powershell
         run: |
@@ -57,3 +43,27 @@ jobs:
           $command = "call `"$vcvars`" >nul && where cl && where nmake && cl /nologo /W4 /TC `"$source`" /Fe:`"$exe`" && `"$exe`""
           & $env:ComSpec /d /s /c $command
           if ($LASTEXITCODE -ne 0) { throw "MSVC native smoke compilation failed with exit code $LASTEXITCODE." }
+
+      - name: Build both exact native C layers through local WSL
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $wsl = "$env:SystemRoot\System32\wsl.exe"
+          if (-not (Test-Path $wsl)) { throw "wsl.exe was not found." }
+          & $wsl --status
+          if ($LASTEXITCODE -ne 0) { throw "WSL is not available to the runner." }
+          $workspace = (& $wsl -e wslpath -a -u $env:GITHUB_WORKSPACE).Trim()
+          if ([string]::IsNullOrWhiteSpace($workspace)) { throw "Could not map GITHUB_WORKSPACE into WSL." }
+          Write-Host "WSL workspace: $workspace"
+          $script = "set -euo pipefail; cd -- '$workspace'; rm -rf compression-ci; mkdir -p compression-ci; uname -a | tee compression-ci/wsl-uname.txt; cc --version | head -n 1 | tee compression-ci/cc-version.txt; make --version | head -n 1 | tee compression-ci/make-version.txt; openssl version | tee compression-ci/openssl-version.txt; test -f /usr/include/openssl/evp.h; make -C compression/cutout/native clean all 2>&1 | tee compression-ci/cutout-build.log; make -C compression/native clean all 2>&1 | tee compression-ci/package-build.log; test -x compression/cutout/native/bin/smoll_lean_cutout; test -x compression/native/bin/smoll-runner; echo SMOLL_WSL_NATIVE_BUILD=PASS | tee compression-ci/result.txt"
+          & $wsl -e bash -lc $script
+          if ($LASTEXITCODE -ne 0) { throw "The exact native C layer build failed in WSL with exit code $LASTEXITCODE." }
+
+      - name: Retain pilot evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smoll-native-windows-pilot-${{ github.sha }}-${{ github.run_attempt }}
+          path: compression-ci/
+          if-no-files-found: warn
+          retention-days: 30
