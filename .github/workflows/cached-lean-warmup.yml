@@ -1,0 +1,209 @@
+name: Warm cached Lean candidate runners
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoll-cached-lean-warmup
+  cancel-in-progress: false
+
+jobs:
+  warm:
+    name: Warm cached Lean base on slot ${{ matrix.slot }}
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - slot: "01"
+            label: smoll-slot-01
+          - slot: "02"
+            label: smoll-slot-02
+          - slot: "03"
+            label: smoll-slot-03
+          - slot: "04"
+            label: smoll-slot-04
+          - slot: "05"
+            label: smoll-slot-05
+          - slot: "06"
+            label: smoll-slot-06
+          - slot: "07"
+            label: smoll-slot-07
+          - slot: "08"
+            label: smoll-slot-08
+    runs-on: [self-hosted, Linux, X64, smoll-container-pool, cached-lean-candidate, "${{ matrix.label }}"]
+    timeout-minutes: 180
+    env:
+      SMOLL_EXTERNAL_CI: "1"
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      ELAN_ARCHIVE_SIZE: "4985879"
+      ELAN_ARCHIVE_SHA256: "f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b"
+      LEAN_BINARY_SHA256: "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Validate pinned source extraction
+        id: sources
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          python3 ci/verify.py sources 2>&1 | tee ci-results/source-check.log
+          python3 -m unittest discover -s ci -p 'test_*.py' -v \
+            2>&1 | tee ci-results/evidence-parser-tests.log
+
+      - name: Install or verify the persistent pinned compiler
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.elan/bin"
+          if ! test -x "$HOME/.elan/bin/elan"; then
+            bootstrap_dir="$(mktemp -d)"
+            curl --fail --location --retry 3 \
+              https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz \
+              --output "$bootstrap_dir/elan.tar.gz"
+            test "$(stat -c %s "$bootstrap_dir/elan.tar.gz")" = "$ELAN_ARCHIVE_SIZE"
+            printf '%s  %s\n' "$ELAN_ARCHIVE_SHA256" "$bootstrap_dir/elan.tar.gz" \
+              | sha256sum --check -
+            tar -xzf "$bootstrap_dir/elan.tar.gz" -C "$bootstrap_dir"
+            "$bootstrap_dir/elan-init" -y --default-toolchain none --no-modify-path
+            rm -rf "$bootstrap_dir"
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          if ! elan toolchain list | grep -Fxq "$(cat lean-toolchain)"; then
+            elan toolchain install "$(cat lean-toolchain)"
+          fi
+          lean --version | tee ci-results/lean-version.txt
+          lean_binary="$(lean --print-prefix)/bin/lean"
+          printf '%s  %s\n' "$LEAN_BINARY_SHA256" "$lean_binary" | sha256sum --check -
+          sha256sum "$lean_binary" | tee ci-results/lean-binary-sha256.txt
+
+      - name: Materialize the committed dependency manifest
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake env lean --version 2>&1 | tee ci-results/materialize.log
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+          python3 ci/verify.py dependencies 2>&1 | tee ci-results/dependency-pins.log
+
+      - name: Restore precompiled mathematical dependencies
+        id: dependencies
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .lake/packages/*/.lake/build
+          key: smoll-deps-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
+      - name: Complete the official mathematical cache
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get 2>&1 | tee ci-results/mathlib-cache.log
+          python3 ci/verify.py dependencies 2>&1 | tee ci-results/dependency-recheck.log
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+
+      - name: Restore previously verified vendored foundation
+        id: foundation-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .smoll-cache
+          key: smoll-foundation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ steps.sources.outputs.foundation_key }}
+          restore-keys: |
+            smoll-foundation-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      - name: Compile or admit the foundation and audit it
+        id: foundation
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 ci/verify.py foundation 2>&1 | tee ci-results/foundation.log
+
+      - name: Restore the full verified project cache
+        id: proof-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .smoll-cache
+          key: smoll-proof-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ steps.sources.outputs.foundation_key }}-${{ steps.sources.outputs.source_key }}
+          restore-keys: |
+            smoll-proof-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ steps.sources.outputs.foundation_key }}-
+
+      - name: Compile or admit support and freshly audit it
+        id: support
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 ci/verify.py support 2>&1 | tee ci-results/support.log
+
+      - name: Enforce exact strong-theorem types and transitive axioms
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 ci/verify_strong_theorems.py 2>&1 \
+            | tee ci-results/strong-theorems.log
+
+      - name: Atomically seal the persistent candidate base
+        env:
+          SOURCE_KEY: ${{ steps.sources.outputs.source_key }}
+          FOUNDATION_KEY: ${{ steps.sources.outputs.foundation_key }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          base="$HOME/smoll-cached-base"
+          stage="$HOME/.smoll-cached-base-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.partial"
+          old="$HOME/.smoll-cached-base.old"
+          rm -rf "$stage"
+          mkdir -p "$stage/.lake"
+          cp -a .lake/packages "$stage/.lake/packages"
+          cp -a .smoll-cache "$stage/.smoll-cache"
+          cp lean-toolchain lake-manifest.json lakefile.toml "$stage/"
+          cp ci-results/support-result.json ci-results/strong-theorems.log "$stage/"
+          python3 - "$stage/manifest.json" <<'PY'
+          import hashlib, json, os, pathlib, sys
+          root = pathlib.Path.cwd()
+          def sha(path):
+              return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+          lean = pathlib.Path(os.popen('lean --print-prefix').read().strip()) / 'bin/lean'
+          receipt = root / '.smoll-cache/receipt.json'
+          value = {
+              'schema': 1,
+              'repository': os.environ['GITHUB_REPOSITORY'],
+              'source_sha': os.environ['GITHUB_SHA'],
+              'source_key': os.environ['SOURCE_KEY'],
+              'foundation_key': os.environ['FOUNDATION_KEY'],
+              'runner_name': os.environ['RUNNER_NAME'],
+              'runner_os': os.environ['RUNNER_OS'],
+              'runner_arch': os.environ.get('RUNNER_ARCH'),
+              'toolchain_sha256': sha(root / 'lean-toolchain'),
+              'manifest_sha256': sha(root / 'lake-manifest.json'),
+              'compiler_sha256': sha(lean),
+              'support_receipt_sha256': sha(receipt),
+              'status': 'PASS'
+          }
+          pathlib.Path(sys.argv[1]).write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+          PY
+          find "$stage" -type f -exec chmod 0444 {} +
+          find "$stage" -type d -exec chmod 0555 {} +
+          if test -d "$old"; then chmod -R u+w "$old"; rm -rf "$old"; fi
+          if test -d "$base"; then mv "$base" "$old"; fi
+          mv "$stage" "$base"
+          if test -d "$old"; then chmod -R u+w "$old"; rm -rf "$old"; fi
+          echo "SMOLL_CACHED_LEAN_BASE=PASS|RUNNER=$RUNNER_NAME|BASE=$base"
+
+      - name: Retain warmup evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smoll-cached-lean-warmup-${{ matrix.slot }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
