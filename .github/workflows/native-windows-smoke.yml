@@ -41,3 +41,19 @@ jobs:
           if (Test-Path $vswhere) { Write-Host "FOUND vswhere -> $vswhere"; & $vswhere -latest -products * -property installationPath } else { Write-Host "MISSING vswhere" }
           Write-Host "Repository checkout contents:"
           Get-ChildItem -LiteralPath $env:GITHUB_WORKSPACE | Select-Object -First 20 Name,Mode
+
+      - name: Activate MSVC and compile a native C smoke program
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ([string]::IsNullOrWhiteSpace($vs)) { throw "Visual Studio C++ x64 build tools were not found." }
+          $vcvars = Join-Path $vs "VC\Auxiliary\Build\vcvars64.bat"
+          if (-not (Test-Path $vcvars)) { throw "vcvars64.bat was not found: $vcvars" }
+          $source = Join-Path $env:RUNNER_TEMP "smoll-msvc-smoke.c"
+          $exe = Join-Path $env:RUNNER_TEMP "smoll-msvc-smoke.exe"
+          Set-Content -LiteralPath $source -Encoding Ascii -Value '#include <stdio.h>', 'int main(void) { puts("SMOLL_MSVC_NATIVE=PASS"); return 0; }'
+          $command = "call `"$vcvars`" >nul && where cl && where nmake && cl /nologo /W4 /TC `"$source`" /Fe:`"$exe`" && `"$exe`""
+          & $env:ComSpec /d /s /c $command
+          if ($LASTEXITCODE -ne 0) { throw "MSVC native smoke compilation failed with exit code $LASTEXITCODE." }
